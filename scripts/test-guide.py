@@ -112,7 +112,8 @@ def test(binary,out):
     path.write_text(check_config,encoding="utf8")
     assert len(invoke("verify","--list"))==1
     result=invoke("verify","unit")
-    assert result["passed"]==1 and result["failed"]==result["skipped"]==0 and invoke("verify","--last")==result
+    assert result["passed"]==1 and result["failed"]==result["skipped"]==0, result
+    assert invoke("verify","--last")==result
     passed("named check runs one real Python test in the isolated sample and results survive restart")
     assert targets["review"]["workspace"]==targets["team"]["workspace"]==r"C:\work\sample"
     for entry in targets.values():

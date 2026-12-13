@@ -102,6 +102,7 @@ jobs:
           path: target/optimized/release
           key: ${{ steps.cache.outputs.cache-primary-key }}
       - name: Package and validate a clean install
+        id: package
         run: |
           $bin=if ($IsWindows) {'target/optimized/release/codeagent.exe'} else {'target/optimized/release/codeagent'}
           $launcher=@()
@@ -126,25 +127,42 @@ jobs:
             if ($LASTEXITCODE) { exit $LASTEXITCODE }
           }
           Get-ChildItem assets -File | Get-FileHash -Algorithm SHA256 | Format-List
+      - name: Verify local child commands on macOS
+        if: runner.os == 'macOS'
+        shell: bash
+        run: |
+          set -eu
+          mkdir -p tests-local/state tests-local/project
+          printf '[tools]\nexecution="workspace_write"\napproval="never"\n[sandbox]\nrequired=false\nnetwork=true\n[features]\nexec=true\n' > tests-local/state/config.toml
+          program=(package-input/codeagent --home "$PWD/tests-local/state" -C "$PWD/tests-local/project" run)
+          status=0
+          "${program[@]}" /bin/echo CODEAGENT_COMMAND || status=1
+          "${program[@]}" "$(python -c 'import sys;print(sys.executable)')" -I -c 'print("CODEAGENT_PYTHON")' || status=1
+          exit "$status"
       - name: Exercise the product on this architecture
+        if: ${{ !cancelled() && steps.package.outcome == 'success' }}
         run: |
           $bin=if ($IsWindows) {'target/optimized/release/codeagent.exe'} else {'target/optimized/release/codeagent'}
           python scripts/accept.py --binary $bin --out contracts --jobs 1 --only schema guide verification memory providers basic policy cli
           $result=$LASTEXITCODE
+          # A failure here still permits independent diagnostics, never publishing.
           if ($result) {
             Get-ChildItem 'contracts/*/console.txt' | ForEach-Object {
+              Write-Host $_.Directory.Name
               $failed=Select-String -LiteralPath $_.FullName -Pattern '^Traceback|^  File ".+\.py", line |^\w+(Error|Exception):' | Select-Object -Last 10
               if ($failed) { $failed | ForEach-Object { $_.Line.Substring(0,[Math]::Min(300,$_.Line.Length)) } }
             }
             exit $result
           }
       - name: Exercise command isolation
+        if: ${{ !cancelled() && steps.package.outcome == 'success' }}
         run: |
           $bin=if ($IsWindows) {'target/optimized/release/codeagent.exe'} else {'target/optimized/release/codeagent'}
           python scripts/test-native.py --binary $bin --report native-results.json
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
           if ($IsWindows) { python scripts/test-appcontainer.py --binary $bin --evidence isolated }
       - name: Launch desktop and check the setup screen
+        if: ${{ !cancelled() && steps.package.outcome == 'success' }}
         timeout-minutes: 4
         run: |
           $bin=if ($IsWindows) {'target/optimized/release/codeagent.exe'} else {'target/optimized/release/codeagent'}

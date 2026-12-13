@@ -209,11 +209,13 @@ def drive(binary, evidence, browser, gui=True):
         if gui:
             fn,release=hold("第一轮的回复","advance.one")
             fn2,release2=hold("清单已核对","advance.two")
-            fixture.model.steps=[fn,fn2,"最后一轮已结束",edit,"保持原样"]
+            fn3,_=hold("已经收到，只有一次","advance.three")
+            fixture.model.steps=[fn,fn2,"最后一轮已结束",edit,"保持原样",fn3]
             subprocess.run(["node",Path(__file__).with_name("follow-up.cjs"),evidence,browser],
                 input=info["url"].encode(),env=env,check=True,timeout=205)
             assert not fixture.model.steps and (project/"calc.py").read_bytes()==raw
             status("real desktop and phone queue, refresh, withdrawal, approval refusal and text recovery")
+            status("refresh after the server accepted a request but before its response, no duplicate turn or plaintext draft")
     except Exception as exc:
         report["failure"]=str(exc)
         traceback.print_exc()

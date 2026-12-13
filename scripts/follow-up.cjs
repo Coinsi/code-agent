@@ -17,7 +17,9 @@ const root=fs.readFileSync(0,"utf8").trim();
  const context=await browser.newContext({viewport:{width:1440,height:920},locale:"zh-CN"});
  const page=await context.newPage();
  const errors=[],calls=[];
- let pauseFirst=true,ready,release;
+ let pauseFirst=true,ready,release,pauseRefresh=false,accepted,drop;
+ const beforeReload=new Promise(resolve=>{accepted=resolve});
+ const afterReload=new Promise(resolve=>{drop=resolve});
  const started=new Promise(resolve=>{ready=resolve});
  const proceed=new Promise(resolve=>{release=resolve});
  page.on("pageerror",e=>errors.push(e.message));
@@ -25,6 +27,14 @@ const root=fs.readFileSync(0,"utf8").trim();
     const r=route.request(),u=new URL(r.url());
     if(u.origin!==new URL(root).origin){errors.push(u.origin);return route.abort();}
     if(r.method()==="POST")calls.push(r.postDataJSON().method);
+    if(pauseRefresh&&r.method()==="POST"&&r.postDataJSON().method==="run.start"){
+       pauseRefresh=false;
+       return route.fetch().then(async response=>{
+         assert.equal(response.status(),200);
+         accepted();await afterReload;
+         await route.abort("aborted").catch(()=>{});
+       });
+    }
     if(pauseFirst&&r.method()==="POST"&&r.postDataJSON().method==="run.start"){
        pauseFirst=false;
        return route.fetch().then(async response=>{
@@ -120,6 +130,31 @@ const root=fs.readFileSync(0,"utf8").trim();
    assert.equal(calls.filter(k=>k==="run.queue").length,4);
    assert.equal(calls.filter(k=>k==="run.dequeue").length,2);
    assert.equal(calls.filter(k=>k==="run.steer").length,0);
+   // Refresh in the window after the server accepted the turn but the
+   // browser has not yet received its acknowledgement.
+   const text="刷新后只保留一次该请求";
+   const sent=calls.filter(k=>k==="run.start").length;
+   await prompt.fill(text);
+   await page.getByText("草稿已存",{exact:true}).waitFor();
+   pauseRefresh=true;
+   await page.getByRole("button",{name:"发送",exact:true}).click();
+   await Promise.race([beforeReload,page.waitForTimeout(20000).then(()=>{throw Error("no accepted turn")})]);
+   const storage=()=>page.evaluate(()=>[sessionStorage.getItem("ca.submitting"),JSON.stringify(sessionStorage),JSON.stringify(localStorage)]);
+   const [marker,session,local]=await storage();
+   assert.ok(JSON.parse(marker).id);
+   assert.ok(!session.includes(text)&&!local.includes(text));
+   try{await page.reload({waitUntil:"domcontentloaded"});}finally{drop();}
+   await stop.waitFor({state:"visible"});
+   await feed.getByText(text,{exact:true}).waitFor();
+   assert.equal(await prompt.inputValue(),"");
+   assert.equal((await storage())[0],null);
+   fs.writeFileSync(path.join(dir,"advance.three"),"ok");
+   await feed.getByText("已经收到，只有一次",{exact:true}).waitFor();
+   await stop.waitFor({state:"hidden"});
+   assert.equal(calls.filter(k=>k==="run.start").length,sent+1);
+   assert.equal(await feed.getByText(text,{exact:true}).count(),1);
+   assert.equal(await prompt.inputValue(),"");
+   await shot("accepted-once");
    assert.deepEqual(errors,[]);
  }catch(e){await shot("failure");throw e}
  }finally{await browser.close();}

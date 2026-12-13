@@ -28,6 +28,8 @@ node_modules/
 /inventory/
 /contracts/
 /installation/
+/package-input/
+/tests-local/
 /desktop-test/
 /native-results.json
 /schema-tests/
