@@ -1702,7 +1702,7 @@ const treeOutcome={applied:"已执行",conflicted:"存在冲突",git_failed:"Git
  reviewed_applied:"已核对 · 生效",reviewed_absent:"已核对 · 未生效",reviewed_partial:"已核对 · 部分生效"};
 async function treeReceipts(){
  const n=openDialog("工作树操作记录",true);
- const report=await treeCall("receipts");if(n!==modalRevision)return;
+ const report=await readTreeDialog(n,"receipts",treeReceipts);if(!report)return;
  body.append(foot(btn("全部工作树",treeList,"left","btn"),node("small","muted","最近 64 次 Git 写入")));
  if(report.review_required)body.append(node("p","feedback","有操作在确认结果前中断。请先检查主目录和独立工作树的提交、暂存区及文件。记录结果后才能继续写入。"));
  if(!report.entries.length)body.append(node("p","emptyPane","暂无操作记录"));
@@ -1724,14 +1724,33 @@ async function treeReceipts(){
    body.append(detail);
  }
 }
+// Both reads hold the checkout lease. Reopening a closed dialog must never
+// let a late response replace a newer view or repeat a Git write.
+async function readTreeDialog(n,action,reload){
+ const pending=node("p","muted",action==="list"?"正在读取工作树…":"正在读取工作树操作记录…");
+ pending.setAttribute("role","status");body.append(pending);
+ try{
+  const data=await treeCall(action);
+  return n===modalRevision&&dialog.open?data:null;
+ }catch(e){
+  if(n!==modalRevision||!dialog.open)return null;
+  const message=errMsg(e);
+  inform(message.includes("workspace_busy")?"工作区正在使用中，请等待当前操作完成后再试。":message);
+  body.append(foot(btn("重新加载",reload,"refresh","btn")));
+  return null;
+ }finally{pending.remove();}
+}
 async function treeList(){
  const n=openDialog("独立工作树",true);
  if(!requireHost())return;
  body.append(node("p","muted","每棵工作树从当前提交开始。未提交的修改仍保留在主目录。"));
- const report=await treeCall("receipts");if(n!==modalRevision)return;
+ const report=await readTreeDialog(n,"receipts",treeList);if(!report)return;
  if(report.review_required)body.append(node("p","feedback","上次写入结果尚未确认，请先核对操作记录。"));
- body.append(foot(btn("工作树操作记录",treeReceipts,"timer","btn")));
- const rows=await treeCall("list");if(n!==modalRevision)return;
+ const receipts=btn("工作树操作记录",treeReceipts,"timer","btn");
+ receipts.disabled=true;body.append(foot(receipts));
+ const rows=await readTreeDialog(n,"list",treeList);
+ receipts.disabled=false;
+ if(!rows)return;
  if(!rows.length)body.append(node("p","emptyPane","还没有工作树"));
  for(const r of rows){
   const button=btn(r.branch,()=>treeDetail(r.name,r.session),"branch");

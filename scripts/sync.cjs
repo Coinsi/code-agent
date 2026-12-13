@@ -34,9 +34,30 @@ const pageErrors=[];
  const dlg=page.locator("dialog");
  page.on("pageerror",e=>pageErrors.push(e.message));
  page.on("console",m=>{if(m.type()==="error")pageErrors.push(m.text().replaceAll(root,"[local]"));});
- await context.route("**/*",route=>{
+ // Hold the first list request until the receipt button has been exercised.
+ // A real Git read can take longer than the user's next click.
+ let releaseList,startedList;
+ const waitingForList=new Promise(resolve=>{startedList=resolve;});
+ const listGate=new Promise(resolve=>{releaseList=resolve;});
+ const reads=[];
+ await context.route("**/*",async route=>{
    const u=new URL(route.request().url());
    if(u.origin!==new URL(root).origin){pageErrors.push("unexpected network origin "+u.hostname);return route.abort();}
+   const request=route.request();
+   if(u.pathname==="/api"&&request.method()==="POST"){
+     const payload=request.postDataJSON();
+     if(payload?.method==="worktree"&&["receipts","list"].includes(payload.params.action)){
+       reads.push(payload.params.action);
+       if(reads.length===2&&payload.params.action==="list"){
+         startedList();await listGate;
+       }
+       // A different checkout client can still own the lease after this
+       // tab finishes loading. Only the explicit reload may retry this read.
+       if(reads.length===3&&payload.params.action==="receipts"){
+         return route.fulfill({status:422,json:{error:"workspace_busy: another operation owns this workspace resource"}});
+       }
+     }
+   }
    return route.continue();
  });
  try{
@@ -44,7 +65,21 @@ const pageErrors=[];
   await act("git");await click("工作树");
   await visible("上次写入结果尚未确认");
   assert.equal(await dlg.getByRole("button",{name:"创建本地工作树"}).count(),0);
-  await click("工作树操作记录",dlg);await visible("结果待核对");
+  const receiptButton=dlg.getByRole("button",{name:"工作树操作记录",exact:true});
+  try{
+    await Promise.race([waitingForList,page.waitForTimeout(8000).then(()=>{throw Error("Missing worktree list request")})]);
+    assert(await receiptButton.isDisabled(),"receipt lookup must wait for the worktree list to release its lease");
+    await receiptButton.evaluate(b=>b.click());
+    assert.deepEqual(reads,["receipts","list"]);
+    assert.equal(await page.locator("#dialogTitle").textContent(),"独立工作树");
+  }finally{releaseList();}
+  await click("工作树操作记录",dlg);
+  await dlg.getByRole("alert").filter({hasText:"工作区正在使用中"}).waitFor();
+  assert.deepEqual(reads,["receipts","list","receipts"]);
+  assert.equal(pageErrors.length,1);assert.match(pageErrors.pop(),/422/);
+  await click("重新加载",dlg);await visible("结果待核对");
+  assert.deepEqual(reads,["receipts","list","receipts","receipts"]);
+  console.log("PASS receipt lookup waits for a pending list without replaying a write");
   await page.setViewportSize({width:390,height:844});
   await shot("receipt-mobile");
   assert(await dlg.locator("#dialogBody").evaluate(x=>x.scrollWidth<=x.clientWidth+1));

@@ -79,6 +79,25 @@ jobs:
       - name: Verify locked engine and tools
         run: |
           ./scripts/fetch-upstream.ps1
+          # The upstream checkout is immutable for this cache key. Give only its
+          # tracked files their commit time so a fresh checkout does not trigger
+          # a rebuild of the same 90+ Rust dependencies on every platform.
+          @'
+          import os, pathlib, subprocess
+          root = pathlib.Path("vendor/codex").resolve()
+          def git(*args):
+              return subprocess.check_output(["git", "-C", str(root), *args])
+          if git("status", "--porcelain"):
+              raise SystemExit("Upstream checkout changed")
+          epoch = int(git("show", "-s", "--format=%ct", "HEAD"))
+          files = git("ls-files", "-z").split(b"\0")
+          for entry in filter(None, files):
+              p = root / os.fsdecode(entry)
+              if not p.is_symlink() and p.is_file() and p.resolve().is_relative_to(root):
+                  os.utime(p, (epoch, epoch))
+          print("Pinned upstream timestamps", epoch, len(files)-1)
+          '@ | python -I -B -
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
           rustup toolchain install 1.99.1 --profile minimal --component rustfmt --component clippy --component rust-src
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
           rustc -vV
