@@ -24,18 +24,28 @@ jobs:
           guard = '(allow system-mac-syscall (mac-policy-name "vnguard"))'
           ipc = '(allow mach-lookup (global-name "com.apple.system.opendirectoryd.libinfo"))'
           same = base.replace('(target self)', '(target same-sandbox)')
+          existence = '(allow file-test-existence)'
+          root_read = '(allow file-read-data (literal "/"))'
+          root_stat = '(allow file-test-existence (literal "/"))'
+          specific = '(allow file-test-existence ' + paths + ' (subpath "/bin") (subpath "/usr/bin") (subpath (param "PROJECT")) (literal "/"))'
+          limited = base.replace('(subpath "/usr")','(subpath "/usr/bin") (subpath "/usr/lib") (subpath "/usr/share")')
           variants = {
               'original': base,
-              'same': same,
-              'loader': base + libraries,
-              'loader-and-bin': base + libraries + binaries,
-              'loader-and-same': same + libraries,
+              'same-root': base + root_read,
+              'same-rootstat': base + root_stat,
+              'same-existence': base + existence,
+              'same-specific': base + specific,
+              'loader-root': base + libraries + root_read,
+              'loader-existence': base + libraries + existence,
+              'loader-stat': base + libraries + root_stat,
+              'loader-rootspecific': base + libraries + root_read + specific,
+              'start-basic': base + start,
+              'start-restricted': limited + specific,
+              'start-limited': limited + libraries + specific,
+              'start-read': limited + libraries + root_read + specific,
+              'start-root-exact': limited + libraries + root_read + root_stat,
+              'start-guarded': limited + libraries + binaries + root_read + specific,
               'start': same + libraries + binaries + start,
-              'guard': same + libraries + binaries + start + guard,
-              'libinfo': same + libraries + binaries + start + guard + ipc,
-              'known-system-paths': same + libraries + binaries + start + guard + ipc +
-                  '(allow file-read* (literal "/dev/urandom") (literal "/dev/random") (literal "/private/etc/localtime") (subpath "/private/var/db/timezone"))' +
-                  '(allow process-info* (target same-sandbox))',
           }
           with tempfile.TemporaryDirectory() as tmp:
               root=Path(tmp).resolve()
