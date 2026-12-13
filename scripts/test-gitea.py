@@ -141,6 +141,21 @@ ROOT_PATH = {tmp}/logs
             with opener.open(req,timeout=10) as response:
                 return json.load(response)
 
+        def wait_pushed(name,expected):
+            # A push can complete before the new ref appears in the service
+            # index. Poll only its read-only listing, not a write or failed PR.
+            end=time.monotonic()+15
+            tries=0
+            while True:
+                refs=api(repo_path+"/branches?limit=20")
+                if any(r["name"]==name and (r.get("commit") or {}).get("id")==expected for r in (refs or [])):
+                    out.setdefault("branch_index_checks",[]).append(tries+1)
+                    return
+                if time.monotonic()>=end:
+                    raise RuntimeError("The branch list does not include the pushed commit")
+                tries+=1
+                time.sleep(.2)
+
         svc=subprocess.Popen([*command,"web"],env=env,cwd=tmp,stdin=subprocess.DEVNULL,
                              stdout=subprocess.DEVNULL,stderr=subprocess.STDOUT)
         try:
@@ -174,10 +189,12 @@ ROOT_PATH = {tmp}/logs
                 return git("rev-parse","HEAD")
             base=commit("zero")
             git("push","-q","origin","trunk",auth=True)
+            wait_pushed("trunk",base)
             head="quality/round-one"
             git("switch","-qc",head)
             sha=commit("one")
             git("push","-q","origin",head,auth=True)
+            wait_pushed(head,sha)
             assert api(repo_path+"/branches/"+head)["commit"]["id"]==sha
             assert api(repo_path+"/branches/trunk")["commit"]["id"]==base
             passed("disposable private Gitea repository with real pushed Git branches and separate grants")
@@ -267,6 +284,7 @@ patch=true
             git("switch","-qc",next_head,"trunk")
             other=commit("two")
             git("push","-q","origin",next_head,auth=True)
+            wait_pushed(next_head,other)
             release=commit("two ready")
             actual={**proposal,"head":next_head,"draft":False,"title":"第二轮"}
             (repo/"proposal.json").write_text(json.dumps({**actual,"title":"WIP: draft"}))
@@ -276,6 +294,7 @@ patch=true
             create(approved,exit_code=1,failure="remote_changed")
             assert api(repo_path+"/branches/"+next_head)["commit"]["id"]==other and len(pulls())==1
             git("push","-q","origin",next_head,auth=True)
+            wait_pushed(next_head,release)
             ok=create(approved)
             assert ok["status"]=="created" and ok["remote"]["matches"] and not ok["remote"]["draft"]
             assert ok["remote"]["number"]!=first

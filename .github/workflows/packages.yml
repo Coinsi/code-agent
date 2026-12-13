@@ -56,7 +56,7 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install --no-install-recommends -y bubblewrap cmake ninja-build libdbus-1-dev libssl-dev pkg-config \
-            protobuf-compiler libxcb-shape0-dev libxcb-xfixes0-dev libxkbcommon-dev libxkbcommon-x11-0 xvfb xauth fonts-noto-cjk
+            libxcb-shape0-dev libxcb-xfixes0-dev libxkbcommon-dev libxkbcommon-x11-0 xvfb xauth fonts-noto-cjk
       - name: Install test dependencies
         run: |
           python -m pip install --disable-pip-version-check --only-binary=:all: psutil==7.2.2 fastjsonschema==2.21.2
@@ -67,7 +67,7 @@ jobs:
           uname -m
           sw_vers
           command -v cmake || brew install cmake
-          command -v protoc || brew install protobuf
+          # codex-code-mode-protocol uses its locked protoc-bin-vendored.
           command -v pkg-config || brew install pkgconf
           command -v rustup
           xcode-select -p
@@ -108,6 +108,12 @@ jobs:
           if ($IsWindows) { $launcher=@('--launcher','target/optimized/release/CodeAgent Desktop.exe') }
           & $bin build-info
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          # Cargo often hard-links its final executable into deps/. Verify a
+          # standalone copy so the installer's link checks remain enabled.
+          $staged=Join-Path (New-Item -ItemType Directory -Path package-input).FullName (Split-Path -Leaf $bin)
+          Copy-Item -LiteralPath $bin -Destination $staged
+          if ((Get-FileHash -LiteralPath $staged).Hash -ne (Get-FileHash -LiteralPath $bin).Hash) { throw 'Executable copy differs' }
+          $bin=$staged
           python scripts/inventory.py --binary $bin --out inventory
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
           python scripts/test-package.py --binary $bin --inventory inventory --evidence installation @launcher
@@ -124,6 +130,14 @@ jobs:
         run: |
           $bin=if ($IsWindows) {'target/optimized/release/codeagent.exe'} else {'target/optimized/release/codeagent'}
           python scripts/accept.py --binary $bin --out contracts --jobs 1 --only schema guide verification memory providers basic policy cli
+          $result=$LASTEXITCODE
+          if ($result) {
+            Get-ChildItem 'contracts/*/console.txt' | ForEach-Object {
+              $failed=Select-String -LiteralPath $_.FullName -Pattern '^Traceback|^  File ".+\.py", line |^\w+(Error|Exception):' | Select-Object -Last 10
+              if ($failed) { $failed | ForEach-Object { $_.Line.Substring(0,[Math]::Min(300,$_.Line.Length)) } }
+            }
+            exit $result
+          }
       - name: Exercise command isolation
         run: |
           $bin=if ($IsWindows) {'target/optimized/release/codeagent.exe'} else {'target/optimized/release/codeagent'}
@@ -150,6 +164,8 @@ jobs:
           path: |
             contracts/acceptance-public.json
             inventory/inventory.json
+            inventory/THIRD-PARTY-NOTICES.txt
+            inventory/dependencies.spdx.json
             installation/package.json
             native-results.json
             isolated/appcontainer.json

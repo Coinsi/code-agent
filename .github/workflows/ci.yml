@@ -48,7 +48,7 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install --no-install-recommends -y bubblewrap cmake ninja-build libdbus-1-dev libssl-dev pkg-config \
-            protobuf-compiler libxcb-shape0-dev libxcb-xfixes0-dev libxkbcommon-dev libxkbcommon-x11-0
+            libxcb-shape0-dev libxcb-xfixes0-dev libxkbcommon-dev libxkbcommon-x11-0
       - name: Install test dependencies
         run: |
           python -m pip install --disable-pip-version-check --only-binary=:all: psutil==7.2.2 fastjsonschema==2.21.2
@@ -93,6 +93,12 @@ jobs:
             ./scripts/build.ps1 -Action launcher
             $options = @('--launcher', 'target/optimized/release/CodeAgent Desktop.exe')
           }
+          # Cargo often hard-links its final executable into deps/. Verify a
+          # standalone copy so the installer's link checks remain enabled.
+          $staged=Join-Path (New-Item -ItemType Directory -Path package-input).FullName (Split-Path -Leaf $bin)
+          Copy-Item -LiteralPath $bin -Destination $staged
+          if ((Get-FileHash -LiteralPath $staged).Hash -ne (Get-FileHash -LiteralPath $bin).Hash) { throw 'Executable copy differs' }
+          $bin=$staged
           python scripts/inventory.py --binary $bin --out inventory
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
           python scripts/test-package.py --binary $bin --inventory inventory --evidence installation @options
