@@ -283,6 +283,7 @@ async fn dispatch(
     let mut out = Vec::new();
     let mut err = Vec::new();
     let mut exit = None;
+    let mut cleanup_requested = false;
     let status = async {
         let input = async {
             if let (Some(pipe), Some(content)) = (&mut stdin, &s.input) {
@@ -296,6 +297,7 @@ async fn dispatch(
             let status = child.wait().await?;
             exit = status.code();
             // Close descendants before awaiting EOF. A grandchild may hold both pipes.
+            cleanup_requested = true;
             tree.stop()?;
             Ok::<_, anyhow::Error>(status.success())
         };
@@ -313,7 +315,11 @@ async fn dispatch(
         _=tokio::signal::ctrl_c()=>Ok("cancelled"),
         _=tokio::time::sleep(Duration::from_secs(s.timeout_secs))=>Ok("timeout"),
     };
-    tree.stop()?;
+    // The owner sends exactly one receipt. Keep its original error instead
+    // of overwriting it with EOF on a second read of that receipt.
+    if !cleanup_requested {
+        tree.stop()?;
+    }
     if !matches!(state, Ok("completed" | "failed")) {
         let _ = tokio::time::timeout(Duration::from_secs(4), child.wait())
             .await

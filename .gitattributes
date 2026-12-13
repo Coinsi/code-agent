@@ -6,4 +6,5 @@ docs/history/*.json -text
 *.zip binary
 *.vsix binary
 *.ico binary
+*.ttf binary
 *.jpg binary

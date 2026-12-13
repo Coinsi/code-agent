@@ -37,7 +37,7 @@ def package(source, out):
         cli.chmod(0o755)
         if hashlib.file_digest(cli.open("rb"),"sha256").hexdigest()!=manifest["sha256"]:
             raise ValueError("Wrong input binary")
-        for name in ["LICENSE","NOTICE","README.md","operator-guide.md","config.example.toml",
+        for name in ["LICENSE","NOTICE","OFL.txt","README.md","operator-guide.md","config.example.toml",
                      "config.schema.json","THIRD-PARTY-NOTICES.txt","dependencies.spdx.json"]:
             data=portable.read(name)
             if hashlib.sha256(data).hexdigest()!=manifest["resources"][name]["sha256"]:

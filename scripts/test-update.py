@@ -16,6 +16,7 @@ def main():
     cli=argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--previous",type=Path,required=True);cli.add_argument("--candidate",type=Path,required=True)
     cli.add_argument("--home",type=Path,required=True);cli.add_argument("--workspace",type=Path,required=True)
+    cli.add_argument("--candidate-archive",type=Path,help="Use the tested portable ZIP for the new version")
     cli.add_argument("--report",type=Path,required=True)
     a=cli.parse_args()
     events=[]
@@ -23,7 +24,16 @@ def main():
         d=Path(tmp)
         root=d/"install"
         archives=[d/"old.zip",d/"new.zip"]
-        packages=[release.pack(b.resolve(),p) for b,p in zip([a.previous,a.candidate],archives)]
+        packages=[release.pack(a.previous.resolve(),archives[0])]
+        if a.candidate_archive:
+            archives[1]=a.candidate_archive.resolve(strict=True)
+            archive_sha=release.file_hash(archives[1])
+            manifest=release.contents(archives[1],archive_sha)[0]
+            if manifest["sha256"]!=release.file_hash(a.candidate.resolve(strict=True)):
+                raise ValueError("Update archive does not contain the expected binary")
+            packages.append({"sha256":archive_sha,"manifest":manifest})
+        else:
+            packages.append(release.pack(a.candidate.resolve(),archives[1]))
         assert packages[0]["manifest"]["sha256"]!=packages[1]["manifest"]["sha256"]
         def sessions(binary):
             result=subprocess.run([binary,"--home",a.home.resolve(),"-C",a.workspace.resolve(),"sessions"],capture_output=True,check=True)

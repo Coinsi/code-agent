@@ -166,6 +166,26 @@ fn peer(fd: RawFd, parent: u32) -> Result<UnixStream> {
     Ok(socket)
 }
 
+// Darwin keeps a dead group leader visible to proc_listpgrppids until wait,
+// yet excludes zombies when signalling a group. kill(-pid, SIGKILL) can then
+// return EPERM. Accept that result only while waitid has reserved *our* exited
+// leader and the kernel confirms there is no second member. A failed query,
+// a running command, or a group with a descendant must never pass this test.
+#[cfg(target_os = "macos")]
+fn exited_leader_only(pid: libc::pid_t) -> bool {
+    let mut members = [0 as libc::pid_t; 2];
+    // SAFETY: libproc takes the buffer length in bytes and returns the number
+    // of PIDs. The buffer has space for two, enough to reject a larger group.
+    let count = unsafe {
+        libc::proc_listpgrppids(
+            pid,
+            members.as_mut_ptr().cast(),
+            std::mem::size_of_val(&members) as libc::c_int,
+        )
+    };
+    count == 1 && members[0] == pid
+}
+
 fn watch() -> Result<i32> {
     let mut args = std::env::args().skip(2);
     let parent = args.next().context("missing owner")?.parse()?;
@@ -223,7 +243,7 @@ fn watch() -> Result<i32> {
     let pid = child.id() as libc::pid_t;
     // Keep the group leader unreaped until all signals have been sent, so no
     // unrelated process can acquire the same PID between observation and kill.
-    let watched = (|| -> Result<()> {
+    let watched = (|| -> Result<bool> {
         socket.write_all(&[1, 0, 0, 0, 0])?;
         loop {
             // SAFETY: no pointers inside a zeroed siginfo_t are dereferenced.
@@ -245,15 +265,23 @@ fn watch() -> Result<i32> {
                 return Err(err.into());
             }
             // SAFETY: waitid succeeded, WNOHANG leaves si_pid zero when idle.
-            if unsafe { info.si_pid() } != 0 || disconnected(&socket, 40)? {
-                break;
+            if unsafe { info.si_pid() } == pid {
+                return Ok(true);
+            }
+            if disconnected(&socket, 40)? {
+                return Ok(false);
             }
         }
-        Ok(())
     })();
     // SAFETY: child created a new session and its PID is reserved by waitid.
     let sent = unsafe { libc::kill(-pid, libc::SIGKILL) };
-    let stopped = sent == 0 || io::Error::last_os_error().raw_os_error() == Some(libc::ESRCH);
+    let errno = (sent != 0)
+        .then(io::Error::last_os_error)
+        .and_then(|e| e.raw_os_error());
+    let stopped = sent == 0 || errno == Some(libc::ESRCH);
+    #[cfg(target_os = "macos")]
+    let stopped = stopped
+        || (errno == Some(libc::EPERM) && matches!(watched, Ok(true)) && exited_leader_only(pid));
     if !stopped {
         let _ = child.kill();
     }

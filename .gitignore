@@ -32,6 +32,8 @@ node_modules/
 /tests-local/
 /desktop-test/
 /native-results.json
+/previous-build/
+/update-results.json
 /schema-tests/
 /isolated/
 /tui-results/

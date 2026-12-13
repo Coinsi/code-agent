@@ -169,6 +169,7 @@ def exercise(a):
         assert cmd("status",install,tool=bundled)==active and active["active"]==key
         assert use("install",package,receipt["sha256"])==active
         assert binary.with_name("config.schema.json").read_bytes()==(HERE.parent/"config.schema.json").read_bytes()
+        assert binary.with_name("OFL.txt").read_bytes()==(HERE.parent/"crates/codeagent-cli/assets/OFL.txt").read_bytes()
         for doc in ("operator-guide.md","README.md"):
             assert "CodeAgent" in binary.with_name(doc).read_text("utf8")
         if a.launcher:

@@ -22,7 +22,7 @@ fn collect(dir: &Path, files: &mut Vec<PathBuf>) {
             }
         } else if matches!(
             path.extension().and_then(|s| s.to_str()),
-            Some("rs" | "toml" | "js" | "cjs" | "html" | "css" | "py")
+            Some("rs" | "toml" | "js" | "cjs" | "html" | "css" | "py" | "ttf")
         ) {
             assert!(ty.is_file(), "source paths must be regular files");
             files.push(path)

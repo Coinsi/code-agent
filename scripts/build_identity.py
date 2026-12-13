@@ -10,7 +10,7 @@ def inputs(root):
            "config.example.toml","config.schema.json","upstream.lock.json"]
     files=[root/f for f in fixed]
     for p in (root/"crates").rglob("*"):
-        if not p.is_file() or p.suffix not in (".rs",".toml",".css",".html",".js",".cjs",".py"):
+        if not p.is_file() or p.suffix not in (".rs",".toml",".css",".html",".js",".cjs",".py",".ttf"):
             continue
         if {"__pycache__","node_modules","target",".git"}.intersection(p.relative_to(root).parts):
             continue

@@ -26,23 +26,12 @@ const PAPER: Color32 = Color32::WHITE;
 
 fn configure(ctx: &egui::Context) {
     let mut fonts = egui::FontDefinitions::default();
-    let base = std::env::var_os("SystemRoot")
-        .map(PathBuf::from)
-        .unwrap_or_else(|| PathBuf::from("C:/Windows"));
-    let dirs = [
-        base.join("Fonts/msyh.ttc"),
-        base.join("Fonts/simhei.ttf"),
-        PathBuf::from("/System/Library/Fonts/PingFang.ttc"),
-        PathBuf::from("/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc"),
-        PathBuf::from("/usr/share/fonts/truetype/wqy/wqy-zenhei.ttc"),
-    ];
-    if let Some(font) = dirs.iter().find_map(|p| std::fs::read(p).ok()) {
-        fonts
-            .font_data
-            .insert("CJK".into(), Arc::new(egui::FontData::from_owned(font)));
-        for family in fonts.families.values_mut() {
-            family.push("CJK".into());
-        }
+    // Prefer the usual Latin / monospace fonts. The regular CJK face is
+    // built in, including on hosts where system fonts live in mobile assets.
+    let cjk = egui::FontData::from_static(include_bytes!("../assets/CodeAgentCJK-Regular.ttf"));
+    fonts.font_data.insert("CJK".into(), Arc::new(cjk));
+    for family in fonts.families.values_mut() {
+        family.push("CJK".into());
     }
     ctx.set_fonts(fonts);
     let mut style = (*ctx.style()).clone();
@@ -71,6 +60,22 @@ fn configure(ctx: &egui::Context) {
     ctx.set_theme(egui::Theme::Light);
     ctx.set_style_of(egui::Theme::Light, style);
 }
+
+fn has_desktop_glyphs(ctx: &egui::Context) -> bool {
+    ctx.fonts_mut(|fonts| {
+        [
+            egui::FontId::proportional(14.),
+            egui::FontId::monospace(14.),
+        ]
+        .iter()
+        .all(|id| {
+            "打开本机项目文件夹权限检查记忆压缩"
+                .chars()
+                .all(|c| fonts.has_glyph(id, c))
+        })
+    })
+}
+
 fn mark(ui: &mut Ui, side: f32) {
     let (rect, _) = ui.allocate_exact_size(Vec2::splat(side), egui::Sense::hover());
     let pt = |x: f32, y: f32| rect.min + vec2(x, y) * side / 40.;
@@ -2003,6 +2008,12 @@ impl eframe::App for Desktop<'_> {
         if let Some(image) = screenshot
             && let Some(path) = self.capture.take()
         {
+            if !has_desktop_glyphs(ctx) {
+                *self.capture_err.lock().unwrap() =
+                    Some("Chinese desktop glyphs unavailable".into());
+                ctx.send_viewport_cmd(egui::ViewportCommand::Close);
+                return;
+            }
             let pixels: Vec<u8> = image.pixels.iter().flat_map(|v| v.to_array()).collect();
             if let Err(e) = image::save_buffer_with_format(
                 path,
@@ -2118,6 +2129,13 @@ pub fn launch(
 #[cfg(test)]
 mod settings_tests {
     use super::*;
+    #[test]
+    fn desktop_labels_render_without_system_font_paths() {
+        let ctx = egui::Context::default();
+        configure(&ctx);
+        let _ = ctx.run(Default::default(), |cx| assert!(has_desktop_glyphs(cx)));
+    }
+
     #[test]
     fn editing_endpoint_does_not_save_unrelated_permissions() -> Result<()> {
         let state = json!({"global":{}});

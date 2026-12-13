@@ -202,6 +202,7 @@ def harness():
                 raise ValueError("external fixture path")
             files[p.relative_to(ROOT).as_posix()]=p.read_bytes()
     for name in ("config.example.toml","config.schema.json","Cargo.lock","upstream.lock.json","LICENSE","NOTICE","docs/quickstart.md","docs/operator-guide.md",
+                 "crates/codeagent-cli/assets/OFL.txt",
                  "vendor/codex/codex-rs/prompts/templates/compact/summary_prefix.md"):
         files[name]=(ROOT/name).read_bytes()
     return files

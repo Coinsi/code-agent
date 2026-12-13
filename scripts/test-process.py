@@ -47,9 +47,16 @@ def drive(binary,evidence):
             assert d["truncated"] and d["bytes"]==len(content) and len(d["text"])<=8192
             assert call("artifact","get",d["artifact"],raw=True)==content
         passed("real failed exit and separate full artifacts beyond preview limits")
-        def spawn(token):
+        def spawn(token, finish=False):
             child=f"from pathlib import Path;import time;Path('{token}.ready').touch();time.sleep(4);Path('{token}.orphan').touch()"
-            return f"import sys,subprocess,time;subprocess.Popen([sys.executable,'-c',{child!r}]);time.sleep(40)"
+            parent=f"import sys,subprocess,time;subprocess.Popen([sys.executable,'-c',{child!r}])"
+            if finish:
+                return parent+f"\nfrom pathlib import Path\nwhile not Path('{token}.ready').exists(): time.sleep(0.02)"
+            return parent+";time.sleep(40)"
+        # Normal completion must also close descendants holding both pipes.
+        # No stale PID is signalled after the group leader has been reaped.
+        v=call("run","--timeout-secs","8",sys.executable,"-c",spawn("finish",finish=True))
+        assert v["status"]=="completed" and v["exit"]==0 and (project/"finish.ready").exists(),v
         proc=call("run","--background",sys.executable,"-c",spawn("stop"))
         jid=proc["id"]
         try:
@@ -67,7 +74,7 @@ def drive(binary,evidence):
         assert v["status"]=="timeout" and (project/"timeout.ready").exists(),v
         time.sleep(3)
         assert not any(project.glob("*.orphan"))
-        passed("detached supervisor, wait/cancel from fresh commands, descendant cleanup on timeout and cancellation")
+        passed("detached supervisor, wait/cancel from fresh commands, descendant cleanup on normal exit, timeout and cancellation")
         record=next(s.home.rglob("executions/"+jid+".json"))
         old=json.loads(record.read_bytes())
         base.write(record,dict(old,status="running"))

@@ -9,6 +9,10 @@ on:
         default: macos-arm64
         type: choice
         options: [macos-arm64, macos-x64, windows-x64, linux-x64]
+      previous_sha256:
+        description: Optional trusted SHA-256 of a cached previous binary to require the upgrade and rollback test
+        type: string
+        default: ""
 
 permissions:
   contents: read
@@ -89,6 +93,16 @@ jobs:
         with:
           path: target/optimized/release
           key: native-v1-${{ inputs.platform }}-${{ hashFiles('Cargo.lock','rust-toolchain.toml','upstream.lock.json','.cargo/config.toml') }}
+      - name: Preserve a verified previous build for the update test
+        if: inputs.previous_sha256 != ''
+        env:
+          PREVIOUS_SHA: ${{ inputs.previous_sha256 }}
+        run: |
+          if ($env:PREVIOUS_SHA -cnotmatch '^[a-f0-9]{64}$') { throw 'Invalid previous SHA-256' }
+          $leaf=if ($IsWindows) { 'codeagent.exe' } else { 'codeagent' }
+          $old=Join-Path (New-Item -ItemType Directory -Path previous-build).FullName $leaf
+          Copy-Item -LiteralPath "target/optimized/release/$leaf" -Destination $old
+          if ((Get-FileHash -LiteralPath $old).Hash -ne $env:PREVIOUS_SHA) { throw 'Previous build digest mismatch' }
       - name: Compile the release
         env:
           CARGO_NET_OFFLINE: "true"
@@ -127,6 +141,12 @@ jobs:
             if ($LASTEXITCODE) { exit $LASTEXITCODE }
           }
           Get-ChildItem assets -File | Get-FileHash -Algorithm SHA256 | Format-List
+      - name: Upgrade and roll back a saved session
+        if: inputs.previous_sha256 != '' && !cancelled() && steps.package.outcome == 'success'
+        run: |
+          $leaf=if ($IsWindows) { 'codeagent.exe' } else { 'codeagent' }
+          python scripts/test-update.py --previous "previous-build/$leaf" --candidate "package-input/$leaf" --candidate-archive "assets/CodeAgent-$env:PRODUCT_ARCH.zip" --home installation/home --workspace installation/project --report update-results.json
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
       - name: Verify local child commands on macOS
         if: runner.os == 'macOS'
         shell: bash
@@ -143,7 +163,7 @@ jobs:
         if: ${{ !cancelled() && steps.package.outcome == 'success' }}
         run: |
           $bin=if ($IsWindows) {'target/optimized/release/codeagent.exe'} else {'target/optimized/release/codeagent'}
-          python scripts/accept.py --binary $bin --out contracts --jobs 1 --only schema guide verification memory providers basic policy cli
+          python scripts/accept.py --binary $bin --out contracts --jobs 1 --only schema guide verification memory providers basic policy cli process
           $result=$LASTEXITCODE
           # A failure here still permits independent diagnostics, never publishing.
           if ($result) {
@@ -185,6 +205,7 @@ jobs:
             inventory/THIRD-PARTY-NOTICES.txt
             inventory/dependencies.spdx.json
             installation/package.json
+            update-results.json
             native-results.json
             isolated/appcontainer.json
             desktop-test/setup.png

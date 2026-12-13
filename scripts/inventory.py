@@ -300,6 +300,15 @@ def generate(target, out, binary=None, archive=None, pinned=None):
             "Original notices and declared authors are listed below. Source locations identify the versions used.",
             "License expressions are declarations from each Cargo manifest. Automated collection may need corrections.",
             "Cargo.lock SHA-256 "+locked,"OpenAI Codex "+commit,"Review items: "+str(len(warnings)),*warnings]
+    font="crates/codeagent-cli/assets/CodeAgentCJK-Regular.ttf"
+    if font in items:
+        font_notice=read_text(ROOT/"crates/codeagent-cli/assets/OFL.txt")
+        if "SIL OPEN FONT LICENSE" not in font_notice:
+            raise ValueError("Missing desktop font license")
+        header.extend(["", "Embedded CodeAgent CJK Regular, SHA-256 "+items[font],
+                       "Modified from Noto Sans SC. Static weight 400, renamed, all original characters retained.",
+                       "https://github.com/google/fonts/tree/97b86ff6f36da243cc5de16185f9e82eebec2970/ofl/notosanssc",
+                       font_notice,""])
     body=header+index
     for sha,notice in sorted(contents.items()):
         body.extend(["","\n--- "+sha[:16]+" ---",*texts[sha],"",notice])

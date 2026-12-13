@@ -62,8 +62,9 @@ ROOT = Path(__file__).resolve().parents[1]
 CLASSIC = {"LICENSE":"LICENSE","NOTICE":"NOTICE","README.md":"README.md","config.example.toml":"config.example.toml",
              "package-release.py":"scripts/package-release.py", "update_feed.py":"scripts/update_feed.py",
              "requirements-update.txt":"scripts/requirements-update.txt"}
-RESOURCES = {**CLASSIC, "README.md":"docs/quickstart.md","config.schema.json":"config.schema.json",
+PORTABLE = {**CLASSIC, "README.md":"docs/quickstart.md","config.schema.json":"config.schema.json",
              "operator-guide.md":"docs/operator-guide.md"}
+RESOURCES = {**PORTABLE, "OFL.txt":"crates/codeagent-cli/assets/OFL.txt"}
 LAUNCHER = "CodeAgent Desktop.exe"
 INVENTORY = {"inventory.json", "dependencies.spdx.json", "THIRD-PARTY-NOTICES.txt"}
 MAX_BUNDLE = 768 << 20
@@ -97,9 +98,9 @@ def recognized(resources, *, archive=False):
     # Legacy resource-free receipts are only valid for the original format.
     if not resources:
         return not archive
-    layouts = [set(CLASSIC), set(RESOURCES)]
+    layouts = [set(CLASSIC), set(PORTABLE), set(RESOURCES)]
     if os.name == "nt":
-        layouts.append(set(RESOURCES) | {LAUNCHER})
+        layouts.extend([set(PORTABLE) | {LAUNCHER}, set(RESOURCES) | {LAUNCHER}])
     return any(set(resources)==layout|extra for layout in layouts for extra in [set(), INVENTORY])
 
 
