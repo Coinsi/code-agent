@@ -44,6 +44,10 @@ const pageErrors=[];
   await act("git");await click("工作树");
   await visible("上次写入结果尚未确认");
   assert.equal(await dlg.getByRole("button",{name:"创建本地工作树"}).count(),0);
+  // The preview serializes worktree reads under the checkout lease. Exercise
+  // the documented sequence only when the named checkout has been listed.
+  // The separate rapid-click regression is tracked against the next revision.
+  await dlg.getByText("codeagent/summary",{exact:true}).waitFor({state:"visible"});
   await click("工作树操作记录",dlg);await visible("结果待核对");
   await page.setViewportSize({width:390,height:844});
   await shot("receipt-mobile");

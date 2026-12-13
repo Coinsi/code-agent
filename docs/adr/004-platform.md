@@ -1,5 +1,11 @@
 # ADR-004: 平台隔离与显式限制
 
+## 2026-12-14 更新
+
+预览版按平台显式选择 AppContainer、WSL2、Docker、bubblewrap 或 Seatbelt。诊断会展示实际选择与探测结果。当前平台检查的边界见[版本记录](../implementation-status.md)与[操作手册](../operator-guide.md)。
+
+## 2026-10-23 原始决策
+
 2026-10-23。Windows 平台夹具证明部分 PowerShell/ConPTY/Job Object 机制可用，不能自动归因到产品内核完整行为。详见 platform-baseline.md。
 
 上游 Windows 沙箱 provisioning 使用系统级账户、服务与网络策略。仅重命名 home 不足以证明与现有 Codex 安装隔离。首轮产品将 OS sandbox 报告为 unavailable，`sandbox.required=true` 失败关闭，不静默降级。

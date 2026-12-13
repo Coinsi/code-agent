@@ -1,0 +1,112 @@
+{
+  "schema": 1,
+  "status": "passed",
+  "architecture": "macos-arm64",
+  "run": 49158190373,
+  "attempt": 1,
+  "run_url": "https://github.com/Coinsi/code-agent/actions/runs/49158190373",
+  "commit": "0d9e274f50714c9207d23ea63f591fa97a87157f",
+  "platform": "macOS-15.8.3-arm64-arm-64bit-Mach-O",
+  "build": {
+    "host": "aarch64-apple-darwin",
+    "inputs": 120,
+    "lock_sha256": "9c083009ac296f9b8785b0af0f2fdb0b7080b24e2b79ccda6c2b4b58b6e659dc",
+    "profile": "release",
+    "protocol": 1,
+    "rust_version": "1.99",
+    "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
+    "schema": 1,
+    "source_sha256": "7429f15d018648c4d34153e432b30b0922dbd9d0fa0e6d8fe24503b3d5051d1f",
+    "target": "aarch64-apple-darwin",
+    "upstream_commit": "a3d93e1e692f1144cf8685175a5d1f6bf7294f57",
+    "version": "0.1.0-dev.1"
+  },
+  "binary_sha256": "d4f743499f79d9b7febba035383f0671aad98c2557e66eb5cfae6a6a03b75b3a",
+  "assets": {
+    "CodeAgent-macos-arm64-app.zip": "96cd230670be51327224bc88a60924a9d08d2f1d38425a15bc745ab0734dec82",
+    "CodeAgent-macos-arm64.zip": "89cb4e6d4fa05f461048cba1369c15fc554dbb6d5d13130e831d98b1aecd6ed0"
+  },
+  "inventory": 956,
+  "installation": 10,
+  "native_execution": true,
+  "native_cases": {
+    "workspace_write": [
+      "diagnostic",
+      "network",
+      "outside-write",
+      "private-read",
+      "shell",
+      "workspace-write"
+    ],
+    "read_only": [
+      "diagnostic",
+      "network",
+      "outside-write",
+      "private-read",
+      "shell",
+      "workspace-write"
+    ]
+  },
+  "appcontainer": 0,
+  "desktop": {
+    "width": 1024,
+    "height": 653,
+    "sha256": "75c78d6d92ae2e14ff57f056a3c7e5b04e6a43b53838c14510c29a82aca321b1"
+  },
+  "suites": {
+    "basic": {
+      "checks": 13,
+      "report_sha256": "44ae61630a0947ebc036b4808f9d273d65c553177b9ed8e042bccd4a94426572"
+    },
+    "cli": {
+      "checks": 6,
+      "report_sha256": "1127675cddabf06e9d61f8b81599ba3306feadb57d2cde0c079d1e0c0c5ad8e3"
+    },
+    "guide": {
+      "checks": 8,
+      "report_sha256": "3e8e7110bffaadc8437c3292582af69231f2e3186f4a9924d20005d3b6a56ccb"
+    },
+    "memory": {
+      "checks": 6,
+      "report_sha256": "ef9074baa378268b3c10bf050190ddf9310c795504d6f42ed2396e3c868ffb09"
+    },
+    "policy": {
+      "checks": 6,
+      "report_sha256": "0a27a9fd5148be5a636dd53390319528ed797a1f1356b478acc37b1e651968ea"
+    },
+    "process": {
+      "checks": 6,
+      "report_sha256": "399d239a8ad8c1975827d92026c768b370f2b4371a17f66b7e7a21adce2d29c6"
+    },
+    "providers": {
+      "checks": 45,
+      "report_sha256": "1d94f24f319c73b0cb6214e3ede8f53dbb272702afd5b7462a8d91ba273b500a"
+    },
+    "schema": {
+      "checks": 6,
+      "report_sha256": "3079874f19fafeccf171d80ee6d672e4553e96d3c5f18bfa05821f0de9ea922a"
+    },
+    "verification": {
+      "checks": 14,
+      "report_sha256": "b52c208ac2beb1f13ee4332f1a8180b9e618cf2f3ff50d3657f63b0b915cad36"
+    }
+  },
+  "reports": {
+    "installation/package.json": "8e556a554af3aea2801328880442c0d0e84784675087800182ec910f0458b980",
+    "inventory/inventory.json": "8d118627624abbb26f3f6e369688402b342f3ff7691c4e205f3f6396125f5912",
+    "contracts/acceptance-public.json": "f4e2c9eddd0000f25487b3ad76efad9e13fd451cec007980a8caba3cb063e8e4",
+    "native-results.json": "a699269a8a71b89859cff214d1468bff40a9c3fb63d8b48e921bb881b69febde",
+    "update-results.json": "4485197843cdc0fac1dc77cf3e452cee1dccc751b2e3d6f6f59db9457249a8bf"
+  },
+  "update": {
+    "previous_binary_sha256": "2ed0d6afcb37957da681417feea299d029f0681768c01dc67f63e3111b69e2d9",
+    "sessions": 1,
+    "events": [
+      "installed_previous_and_read_history",
+      "invalid_update_preserved_active",
+      "installed_candidate_and_read_same_history",
+      "rolled_back_and_read_same_history",
+      "detected_installed_binary_corruption"
+    ]
+  }
+}

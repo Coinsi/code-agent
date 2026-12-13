@@ -1,19 +1,21 @@
 # 50 项路线图实施与本地验收
 
+> 本文记录当时的功能与限制。预览版请看[下载与启动](../README.md#下载与启动)和[逐项验收](verification.md)。文内 `evals/runs/` 为本机记录，仓库仅保留核对摘要。
+
 2026-12-09。本批纳入上轮全部 42 项「计划中」，并补入 F003、F004、F010、F011、F030、F066、F083、F107。每个编号沿用 120 项原始矩阵。下表写明本批交付和完整验收还需要的条件。真实模型调用为 0。
 
 按原矩阵的通过条件，本批有 **5 项通过、43 项部分通过、2 项实现中**。通过的五项是 F017 文件新建、删除与重命名，F030 会话管理，F063 检索索引失效，F072 旧版 HTTP+SSE 桥接，以及 F084 工作树差异检查、合并与复验。验收平台为 Windows，协议对端为回环夹具。两个实现中的条目分别是 Linux 和 macOS 原生隔离。
 
 ## 本地验收结果
 
-- 最终 Windows 构建通过 15 组新增验收，留下 140 条编号命令记录。另行启动的会话、控制服务和压力测试记录在相应的专用文件中。[逐组结果](../evals/runs/roadmap50-final-20261209/result.json)
-- 原有 15 组功能、12 项权限回归和 24 个 Rust 测试通过。记忆、压缩、真实 VS Code 扩展宿主和 Docker 均在功能回归中执行。[原有功能](../evals/runs/roadmap-baseline-verified-20261209/result.json) · [权限检查](../evals/runs/roadmap-permissions-verified-20261209/20261209T104020937793Z-3a4856b1/result.json)
-- 同一会话经过 30 个 CLI 进程连续续接。每次都验证了终态和轮次答案，单轮耗时中位数约 0.39 秒，采样到的进程树内存峰值约 107 MiB，结束时登记的子进程均已退出。时间来自本机回环模型。[逐轮采样](../evals/runs/roadmap50-final-20261209/soak.json)
-- 固定的 4 个任务同时在本轮的两个构建上跑通。修复计算器的用例实际修改了源码并运行了 3 个单测。两个构建的离线运行时间与完整失败记录均可查看。[任务对照](../evals/runs/roadmap-tasks-verified-20261209/summary.json)
-- Windows 包安装、损坏拒绝、升级和回退通过。升级和回退前后读回同一批 16 个会话 ID。本地固定上游的 4 道回归也通过。[更新结果](../evals/runs/roadmap-update-verified-20261209.json) · [上游回归](../evals/runs/roadmap-gates-verified-20261209.json)
-- 在 WSL2 Ubuntu 上直接检查了 bubblewrap 的 shell、只读系统文件、网络和 PID 命名空间。该环境缺少构建 Linux 产品所需的 Rust 与 C 工具链。macOS 仅配置了后端与 CI。[WSL2 后端探测](../evals/runs/roadmap-wsl-namespace-20261209.json)
+- 最终 Windows 构建通过 15 组新增验收，留下 140 条编号命令记录。另行启动的会话、控制服务和压力测试记录在相应的专用文件中。逐组结果（`evals/runs/roadmap50-final-20261209/result.json`）
+- 原有 15 组功能、12 项权限回归和 24 个 Rust 测试通过。记忆、压缩、真实 VS Code 扩展宿主和 Docker 均在功能回归中执行。原有功能（`evals/runs/roadmap-baseline-verified-20261209/result.json`） · 权限检查（`evals/runs/roadmap-permissions-verified-20261209/20261209T104020937793Z-3a4856b1/result.json`）
+- 同一会话经过 30 个 CLI 进程连续续接。每次都验证了终态和轮次答案，单轮耗时中位数约 0.39 秒，采样到的进程树内存峰值约 107 MiB，结束时登记的子进程均已退出。时间来自本机回环模型。逐轮采样（`evals/runs/roadmap50-final-20261209/soak.json`）
+- 固定的 4 个任务同时在本轮的两个构建上跑通。修复计算器的用例实际修改了源码并运行了 3 个单测。两个构建的离线运行时间与完整失败记录均可查看。任务对照（`evals/runs/roadmap-tasks-verified-20261209/summary.json`）
+- Windows 包安装、损坏拒绝、升级和回退通过。升级和回退前后读回同一批 16 个会话 ID。本地固定上游的 4 道回归也通过。更新结果（`evals/runs/roadmap-update-verified-20261209.json`） · 上游回归（`evals/runs/roadmap-gates-verified-20261209.json`）
+- 在 WSL2 Ubuntu 上直接检查了 bubblewrap 的 shell、只读系统文件、网络和 PID 命名空间。该环境缺少构建 Linux 产品所需的 Rust 与 C 工具链。macOS 仅配置了后端与 CI。WSL2 后端探测（`evals/runs/roadmap-wsl-namespace-20261209.json`）
 
-Windows ZIP 包的 SHA-256 为 `d1d309b779e00bca4beed9ef708ff59dbda457d6597b310f220fad8b3cc912d2`。包内 CLI 的哈希和各项验收边界见运行记录。[Windows 包](../evals/runs/roadmap50-final-20261209/codeagent-windows-x64.zip) · [构建与验收记录](../evals/runs/roadmap50-final-20261209/provenance.json)
+Windows ZIP 包的 SHA-256 为 `d1d309b779e00bca4beed9ef708ff59dbda457d6597b310f220fad8b3cc912d2`。包内 CLI 的哈希和各项验收边界见运行记录。Windows 包（`evals/runs/roadmap50-final-20261209/codeagent-windows-x64.zip`） · 构建与验收记录（`evals/runs/roadmap50-final-20261209/provenance.json`）
 
 ## 文件、运行与会话
 

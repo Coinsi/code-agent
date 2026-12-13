@@ -1,8 +1,8 @@
 {
   "schema": 1,
   "as_of": "2026-12-14",
-  "windows": "quality-win-08",
-  "linux": "quality-linux-04/contract",
+  "windows": "quality-win-12",
+  "linux": "quality-linux-08/contract",
   "supplementary": {
     "local": [
       "windows",
@@ -90,8 +90,8 @@
     ],
     "editor": [
       "windows",
-      "editor-03/editor.json",
-      "VS Code 本机模型",
+      "editor-05/editor.json",
+      "VS Code 安装、使用及卸载",
       "local-model",
       5
     ],
@@ -104,7 +104,7 @@
     ],
     "native": [
       "linux",
-      "linux-export-05/native.json",
+      "linux-export-08/native.json",
       "Linux 产品的 bubblewrap 实测",
       "platform",
       12
@@ -146,29 +146,29 @@
     ],
     "latency": [
       "windows",
-      "latency-05/latency.json",
-      "长历史及本机响应",
+      "latency-07/latency.json",
+      "历史分页与本机响应",
       "performance",
       12
     ],
     "linuxLatency": [
       "linux",
-      "linux-export-03/release-latency.json",
-      "Linux 优化版响应",
+      "latency-linux-02/latency.json",
+      "历史分页与本机响应",
       "performance",
       12
     ],
     "soak": [
       "windows",
-      "soak-02/soak.json",
-      "长时间稳定性",
+      "soak-04/soak.json",
+      "8 小时长会话与进程回收",
       "performance",
-      720
+      1440
     ],
     "inventory": [
       "windows",
-      "inventory-10/host/inventory.json",
-      "Windows 构建、依赖和许可核对",
+      "native-win-01/inventory/inventory.json",
+      "Windows 构建、依赖及第三方声明",
       "inventory",
       900
     ],
@@ -181,22 +181,22 @@
     ],
     "channel": [
       "windows",
-      "upgrade-04/channel.json",
-      "更新渠道与回退",
+      "upgrade-06/channel.json",
+      "本机更新源及回退",
       "upgrade",
       9
     ],
     "package": [
       "windows",
-      "package-03/package.json",
-      "便携安装包与双入口桌面启动",
+      "package-05/package.json",
+      "便携包、桌面启动及本机模型",
       "package",
-      11
+      12
     ],
     "ci": [
       "macos",
-      ".github/workflows/ci.yml",
-      "仅有 CI 定义，未运行",
+      ".github/workflows/packages.yml",
+      "原生构建定义",
       "definition",
       0
     ],
@@ -223,8 +223,8 @@
     ],
     "gitea": [
       "linux",
-      "gitea-03/gitea.json",
-      "独立 Gitea 服务与真实私有仓库 PR",
+      "gitea-06/gitea.json",
+      "真实 Gitea 私有仓库及 PR",
       "platform",
       7
     ],
@@ -237,8 +237,8 @@
     ],
     "macDependencies": [
       "windows",
-      "inventory-10/aarch64-apple-darwin/inventory.json",
-      "交叉核对 macOS 依赖声明",
+      "inventory-16/aarch64-apple-darwin/inventory.json",
+      "交叉检查 macOS 依赖图",
       "target-graph",
       900
     ],
@@ -258,10 +258,81 @@
     ],
     "typed": [
       "windows",
-      "typed-providers-04/typed-providers.json",
+      "typed-providers-06/typed-providers.json",
       "官方 SDK 类型与严格本地协议端点",
       "integration",
       3
+    ],
+    "inventoryLinux": [
+      "linux",
+      "linux-export-08/inventory/inventory.json",
+      "Linux 构建、依赖及第三方声明",
+      "inventory",
+      900
+    ],
+    "packageLinux": [
+      "linux",
+      "package-linux-03/package.json",
+      "便携包、文件编辑与重装",
+      "package",
+      10
+    ],
+    "upgrade": [
+      "windows",
+      "upgrade-06/update.json",
+      "旧版本升级、回退与会话兼容",
+      "upgrade",
+      5
+    ],
+    "reconnect": [
+      "windows",
+      "follow-up-11/follow-up.json",
+      "提交过程中刷新和恢复",
+      "integration",
+      9
+    ],
+    "scopedLocal": [
+      "windows",
+      "local-suite-11/summary.json",
+      "限定编辑文件的 50 题三轮运行",
+      "local-model",
+      150
+    ],
+    "releaseModel": [
+      "linux",
+      "release-linux-model-01-report/summary.json",
+      "Linux 发行程序与本机模型独立编码任务",
+      "local-model",
+      40
+    ],
+    "winBuild": [
+      "windows",
+      "docs/validation/windows-x64.json",
+      "Windows x64",
+      "native-build",
+      110
+    ],
+    "linuxBuild": [
+      "linux",
+      "docs/validation/linux-x64.json",
+      "Linux x64",
+      "native-build",
+      110
+    ],
+    "macArm": [
+      "macos",
+      "docs/validation/macos-arm64.json",
+      "macOS Apple 芯片",
+      "native-build",
+      110
+    ],
+    "macIntel": [
+      "macos",
+      "docs/validation/macos-x64.json",
+      "macOS Intel",
+      "native-build",
+      110
     ]
-  }
+  },
+  "product_commit": "0d9e274f50714c9207d23ea63f591fa97a87157f"
 }

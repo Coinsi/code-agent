@@ -1,0 +1,2629 @@
+{
+  "schema": 2,
+  "source_sha256": "7429f15d018648c4d34153e432b30b0922dbd9d0fa0e6d8fe24503b3d5051d1f",
+  "inputs": {
+    ".cargo/config.toml": "23d116a42375ee315147b5ff71456699bd510975a64d367cf78ede5d1122530e",
+    "Cargo.lock": "9c083009ac296f9b8785b0af0f2fdb0b7080b24e2b79ccda6c2b4b58b6e659dc",
+    "Cargo.toml": "7f1f08839486ad0dfa2891f7ceddf5593f2791fd490779bf5d28be3f9dd082d5",
+    "config.example.toml": "1ad681b0dc4faf2bfbaf17feb091751288154f5b5f7c1883e2a8d5ecd978597f",
+    "config.schema.json": "cb4ea00817298483d581a172f50b9d50281039d4bff9bc8b28b71cccd9694cee",
+    "crates/codeagent-cli/Cargo.toml": "3ae31d0d869bcfdb2aea14eb7fbf4c17645287185e0724741744970139d965e0",
+    "crates/codeagent-cli/assets/CodeAgentCJK-Regular.ttf": "74edac22a2eb92c63e147258aa0ce3487494d672b56d4a9207c047368a2edc85",
+    "crates/codeagent-cli/src/client.rs": "85b5dc14910128c4d0e58f6b6895da29bf941c5008e62cc168262ab9fa2163db",
+    "crates/codeagent-cli/src/desktop.rs": "3715ec63d38a8b0638de2649c57be5d9ad666b3c6119b85168a5cfbe6d26d398",
+    "crates/codeagent-cli/src/main.rs": "784380ba04990b51e0ce4c83393bd8866c5a7c8670066568e6d0ce36332cbe77",
+    "crates/codeagent-cli/src/native_ui.rs": "25529e0cb0f7929d9cff3c1bb27dadc2de8a511fc6293784ac41a3870f7a2ddc",
+    "crates/codeagent-cli/src/native_ui/proposal.rs": "2b5734fbad8d272afb841fe5d2191f44cbd74db77fe49b8be825e684821f049e",
+    "crates/codeagent-cli/src/native_ui/setup.rs": "1317bb4c8fb31fb94f2113aba6e6ffe4f40936eac822b0dd9950328517cdb35f",
+    "crates/codeagent-cli/src/native_ui/setup/picker.rs": "eaea5aa7f04ae39ceb640854f9aa362a897f43889aa8edd15ba660992a4cd9b2",
+    "crates/codeagent-cli/src/operations.rs": "788c041a2ff4495ceb9ff236fefce4ab9ed8c3a80776d5ba9748d4c73c5298d7",
+    "crates/codeagent-cli/src/tui.rs": "484e87f4c59974de0458c6fd08318d6bd2df0cc8f5f22b55d9325ead2aea7283",
+    "crates/codeagent-cli/src/ui.rs": "079ee1808fcf44294bcadad81eb5089aa6ac7353550a7a5471327e4322e7ec7b",
+    "crates/codeagent-cli/src/ui/drafts.rs": "013f20038addd5629bd845214a84d2f46eef5a93a77d269ae060aa16fc8a1ac5",
+    "crates/codeagent-cli/ui/companion.html": "383e16c51b8833c4ed070120cccff574a8ba954d03f1ba6a5b9452e6c06c9664",
+    "crates/codeagent-cli/ui/companion.js": "157bf20c1360780d533f19f963a679aaf3432aaf0f0ae29113aa3fff24cb48b6",
+    "crates/codeagent-cli/ui/drafts.js": "fe3edcb52128bfcfe6cce43623953a9e1b2339a9e940038e90088ddaf65209d6",
+    "crates/codeagent-cli/ui/index.html": "f8821ebc52ec69574f05997fb66e8a2a9cd32b47bfc0b339e8fb444d250a037a",
+    "crates/codeagent-cli/ui/ui.css": "e56f835980d4a3587548932f71281fc0647a9661138f7cda3ad948d9b9bac780",
+    "crates/codeagent-cli/ui/ui.js": "bc41490bb3cb6f84221368c85a73ee6c2d717f3fa0bc0ae853fd49dd7d8daf23",
+    "crates/codeagent-config/Cargo.toml": "16ce876334790e896bdf5d1056650c18e6f202f19f481587dd0e39a266f9f78d",
+    "crates/codeagent-config/src/lib.rs": "328afcb331f4b00819b330da137bda9bd0d759a7cb0df904b338c82cba713b60",
+    "crates/codeagent-config/src/policy.rs": "ddbbca474a15c9fbd08e346c66e67cfb6031a8f8e84ea2d35f44f8e573989d7e",
+    "crates/codeagent-config/tests/config_behavior.rs": "d01759bc50182da91f47153243d8bde171c7f7a519d4cd08ad609301120210c1",
+    "crates/codeagent-engine/Cargo.toml": "4583bd71d5f3def22b83b2ea459608216208f9b3201b73cc33ac206f6a24d258",
+    "crates/codeagent-engine/src/agents.rs": "495c69c41165b2202715624dc4b54cbb32860553c5cb5a18889f1c4fe5f86f8a",
+    "crates/codeagent-engine/src/artifacts.rs": "9c2ca38e8530182219c571ce8618b32373cd9bd6f40c103be7a11b0c5a037d8d",
+    "crates/codeagent-engine/src/audit.rs": "2b626494c8109ab0c3d912ab7748ea852e2d1e80903111cfbffcdb1f1d8fbfb5",
+    "crates/codeagent-engine/src/brief.rs": "63db4589649d672ac46e55eae4a9de5f939e02c96ec271bd66f9d320a456df07",
+    "crates/codeagent-engine/src/browser.cjs": "4ab69dfcfb26509930855867638d6907a0a459626a73b76015635ff5a5530cf8",
+    "crates/codeagent-engine/src/browser.rs": "8f912f710a66a06f341ea18c4f8dd18a0e1f27475d4d4ef864693dea3b906a0c",
+    "crates/codeagent-engine/src/changes.rs": "7208607c6375f3bf028a7cdd03f6870b6746746551770232b7e4f1ac9963fe99",
+    "crates/codeagent-engine/src/changes/install.rs": "088a3ad04bcd293d712770f1f9fa5afeaec14338677775ea12a64787c7fff096",
+    "crates/codeagent-engine/src/changes/install/unix.rs": "641c3f94ab835ff4c84ef255992f8d5a997b80c417a3cdf112095a2a97689afc",
+    "crates/codeagent-engine/src/changes/install/windows.rs": "a7a3531eeb0baa6edab6ea34f87c1bf9ee790cc4eefe864b5317aad8c7cbfddc",
+    "crates/codeagent-engine/src/changes/patch.rs": "9a3805f0a919b5187e61da57699befe972b43cada826527b23ff06d3314ccf14",
+    "crates/codeagent-engine/src/companion.rs": "3ec831032bb291d0adbbf9b57d10e6227a271aa039c55e9dcb6b3c1a5fccda30",
+    "crates/codeagent-engine/src/container.rs": "4a8db5c3e4f86903a2cad1864d531bc0cac156381bfca47e016c0e5372096bb9",
+    "crates/codeagent-engine/src/context.rs": "16cf663a6fd59e2a43f013c026f3f9742c639409352e2a1f7124c1ee8efe7df1",
+    "crates/codeagent-engine/src/control.rs": "5ea4b57fd85fedcb4f57d46fe142885d980a47b184aa977c04f98b17b93c94a9",
+    "crates/codeagent-engine/src/edit_scope.rs": "29618b4a98dfd1c94e47d5d25dfa2f2140cf3c89caeb4a7be2a7605683ff63eb",
+    "crates/codeagent-engine/src/executions.rs": "ce7b14dd9d7d402a58f13f2f5d4da33db8fee2334fb32b7b98d5e6b8709c9815",
+    "crates/codeagent-engine/src/executions/watch.rs": "eb4f8315840d2d6434bd85b109eefe442539d7d08d62ed4b0fadcc08bcd23f6a",
+    "crates/codeagent-engine/src/extensions.rs": "2289f401741576c45292da7ca3cba0f80fe180c2f0755e7f12d129c27a1cd908",
+    "crates/codeagent-engine/src/git_ops.rs": "d37c5ed28f28850c838944ca1d75bfd1f87bf5baa7d26397eea9632d3edc72ac",
+    "crates/codeagent-engine/src/git_ops/journal.rs": "324ceac7dd88b5f3259c674f5b9e7e43fcf324de62d2608d287ca6951346f2aa",
+    "crates/codeagent-engine/src/git_ops/pulls.rs": "05584213895878df5cd4914dfd215eb70a84b68c4a2b0fda6295bf45dbc24717",
+    "crates/codeagent-engine/src/git_ops/sync.rs": "852b47fbb11fb068ae02453353e83652394209222937e851410482204d1c1b54",
+    "crates/codeagent-engine/src/inference.rs": "76f07c7886d5a09aee39e526e3ba6849ca127f67b2eee43c3daee5bb415e0344",
+    "crates/codeagent-engine/src/inference/pool.rs": "e3a70f397e7e3a7b35f7189a57c4f02fb1aeedb4f2df804e04c82b072bafa5be",
+    "crates/codeagent-engine/src/integrations.rs": "00b7b8121e55c328e29f380c4c957a1bcf1545ccde741365bd3829a80451dad8",
+    "crates/codeagent-engine/src/isolation.rs": "a6b22be7d94c085ec506069807d178d82c8a7a79a7bf90cfb8d286dc065ffe52",
+    "crates/codeagent-engine/src/language.rs": "44d89646ad66a9f92e354940e3f9cfcdf3f564427e57b58dc71a1986944bde5e",
+    "crates/codeagent-engine/src/ledger.rs": "6c0a90b070aeb345131d2ced782d2c8b92b2dc19112424a425f5228a355a4bd8",
+    "crates/codeagent-engine/src/ledger/meter.rs": "af21419ffefa073601dbb557747e9dc619b73d667cdbf7008a416156afacf95e",
+    "crates/codeagent-engine/src/lib.rs": "7bfe5684901188b16c46c792cd4e4e4fd7654116a9a409b0345131648ad7d1a2",
+    "crates/codeagent-engine/src/live.rs": "9bd5fb125391863bc7326d965df970b670f3f9cac246ec50a2c9f532a08f3191",
+    "crates/codeagent-engine/src/live/queue.rs": "52974c62e195486e19d99dad755ceb0131bc4958a29b606622adb4f179a37526",
+    "crates/codeagent-engine/src/local_inference.py": "17880b7c9aaf4441d6a317beb2b335b2d52ca9538d81b648c32320b79e77df00",
+    "crates/codeagent-engine/src/local_model.rs": "2ac6af4ec574a9c3150e1e219420f0aadabe36571f22bb24f65908e0aadce800",
+    "crates/codeagent-engine/src/local_model/shortcut.rs": "547cd2be057d97a30df492877be10f48cde4ba0adddbe76d4f74aded72e57bd3",
+    "crates/codeagent-engine/src/local_state.rs": "df5295b0b2631a3dc260d474f273e3488017e50e574f8392aec854465f5468e4",
+    "crates/codeagent-engine/src/local_state/checkout.rs": "36e021a1555dc65d0348d2131fe69d6bdc768a1804b795f34090b8d67209b010",
+    "crates/codeagent-engine/src/mcp_auth.rs": "2d16ea1626bfaa7a5dd7fe51f458ecfcfb19015cfa33fc86c84c46b8a22941db",
+    "crates/codeagent-engine/src/mcp_http.rs": "11c65980769c17bece4e5878e7b12cfbeaa961abff2d5c1c840761bfba04770a",
+    "crates/codeagent-engine/src/mcp_http/interaction.rs": "4b2f4c663ee8b6be144ae4e243859ced65f3392f0ba337622732a1f6c023f304",
+    "crates/codeagent-engine/src/memory.rs": "7b006306052f347886df2bb231048c7de0e89757573898b573fd1745f61202e5",
+    "crates/codeagent-engine/src/memory/backups.rs": "b21b498bd0d12d6a798acf51f101fbadc1e7222780010c28e469ff1ca657bb24",
+    "crates/codeagent-engine/src/memory/history.rs": "300bc150a3f5343909d292a5328433d812d27a9601200d56682764c25818d773",
+    "crates/codeagent-engine/src/native.rs": "1125dc69e853a4e75aa568a448d77fa8a25ec0f5e188231dba0bbc077509350f",
+    "crates/codeagent-engine/src/native/windows.rs": "071abf80d2571f9bc2c514839debacf6a73dd652b267df640e20c29078a55bec",
+    "crates/codeagent-engine/src/packs.rs": "3b3444efceca792998c0afea0d8fd19c2232cc0784d8146f6e3e3a358e96db04",
+    "crates/codeagent-engine/src/packs/purge.rs": "af392f37a9d32188bcd242b6777be3953bc9e331351a738b8be8728c53e8b635",
+    "crates/codeagent-engine/src/packs/sources.rs": "3e3bfdd9f17ee4d51956d4225713107e34c9cf7748046bae4fc7560499a70ffe",
+    "crates/codeagent-engine/src/permissions.rs": "01dad85a31a4c455924e3953ff19fb6db697daca1228ec41d7cf5125099ccff2",
+    "crates/codeagent-engine/src/provider.rs": "dd12c53a6778863ef104185f302fcdb78e703766443a827af8681fe4e3293880",
+    "crates/codeagent-engine/src/provider/projection.rs": "e71938f07ee3887b9dd992f6ccb008bd59ef9b1c456da7f84da163b3bca142c1",
+    "crates/codeagent-engine/src/provider/streaming.rs": "3832f3ae9c41fd01135f42093a3f7f559d69da7cc59a4a7a55c8fac796ee4224",
+    "crates/codeagent-engine/src/recovery.rs": "db81ab59208b6c5e109256508209ce0419402d64dba910d35e956cd06a7e4688",
+    "crates/codeagent-engine/src/recovery/portable.rs": "e81b868cba1b5c3f30a25af00c6983995dd611c0afb639b3ade49f33c92d5d3a",
+    "crates/codeagent-engine/src/review.rs": "ee5296c808338ac5d91a1d39a80663d2a8032e66b653f3627a42f818275abaac",
+    "crates/codeagent-engine/src/review/compare.rs": "32c90159f2757bee68ad8c8fade3f797129560ba13fc3e44cbafaac6eb39aa49",
+    "crates/codeagent-engine/src/rpc.rs": "265b912a91cb0628d4d142b5631bb57a1c6af7b945fcefd9a4c17bcea459600f",
+    "crates/codeagent-engine/src/rpc/server.rs": "320387eb2450d23876282649a968a191b540789af9274f6aa8a52d9381993a81",
+    "crates/codeagent-engine/src/schema.rs": "10390ce48d4abdb3fb1c6119636ad472a01967cde6d23d2e8df955adb48f2973",
+    "crates/codeagent-engine/src/search.rs": "34cc394ab06ff1e07215348fe5d237b933842891c9eb055c93a86a2dd79e294a",
+    "crates/codeagent-engine/src/session_ops.rs": "22b8b159f313399af2f64a49b005708b9cff1b46fe57febc569c41976858e51b",
+    "crates/codeagent-engine/src/session_ops/pages.rs": "f7ee7f24bfb4a641f0c686eff2cda9f44a3fbf76c4cdc10ffe6e9de164d40c4e",
+    "crates/codeagent-engine/src/sessions.rs": "561287f00c33475c5ad321be0d74db310871a3b2377980884c8c3d933417aa3a",
+    "crates/codeagent-engine/src/skill_match.rs": "d66836baccb936cce50af60cb0b1bdfe154406c1d998e913949d2c614efd016b",
+    "crates/codeagent-engine/src/tasks.rs": "b78f9a6f2c57d759ae2b4925e02d07c12ffb0a7b63cd7fab59465beddb145f76",
+    "crates/codeagent-engine/src/tasks/repair.rs": "4008bd6bc9bddde444f0a4ae6c8b030a7f49b59195d75430174b1e794a43f6e0",
+    "crates/codeagent-engine/src/terminals.rs": "8290587fc264086bb34df83706096e246eefddab5a52f47ead4c0f3d2544e972",
+    "crates/codeagent-engine/src/terminals/plain.rs": "7b7679a4c79d910fb960a9e1549b2646a4fbdf4df99cc6d592fcb4507d98e16f",
+    "crates/codeagent-engine/src/terminals/unix.rs": "09fd78687e9066a692b26d7d5050be1fc95844dab3e6335229b5fe34b71ce89e",
+    "crates/codeagent-engine/src/terminals/windows.rs": "2907fd6b1692689efb991bb67326b38441da6e557e0c5261df2b82847b87d6fa",
+    "crates/codeagent-engine/src/transfer.rs": "4561975a3ed4bb6621c983d40d1132abeca6b7e7fd2061154e86806969100d8b",
+    "crates/codeagent-engine/src/transfer/media.rs": "4d061846775a0a9438ee393a224c67fad78463238c76c70b43096d0e756a58ab",
+    "crates/codeagent-engine/src/transfer/remote_worker.py": "b26c4e54c7292b3823f1ce4e7135fb749cdeb171c464dd57a63ecd430d755a36",
+    "crates/codeagent-engine/src/transfer/ssh.rs": "ed7f302245e0beb37492a80e40ce94c2c1d59b53335252c2433030864b89b9f9",
+    "crates/codeagent-engine/src/turn_end_tests.rs": "8aed9205ea305a298214096040db704381afaa23f1b3795f03535ebd6b79a895",
+    "crates/codeagent-engine/src/upstream.rs": "d487e383f326e116be9917b231d18e7825160342613fda7a2235dee0db30afb7",
+    "crates/codeagent-engine/src/verification.rs": "1d74890fd37908572443ef42bedaca8da50d9e8c675080d1c0cc7ca43d9e5c69",
+    "crates/codeagent-engine/src/web.rs": "938f004a654575e2b926de875ce6e833e37f5709b02cfef0710a8642b42cb933",
+    "crates/codeagent-engine/src/window.rs": "ec3806f0e536a3e49e45237c87507ea91c9fc07256af76d18635ca8170be0820",
+    "crates/codeagent-engine/src/workbench.rs": "d361c92192d317c764529901b502423c7246947a29fc65a1cb577cb47c4f4cb2",
+    "crates/codeagent-engine/src/workbench/sidebar.rs": "47cdbd6ed78679fb171b851d917c033fc362d92cfec72c6c5b579d8a36298cf5",
+    "crates/codeagent-engine/src/workflow.rs": "06b9210807539d5eb77385132b16d8b57773da551bf2a687f7d746d5bdefea44",
+    "crates/codeagent-engine/src/workspace.rs": "f8f1bd79172a57c80564c1d9538889ef5169e07b212a193f858d8f288d93e791",
+    "crates/codeagent-engine/src/workspace/checked.rs": "e6823b067b265e7afe51ec9872708b5fa3a929f8765c0f0533ff4f340f223304",
+    "crates/codeagent-engine/src/workspace/walk.rs": "7e52c5957704b177e1ff9b40c88d1dd24b00f9f902cc2a313c6b0c4bb6411bef",
+    "crates/codeagent-protocol/Cargo.toml": "c4ff4fc5b4c37d780f2fdb1f84aa1dd82771dedb59c1149fd0c07a7095874242",
+    "crates/codeagent-protocol/build.rs": "6e2f6e5a8c26b429c87bf89521e57b0b656656e0056e05d33e12d7f50e45b6fc",
+    "crates/codeagent-protocol/src/lib.rs": "88ad80e7ff148871be17f58cc906109929a2cde02e4b414d7dce029b0cd43f31",
+    "rust-toolchain.toml": "13790ffd69f997529b67b71c94cc95589a8826f4248a529bc664aa71a250b51f",
+    "upstream.lock.json": "420a3102632f9632c24c1992de9befc69d2c76e55d496229ff025d5af4079cbf"
+  },
+  "baseline_sha256": "42f7e34dbb880dba6b94775b4cf1f225f66d9706d2efce4f075bd5634adf13c2",
+  "as_of": "2026-12-14",
+  "draft": false,
+  "missing": [],
+  "matrix_sha256": "c3693fac99cd05eed31c611c32fbcff3ad29d276c4d21c55760789d8871463e0",
+  "map_sha256": "51f304ca0bb3deef893d9fc2dc72a6aed15c86c12feae70e1c0e3abcfb7d7ed9",
+  "source_selection_sha256": "43303661e5d362bdd485979e2f6b360e9687853fa71a78a1472714e8a90fd023",
+  "contracts": {
+    "windows": {
+      "path": "evals/runs/quality-win-12/acceptance.json",
+      "sha256": "fbd07e1500d71ade726e53020cc66133bb8009e2853045f592a7dab8950612e8",
+      "platform": "windows",
+      "label": "61 组",
+      "kind": "contract-index",
+      "checks": 484,
+      "groups": 61,
+      "binary_sha256": "2d02333466beeabdcc2cee652ebe1f9de036d332018dd918013b7f4b762a302e",
+      "build": {
+        "host": "x86_64-pc-windows-msvc",
+        "inputs": 120,
+        "lock_sha256": "9c083009ac296f9b8785b0af0f2fdb0b7080b24e2b79ccda6c2b4b58b6e659dc",
+        "profile": "release",
+        "protocol": 1,
+        "rust_version": "1.99",
+        "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
+        "schema": 1,
+        "source_sha256": "7429f15d018648c4d34153e432b30b0922dbd9d0fa0e6d8fe24503b3d5051d1f",
+        "target": "x86_64-pc-windows-msvc",
+        "upstream_commit": "a3d93e1e692f1144cf8685175a5d1f6bf7294f57",
+        "version": "0.1.0-dev.1"
+      },
+      "tests_sha256": "c7b9b1ce51a9c2a8edca0f89d3cb9c1bc9c4728873e4ec2e6f481c3507c1c934",
+      "updated": "2026-12-13T21:45:38+00:00"
+    },
+    "linux": {
+      "path": "evals/runs/quality-linux-08/contract/acceptance.json",
+      "sha256": "99e09cda9fe253436b8242c7d60a89719cd1dcc5f64cd18ae8f01203b4d9d0e2",
+      "platform": "linux",
+      "label": "47 组",
+      "kind": "contract-index",
+      "checks": 351,
+      "groups": 47,
+      "binary_sha256": "78ae6c18b737cb4f1eef7e3797c6c088daacd3294b72cffd9f2c7b9da9f0d7e3",
+      "build": {
+        "host": "x86_64-unknown-linux-gnu",
+        "inputs": 120,
+        "lock_sha256": "9c083009ac296f9b8785b0af0f2fdb0b7080b24e2b79ccda6c2b4b58b6e659dc",
+        "profile": "release",
+        "protocol": 1,
+        "rust_version": "1.99",
+        "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
+        "schema": 1,
+        "source_sha256": "7429f15d018648c4d34153e432b30b0922dbd9d0fa0e6d8fe24503b3d5051d1f",
+        "target": "x86_64-unknown-linux-gnu",
+        "upstream_commit": "a3d93e1e692f1144cf8685175a5d1f6bf7294f57",
+        "version": "0.1.0-dev.1"
+      },
+      "tests_sha256": "95c71314f767d25b2889f0856ba203df9b599b9ab19d4cfaf96af4108115b09c",
+      "updated": "2026-12-13T21:03:49+00:00"
+    }
+  },
+  "extra": {
+    "@local": {
+      "path": "evals/runs/local-suite-08/summary.json",
+      "sha256": "c17e4217c93db42caf65e1c1972211f7fec7a86603a5df0dddb86d2687d2947f",
+      "platform": "windows",
+      "label": "50 项三轮本地任务",
+      "kind": "local-model",
+      "checks": 150,
+      "binary_sha256": "1e659845313428c472fb7d2934c761b68f6881a0206569f64a097699af57c951",
+      "passed": 124,
+      "attempts": 150,
+      "cases": 50,
+      "repeats": 3,
+      "wire": "chat_completions",
+      "model_sha256": "8814232b85594dcd46c50e5b8b29324a7efe9e746edbe8a3d1df3d3fce7aad39",
+      "server_sha256": "8f3d4c007ce18d85ceb1258030510c4270a4a6d4cc6273a29ac348d4a580f9a9",
+      "task_evidence_sha256": "728f48166d1ebca54701f7858407ffdccfb551e2912086f1a58f72fbac21e7d0",
+      "suite_sha256": "87a52306a9d8cda820f85c47cfae6b95057ad851b4923af4e46c624e9bf37835"
+    },
+    "@responses": {
+      "path": "evals/runs/local-suite-wire5/summary.json",
+      "sha256": "640e37e84ec087b16e1fbc79ba56178afb077f03f7f3d823fc1376b114256d8e",
+      "platform": "windows",
+      "label": "Responses 兼容服务",
+      "kind": "local-model",
+      "checks": 24,
+      "binary_sha256": "fe280539dc469829850c4c88915c2e617365bb52c4c5178fb0ff6b14e4c10a3b",
+      "passed": 17,
+      "attempts": 24,
+      "cases": 12,
+      "repeats": 2,
+      "wire": "responses",
+      "model_sha256": "8814232b85594dcd46c50e5b8b29324a7efe9e746edbe8a3d1df3d3fce7aad39",
+      "server_sha256": "8f3d4c007ce18d85ceb1258030510c4270a4a6d4cc6273a29ac348d4a580f9a9",
+      "task_evidence_sha256": "f5affeedcbd24b2dff8ff4788c79e50cdbb4060dd95667bca8a3df8f8e50c31e",
+      "suite_sha256": "995f18c516231b9f61b6aea4ae6375998dc6c118c532303c6ccb10cdcd98baa3"
+    },
+    "@messages": {
+      "path": "evals/runs/local-suite-wire8/summary.json",
+      "sha256": "6a25a3c6da2a4256e078ed5dce38ff27c05dcc5562259fa38ebd5c5b7cdab2ce",
+      "platform": "windows",
+      "label": "Messages 兼容服务",
+      "kind": "local-model",
+      "checks": 24,
+      "binary_sha256": "28c90a5ecfdbe6e45f76b897060159a2a018cf1d9200b0669c72dcf0ce23d65b",
+      "passed": 23,
+      "attempts": 24,
+      "cases": 12,
+      "repeats": 2,
+      "wire": "anthropic_messages",
+      "model_sha256": "8814232b85594dcd46c50e5b8b29324a7efe9e746edbe8a3d1df3d3fce7aad39",
+      "server_sha256": "8f3d4c007ce18d85ceb1258030510c4270a4a6d4cc6273a29ac348d4a580f9a9",
+      "task_evidence_sha256": "85a5e3ce8bd0f5a75d6bed233781b18b23f47b3ca4a2c6c11ddbcba7764e74e5",
+      "suite_sha256": "0eb0b481c2970bc1f052dab5d7d876e1d13815cb6552d684e9b8213382956959"
+    },
+    "@vision": {
+      "path": "evals/runs/vision-01/vision.json",
+      "sha256": "f2d360f9e358274e45f3b63e4bf9a1376933e9f40cb853d040b829eeaafaa5f1",
+      "platform": "windows",
+      "label": "图像读取",
+      "kind": "local-model",
+      "checks": 3
+    },
+    "@teams": {
+      "path": "evals/runs/teams-local-01/summary.json",
+      "sha256": "f28b3151d4992e2d4416c745569ddacedaf5793ffc97aaafb38275a368839e37",
+      "platform": "windows",
+      "label": "本机模型委派",
+      "kind": "local-model",
+      "checks": 3
+    },
+    "@compact": {
+      "path": "evals/runs/compact-local-06/summary.json",
+      "sha256": "c6b3ed9332b651cfe80e25e43adef7f4f98531e7b8d3179cf8f6bae72f56d7fe",
+      "platform": "windows",
+      "label": "连续真实压缩",
+      "kind": "local-model",
+      "checks": 4
+    },
+    "@first": {
+      "path": "evals/runs/first-run-01/first-run.json",
+      "sha256": "6e0b006e36d2d87b3f0e5556739a013ab6a005c42ee255a5cf1089f552d2c049",
+      "platform": "windows",
+      "label": "首次运行与恢复",
+      "kind": "local-model",
+      "checks": 7,
+      "binary_sha256": "70ddfcbf063452de7b6f182cd3ac12ca76f58088f4e77e3baa08204a2ede608f"
+    },
+    "@offline": {
+      "path": "evals/runs/offline-02/offline.json",
+      "sha256": "d7bfefe9d1a82d0af77343b7050ef746a9d96e3a28b2dbd2147798696f510ddf",
+      "platform": "windows",
+      "label": "本地模型各入口",
+      "kind": "local-model",
+      "checks": 5,
+      "binary_sha256": "69d81cdd7590de303332c310ced0ef4bf4968fe9856788fb61dfa9670a99fcb9"
+    },
+    "@mcp": {
+      "path": "evals/runs/mcp-reference-01/report.json",
+      "sha256": "f634d1c7958cfac0c21e11a3c02caacb7e23c742ec5f40217c87951a6fd47170",
+      "platform": "windows",
+      "label": "文件系统 MCP 与真实回执",
+      "kind": "local-model",
+      "checks": 7,
+      "binary_sha256": "31c59e0d00381d7bf4f32a119a181c065e71f224716da7d65efc7c32f6659394"
+    },
+    "@models": {
+      "path": "evals/runs/inference-02/models.json",
+      "sha256": "35e100e8dbf4fa1e996f3d6b3c015322c89ab9c783677afc8683e453048b3110",
+      "platform": "windows",
+      "label": "本机推理进程与语音",
+      "kind": "local-model",
+      "checks": 7,
+      "binary_sha256": "370e8a1bbf9880664962562b59eb301c30e33cda88d7c80e4c2a736250bd64d1"
+    },
+    "@retrieval": {
+      "path": "evals/runs/retrieval-02/retrieval.json",
+      "sha256": "09fe39ff8859217c618a1791255062a9e2ef74b931576525d59d4274f777bede",
+      "platform": "windows",
+      "label": "跨语言检索和语音",
+      "kind": "local-model",
+      "checks": 66,
+      "binary_sha256": "d822d48a02bab88f76d1607ceae7fb443ac6225dd298df21e6c643c62bacdeb8"
+    },
+    "@semantic": {
+      "path": "evals/runs/semantic-01/semantic.json",
+      "sha256": "cab189894b38de9b384e3985abeb61d5ff6519e42cdf3373562126797338f2f5",
+      "platform": "windows",
+      "label": "记忆语义搜索",
+      "kind": "local-model",
+      "checks": 5,
+      "binary_sha256": "fe280539dc469829850c4c88915c2e617365bb52c4c5178fb0ff6b14e4c10a3b"
+    },
+    "@editor": {
+      "path": "evals/runs/editor-05/editor.json",
+      "sha256": "713565764e5a6e3e154445c9dcf77a18f5bad2c3305d6ac6735d79a0bafc925c",
+      "platform": "windows",
+      "label": "VS Code 安装、使用及卸载",
+      "kind": "local-model",
+      "checks": 5,
+      "binary_sha256": "2d02333466beeabdcc2cee652ebe1f9de036d332018dd918013b7f4b762a302e",
+      "archive": "codeagent-local-0.5.0.vsix",
+      "archive_sha256": "9244f48edf3afa41e6000af9b18307f081c2cfc0c9c8af5ffe3fc758ed9fbb25"
+    },
+    "@reference": {
+      "path": "evals/runs/reference-report-02/summary.json",
+      "sha256": "26fdf44a08433d087e2a921f102ad3ad7269efe8f012f81ab380b6dfe89181c1",
+      "platform": "linux",
+      "label": "同一模型三客户端共同任务",
+      "kind": "comparison",
+      "checks": 360,
+      "outcomes": {
+        "codex": 69,
+        "claude": 73,
+        "codeagent": 81
+      },
+      "index_sha256": "93820761d282cfa09e61912cccb75b0df20222ca171c48a561aaac4e48f9f9f6"
+    },
+    "@native": {
+      "path": "evals/runs/linux-export-08/native.json",
+      "sha256": "a474dc6cefe332aa5a9be8d051c09da22426628941a7fa4872d32037c7646131",
+      "platform": "linux",
+      "label": "Linux 产品的 bubblewrap 实测",
+      "kind": "platform",
+      "checks": 12
+    },
+    "@machine": {
+      "path": "evals/runs/machine-policy-linux-01.txt",
+      "sha256": "bddbb9f80707170714224a4398b435e1a6a90464da4d46f2205480aba28ae8d8",
+      "platform": "linux",
+      "label": "机器策略加载和上限",
+      "kind": "platform",
+      "checks": 4
+    },
+    "@disk": {
+      "path": "evals/runs/faults-linux-01.txt",
+      "sha256": "8f576f69ea6225b8ec410a03292b94073ea031b4dd7cf59894aba1f7d1560cd3",
+      "platform": "linux",
+      "label": "受限 tmpfs 磁盘满故障",
+      "kind": "platform",
+      "checks": 2
+    },
+    "@desktop": {
+      "path": "evals/runs/shared-linux-03/shared.json",
+      "sha256": "2b77e550f5815c0c189053ab258f1e96578fa9b1743631a55821356684df26c4",
+      "platform": "linux",
+      "label": "原生桌面与网页同步",
+      "kind": "platform",
+      "checks": 5,
+      "binary_sha256": "96130386b9fb501d3849bdc2ea87ac78914905e46214054d2b2b27826466ee2b"
+    },
+    "@language": {
+      "path": "evals/runs/language-02/language.json",
+      "sha256": "11041e706c20e10d8cc00dc61995eb06017fd00143607dff39823d5405e3e027",
+      "platform": "windows",
+      "label": "TypeScript 与 Python 语言服务",
+      "kind": "platform",
+      "checks": 5,
+      "binary_sha256": "f38928fc0b428aaf07418e5228519ddeb511ee002d284110f67dc240262200f6"
+    },
+    "@transfer": {
+      "path": "evals/runs/transfer-08/results.json",
+      "sha256": "78078a6edd2e53cdb0ecb2145c478edd28682e49e5a5936dace58eb525f8e3cd",
+      "platform": "windows",
+      "label": "OpenSSH 和媒体任务",
+      "kind": "platform",
+      "checks": 12,
+      "binary_sha256": "d2e64c44b4ecfb3cdaecd32a5a75dbd9d058ff88ff12d4a4f1e08879c5af5dcb"
+    },
+    "@latency": {
+      "path": "evals/runs/latency-07/latency.json",
+      "sha256": "39152bfad82f85f982c7cd699d7ef7246a41d53b32d1bf1dfd0a1ab96e26df2e",
+      "platform": "windows",
+      "label": "历史分页与本机响应",
+      "kind": "performance",
+      "checks": 12,
+      "binary_sha256": "2d02333466beeabdcc2cee652ebe1f9de036d332018dd918013b7f4b762a302e"
+    },
+    "@linuxLatency": {
+      "path": "evals/runs/latency-linux-02/latency.json",
+      "sha256": "324903b474e9e2cd668554a1af0120ff4d4e7782189208dd4555a2b2b243d1aa",
+      "platform": "linux",
+      "label": "历史分页与本机响应",
+      "kind": "performance",
+      "checks": 12,
+      "binary_sha256": "78ae6c18b737cb4f1eef7e3797c6c088daacd3294b72cffd9f2c7b9da9f0d7e3"
+    },
+    "@soak": {
+      "path": "evals/runs/soak-04/soak.json",
+      "sha256": "1446ab31d3b0f0a8ff4ae020ebffc346dd8528a282dc9d95a0a9fff45f72c18a",
+      "platform": "windows",
+      "label": "8 小时长会话与进程回收",
+      "kind": "performance",
+      "checks": 1440,
+      "binary_sha256": "c353ff5b7c23ce585cf4edf044e12967410315eaba0a9d05941a7ede2261f68e",
+      "duration_seconds": 28810.85
+    },
+    "@inventory": {
+      "path": "evals/runs/native-win-01/inventory/inventory.json",
+      "sha256": "39a9d766004db2a2cf4c84e6817fc3aab56b343f69aac3e783dbc502e3a4290a",
+      "platform": "windows",
+      "label": "Windows 构建、依赖及第三方声明",
+      "kind": "inventory",
+      "checks": 970,
+      "binary_sha256": "2d02333466beeabdcc2cee652ebe1f9de036d332018dd918013b7f4b762a302e",
+      "build": {
+        "host": "x86_64-pc-windows-msvc",
+        "inputs": 120,
+        "lock_sha256": "9c083009ac296f9b8785b0af0f2fdb0b7080b24e2b79ccda6c2b4b58b6e659dc",
+        "profile": "release",
+        "protocol": 1,
+        "rust_version": "1.99",
+        "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
+        "schema": 1,
+        "source_sha256": "7429f15d018648c4d34153e432b30b0922dbd9d0fa0e6d8fe24503b3d5051d1f",
+        "target": "x86_64-pc-windows-msvc",
+        "upstream_commit": "a3d93e1e692f1144cf8685175a5d1f6bf7294f57",
+        "version": "0.1.0-dev.1"
+      },
+      "source_sha256": "7429f15d018648c4d34153e432b30b0922dbd9d0fa0e6d8fe24503b3d5051d1f",
+      "pending": 1,
+      "target": "x86_64-pc-windows-msvc",
+      "unspecified_msrv": 353,
+      "edges": 4139,
+      "spdx_sha256": "b32515011ba917aba489e72440b1d4b1869a929f2ed60f7fd2048da899642889",
+      "notice_sha256": "5008e3c2bf63053a9e707be81d575ba38310cff9289c0fdc2682e60e8fec3485"
+    },
+    "@upstream": {
+      "path": "evals/runs/upstream-40db507e-01.json",
+      "sha256": "1051b41e1aca0a769655d14b838776ce99cdd66287ade5c0d6562da5aacecb1c",
+      "platform": "windows",
+      "label": "候选上游回归",
+      "kind": "upgrade",
+      "checks": 9,
+      "binary_sha256": "e0209e361e116ca9c848a05b4093301e6f6d9294500cf3df865f17065e9603c8"
+    },
+    "@channel": {
+      "path": "evals/runs/upgrade-06/channel.json",
+      "sha256": "c601ebf1546d20912ded10dbfd1497e74260ca42df261fd94fca29bf968ba5c7",
+      "platform": "windows",
+      "label": "本机更新源及回退",
+      "kind": "upgrade",
+      "checks": 9,
+      "binary_sha256": "2d02333466beeabdcc2cee652ebe1f9de036d332018dd918013b7f4b762a302e"
+    },
+    "@package": {
+      "path": "evals/runs/package-05/package.json",
+      "sha256": "14e30bc7b009f63088fe84d84dffc166055e7cbace72673f2ebb4f6fb7bd60a0",
+      "platform": "windows",
+      "label": "便携包、桌面启动及本机模型",
+      "kind": "package",
+      "checks": 12,
+      "archive_sha256": "5272ed2122b1cf5da10670f6bce9e58cdc723cbdd4dc2caa686635b6a6b5c44a",
+      "binary_sha256": "2d02333466beeabdcc2cee652ebe1f9de036d332018dd918013b7f4b762a302e",
+      "build": {
+        "host": "x86_64-pc-windows-msvc",
+        "inputs": 120,
+        "lock_sha256": "9c083009ac296f9b8785b0af0f2fdb0b7080b24e2b79ccda6c2b4b58b6e659dc",
+        "profile": "release",
+        "protocol": 1,
+        "rust_version": "1.99",
+        "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
+        "schema": 1,
+        "source_sha256": "7429f15d018648c4d34153e432b30b0922dbd9d0fa0e6d8fe24503b3d5051d1f",
+        "target": "x86_64-pc-windows-msvc",
+        "upstream_commit": "a3d93e1e692f1144cf8685175a5d1f6bf7294f57",
+        "version": "0.1.0-dev.1"
+      }
+    },
+    "@ci": {
+      "path": ".github/workflows/packages.yml",
+      "sha256": "b0762280cd4839101a8f2c54b6ac689a84c32f58e629d2686241ac0617f16ee4",
+      "platform": "macos",
+      "label": "原生构建定义",
+      "kind": "definition",
+      "checks": 0
+    },
+    "@ime": {
+      "path": "evals/runs/ime-04/result/ime.json",
+      "sha256": "495f18f167c8e503d4ab38ca7773e28dcebf7df3b64d469f9c9127194d618805",
+      "platform": "linux",
+      "label": "真实拼音输入法与终端",
+      "kind": "platform",
+      "checks": 5,
+      "binary_sha256": "4b16fda25a6a40e84ffea06d086242dc469bebe35fe2bff917d3ae95d04ac924"
+    },
+    "@migrationDisk": {
+      "path": "evals/runs/migration-linux-01.txt",
+      "sha256": "2a8ddcebc24bc0b3207d22a09f63d84b2ba619b8385238507b32a3675395ca08",
+      "platform": "linux",
+      "label": "项目记忆升级磁盘写满与回退",
+      "kind": "platform",
+      "checks": 7
+    },
+    "@reasoning": {
+      "path": "evals/runs/local-suite-09/summary.json",
+      "sha256": "95a6692f3b3d94f11f875b4b2c3a8c440533140e18e84f786dc444dcbcc5ee27",
+      "platform": "windows",
+      "label": "本地 50 项三轮，768 token 推理预算",
+      "kind": "local-model",
+      "checks": 150,
+      "binary_sha256": "69d81cdd7590de303332c310ced0ef4bf4968fe9856788fb61dfa9670a99fcb9",
+      "passed": 130,
+      "attempts": 150,
+      "cases": 50,
+      "repeats": 3,
+      "wire": "chat_completions",
+      "model_sha256": "8814232b85594dcd46c50e5b8b29324a7efe9e746edbe8a3d1df3d3fce7aad39",
+      "server_sha256": "8f3d4c007ce18d85ceb1258030510c4270a4a6d4cc6273a29ac348d4a580f9a9",
+      "task_evidence_sha256": "cb8212b57d792a46ad3a4bf563f20f14d3a2f119a3408cabc3ac42e8e29263a6",
+      "suite_sha256": "3be6ee92e1208f1ebc18e3da0ef5064ab85837b0c6e32dc9cbf083c14b9a7b8c"
+    },
+    "@gitea": {
+      "path": "evals/runs/gitea-06/gitea.json",
+      "sha256": "3d9f3e7746d35c5135bb802b1284dbe416aebfb49aff9d70a7e68892407af7cb",
+      "platform": "linux",
+      "label": "真实 Gitea 私有仓库及 PR",
+      "kind": "platform",
+      "checks": 7,
+      "binary_sha256": "78ae6c18b737cb4f1eef7e3797c6c088daacd3294b72cffd9f2c7b9da9f0d7e3",
+      "service": "1.27.3",
+      "service_sha256": "4da93c2c10b6980c359bcb86d5573ebfd7770e2e151756534edee24c8c12d971"
+    },
+    "@gitWin": {
+      "path": "evals/runs/git-recovery-02/git-recovery.json",
+      "sha256": "aafba4ae8f162ac985107280557b929787660ed73825b63877e3d5bbb2aa82e1",
+      "platform": "windows",
+      "label": "Git 强制退出、错误与超时恢复",
+      "kind": "platform",
+      "checks": 9,
+      "binary_sha256": "24e3e98c29ce4bcf8fd1e03b78e20635785d932594531b51d283bf967d6a044c"
+    },
+    "@macDependencies": {
+      "path": "evals/runs/inventory-16/aarch64-apple-darwin/inventory.json",
+      "sha256": "1541d397e0a1169cfb7e768aa71429abff17a3c8ec48ce89016dbad0981873f7",
+      "platform": "windows",
+      "label": "交叉检查 macOS 依赖图",
+      "kind": "target-graph",
+      "checks": 960,
+      "build": null,
+      "source_sha256": "7429f15d018648c4d34153e432b30b0922dbd9d0fa0e6d8fe24503b3d5051d1f",
+      "pending": 2,
+      "target": "aarch64-apple-darwin",
+      "unspecified_msrv": 352,
+      "edges": 4134,
+      "spdx_sha256": "3074170e3e375d38712ac499c0ec7e473527c94f20037ed8af62cabd1aecdf66",
+      "notice_sha256": "691af4dad89ca63a20d923cd87196d65744fc9ad785cbdb6615ca430ef4f926e"
+    },
+    "@planLocal": {
+      "path": "evals/runs/local-suite-10/summary.json",
+      "sha256": "4feb767aa83e90f7cba21dd374440d6f679b8c79ce3b90d2208a7d0401a27ec9",
+      "platform": "windows",
+      "label": "本地 50 项三轮，规划工具后直接作答",
+      "kind": "local-model",
+      "checks": 150,
+      "binary_sha256": "41f6469ae216a72d737d6d9e8ccd386ec31e2aaee15e9838aefa0b3d07e7ad18",
+      "passed": 135,
+      "attempts": 150,
+      "cases": 50,
+      "repeats": 3,
+      "wire": "chat_completions",
+      "model_sha256": "8814232b85594dcd46c50e5b8b29324a7efe9e746edbe8a3d1df3d3fce7aad39",
+      "server_sha256": "8f3d4c007ce18d85ceb1258030510c4270a4a6d4cc6273a29ac348d4a580f9a9",
+      "task_evidence_sha256": "9d6df291e42c9a3214a7056b1e9d2021d90c84a9c4ce22c86740c5d43e437c08",
+      "suite_sha256": "9c24eca7343bf87356347894c0da8a8a731a1a8e2864c052931906d85e8e5acc"
+    },
+    "@gitLinux": {
+      "path": "evals/runs/git-recovery-linux-02.txt",
+      "sha256": "2fe8f1d52c9700f359519a5bcc02021b96901d875eab209047c01f20eb49a1cc",
+      "platform": "linux",
+      "label": "Git 强制退出、错误与超时恢复",
+      "kind": "platform",
+      "checks": 9
+    },
+    "@typed": {
+      "path": "evals/runs/typed-providers-06/typed-providers.json",
+      "sha256": "6eac6c98aaadf30bdd9c0f481e5e95be6e10a66812ce8554a35c47e10d1cd8a6",
+      "platform": "windows",
+      "label": "官方 SDK 类型与严格本地协议端点",
+      "kind": "integration",
+      "checks": 3,
+      "binary_sha256": "2d02333466beeabdcc2cee652ebe1f9de036d332018dd918013b7f4b762a302e",
+      "sdk_versions": {
+        "openai": "2.49.0",
+        "anthropic": "0.115.1",
+        "pydantic": "2.13.4"
+      }
+    },
+    "@inventoryLinux": {
+      "path": "evals/runs/linux-export-08/inventory/inventory.json",
+      "sha256": "5510f974f0c40356344e4c2178f8f9c0ff58dd79dc566eb25befa91a2bde521d",
+      "platform": "linux",
+      "label": "Linux 构建、依赖及第三方声明",
+      "kind": "inventory",
+      "checks": 998,
+      "binary_sha256": "78ae6c18b737cb4f1eef7e3797c6c088daacd3294b72cffd9f2c7b9da9f0d7e3",
+      "build": {
+        "host": "x86_64-unknown-linux-gnu",
+        "inputs": 120,
+        "lock_sha256": "9c083009ac296f9b8785b0af0f2fdb0b7080b24e2b79ccda6c2b4b58b6e659dc",
+        "profile": "release",
+        "protocol": 1,
+        "rust_version": "1.99",
+        "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
+        "schema": 1,
+        "source_sha256": "7429f15d018648c4d34153e432b30b0922dbd9d0fa0e6d8fe24503b3d5051d1f",
+        "target": "x86_64-unknown-linux-gnu",
+        "upstream_commit": "a3d93e1e692f1144cf8685175a5d1f6bf7294f57",
+        "version": "0.1.0-dev.1"
+      },
+      "source_sha256": "7429f15d018648c4d34153e432b30b0922dbd9d0fa0e6d8fe24503b3d5051d1f",
+      "pending": 1,
+      "target": "x86_64-unknown-linux-gnu",
+      "unspecified_msrv": 351,
+      "edges": 4344,
+      "spdx_sha256": "dfa722a1097b13f28018b6e44f3906e582a824c19d755300e6f10fe6aecc69d3",
+      "notice_sha256": "0d3146aca00ec2426fd1d68494c31746fae6bc4196f47cc80a4801fd52e98492"
+    },
+    "@packageLinux": {
+      "path": "evals/runs/package-linux-03/package.json",
+      "sha256": "60ee81cfc5356d867ff4c4f5ff3b667d26dc9419d9f2ee6da93a79928162b3bf",
+      "platform": "linux",
+      "label": "便携包、文件编辑与重装",
+      "kind": "package",
+      "checks": 10,
+      "archive_sha256": "61bc56f577373a9621f461bcac5505cfee3c171b7ed27e6ae22a1c3deabec29b",
+      "binary_sha256": "78ae6c18b737cb4f1eef7e3797c6c088daacd3294b72cffd9f2c7b9da9f0d7e3",
+      "build": {
+        "host": "x86_64-unknown-linux-gnu",
+        "inputs": 120,
+        "lock_sha256": "9c083009ac296f9b8785b0af0f2fdb0b7080b24e2b79ccda6c2b4b58b6e659dc",
+        "profile": "release",
+        "protocol": 1,
+        "rust_version": "1.99",
+        "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
+        "schema": 1,
+        "source_sha256": "7429f15d018648c4d34153e432b30b0922dbd9d0fa0e6d8fe24503b3d5051d1f",
+        "target": "x86_64-unknown-linux-gnu",
+        "upstream_commit": "a3d93e1e692f1144cf8685175a5d1f6bf7294f57",
+        "version": "0.1.0-dev.1"
+      }
+    },
+    "@upgrade": {
+      "path": "evals/runs/upgrade-06/update.json",
+      "sha256": "01882b49de57ceed97d31a61b8392d7ed99a410729b52995a4bbe52fc316a29a",
+      "platform": "windows",
+      "label": "旧版本升级、回退与会话兼容",
+      "kind": "upgrade",
+      "checks": 5,
+      "sessions": 16,
+      "binary_sha256": "2d02333466beeabdcc2cee652ebe1f9de036d332018dd918013b7f4b762a302e"
+    },
+    "@reconnect": {
+      "path": "evals/runs/follow-up-11/follow-up.json",
+      "sha256": "e9737c190e13c4823d378df42a1dca34fc688ca1e437861bf9829736710d6b03",
+      "platform": "windows",
+      "label": "提交过程中刷新和恢复",
+      "kind": "integration",
+      "checks": 9,
+      "binary_sha256": "2d02333466beeabdcc2cee652ebe1f9de036d332018dd918013b7f4b762a302e"
+    },
+    "@scopedLocal": {
+      "path": "evals/runs/local-suite-11/summary.json",
+      "sha256": "319311d8a14d1bd2748b7c5e4c1241ad0e92c10e35d05288be5ac90518456489",
+      "platform": "windows",
+      "label": "限定编辑文件的 50 题三轮运行",
+      "kind": "local-model",
+      "checks": 150,
+      "binary_sha256": "558d1e80d1cdfbf41841124b2ffe1fca05275dc77f49b2b6be465d51957f3ef9",
+      "passed": 131,
+      "attempts": 150,
+      "cases": 50,
+      "repeats": 3,
+      "wire": "chat_completions",
+      "model_sha256": "8814232b85594dcd46c50e5b8b29324a7efe9e746edbe8a3d1df3d3fce7aad39",
+      "server_sha256": "8f3d4c007ce18d85ceb1258030510c4270a4a6d4cc6273a29ac348d4a580f9a9",
+      "task_evidence_sha256": "d6e399fc657c0690bb3cd920fdcdedfa012bc84da3116cf383e8676398d9ed86",
+      "suite_sha256": "508303433be2edd44392e839e3933cc26d67953a455415b4a86ebe60f1ef225e"
+    },
+    "@releaseModel": {
+      "path": "evals/runs/release-linux-model-01-report/summary.json",
+      "sha256": "dc01586683986a7c3c84f9e7ce2e1fb9a3ef3b66a45fb7a5c63fb50092788a67",
+      "platform": "linux",
+      "label": "Linux 发行程序与本机模型独立编码任务",
+      "kind": "local-model",
+      "checks": 40,
+      "binary_sha256": "78ae6c18b737cb4f1eef7e3797c6c088daacd3294b72cffd9f2c7b9da9f0d7e3",
+      "index_sha256": "cf1a26376a64749694ef1c63c629806431b851fdf533eb16f904ae8806e53b94",
+      "model_sha256": "8814232b85594dcd46c50e5b8b29324a7efe9e746edbe8a3d1df3d3fce7aad39",
+      "passed": 28,
+      "budget_unknown": 0
+    },
+    "@winBuild": {
+      "path": "docs/validation/windows-x64.json",
+      "sha256": "404d6a990b4ca3c317d6fc56407a207a16d4197674b3281a2c8f351239b422c3",
+      "platform": "windows",
+      "label": "Windows x64",
+      "kind": "native-build",
+      "checks": 110,
+      "build": {
+        "host": "x86_64-pc-windows-msvc",
+        "inputs": 120,
+        "lock_sha256": "9c083009ac296f9b8785b0af0f2fdb0b7080b24e2b79ccda6c2b4b58b6e659dc",
+        "profile": "release",
+        "protocol": 1,
+        "rust_version": "1.99",
+        "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
+        "schema": 1,
+        "source_sha256": "7429f15d018648c4d34153e432b30b0922dbd9d0fa0e6d8fe24503b3d5051d1f",
+        "target": "x86_64-pc-windows-msvc",
+        "upstream_commit": "a3d93e1e692f1144cf8685175a5d1f6bf7294f57",
+        "version": "0.1.0-dev.1"
+      },
+      "commit": "0d9e274f50714c9207d23ea63f591fa97a87157f",
+      "binary_sha256": "2d02333466beeabdcc2cee652ebe1f9de036d332018dd918013b7f4b762a302e",
+      "run": "https://github.com/Coinsi/code-agent/actions/runs/49158186498",
+      "assets": {
+        "CodeAgent-windows-x64.zip": "5272ed2122b1cf5da10670f6bce9e58cdc723cbdd4dc2caa686635b6a6b5c44a"
+      },
+      "install_checks": 10,
+      "isolation_checks": 12,
+      "appcontainer": 6,
+      "update": {
+        "previous_binary_sha256": "94c43051a4580416fe0b054b1c2633267e069f57f9fc42557f08e362fa1e21fd",
+        "sessions": 1,
+        "events": [
+          "installed_previous_and_read_history",
+          "invalid_update_preserved_active",
+          "installed_candidate_and_read_same_history",
+          "rolled_back_and_read_same_history",
+          "detected_installed_binary_corruption"
+        ]
+      },
+      "desktop": {
+        "width": 1024,
+        "height": 768,
+        "sha256": "219de5960847cde119c7483ef6c95ed047911e6ac912df2d4afb3b03303a46d5"
+      },
+      "screenshot": "docs/images/setup-windows-x64.png"
+    },
+    "@linuxBuild": {
+      "path": "docs/validation/linux-x64.json",
+      "sha256": "4d1c20a29ae8e2179a66733787d48244e1b042fe24a56154db54dfdf63fdad6c",
+      "platform": "linux",
+      "label": "Linux x64",
+      "kind": "native-build",
+      "checks": 110,
+      "build": {
+        "host": "x86_64-unknown-linux-gnu",
+        "inputs": 120,
+        "lock_sha256": "9c083009ac296f9b8785b0af0f2fdb0b7080b24e2b79ccda6c2b4b58b6e659dc",
+        "profile": "release",
+        "protocol": 1,
+        "rust_version": "1.99",
+        "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
+        "schema": 1,
+        "source_sha256": "7429f15d018648c4d34153e432b30b0922dbd9d0fa0e6d8fe24503b3d5051d1f",
+        "target": "x86_64-unknown-linux-gnu",
+        "upstream_commit": "a3d93e1e692f1144cf8685175a5d1f6bf7294f57",
+        "version": "0.1.0-dev.1"
+      },
+      "commit": "0d9e274f50714c9207d23ea63f591fa97a87157f",
+      "binary_sha256": "78ae6c18b737cb4f1eef7e3797c6c088daacd3294b72cffd9f2c7b9da9f0d7e3",
+      "run": "https://github.com/Coinsi/code-agent/actions/runs/49158194328",
+      "assets": {
+        "CodeAgent-linux-x64.zip": "61bc56f577373a9621f461bcac5505cfee3c171b7ed27e6ae22a1c3deabec29b"
+      },
+      "install_checks": 10,
+      "isolation_checks": 12,
+      "appcontainer": 0,
+      "update": {
+        "previous_binary_sha256": "754c0080a04c2ca04054d4d159067edb39933f1b4755370c82702cade57d0363",
+        "sessions": 1,
+        "events": [
+          "installed_previous_and_read_history",
+          "invalid_update_preserved_active",
+          "installed_candidate_and_read_same_history",
+          "rolled_back_and_read_same_history",
+          "detected_installed_binary_corruption"
+        ]
+      },
+      "desktop": {
+        "width": 1280,
+        "height": 820,
+        "sha256": "191495be8e3f2b2a29c70626bff388d87f74dcbc2f5d0b258f0fcab2b8f67966"
+      },
+      "screenshot": "docs/images/setup-linux-x64.png"
+    },
+    "@macArm": {
+      "path": "docs/validation/macos-arm64.json",
+      "sha256": "1c6a54d20c4358b3d410bb2557625b9097bc62cafe4235f340e8bcf632040bb9",
+      "platform": "macos",
+      "label": "macOS Apple 芯片",
+      "kind": "native-build",
+      "checks": 110,
+      "build": {
+        "host": "aarch64-apple-darwin",
+        "inputs": 120,
+        "lock_sha256": "9c083009ac296f9b8785b0af0f2fdb0b7080b24e2b79ccda6c2b4b58b6e659dc",
+        "profile": "release",
+        "protocol": 1,
+        "rust_version": "1.99",
+        "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
+        "schema": 1,
+        "source_sha256": "7429f15d018648c4d34153e432b30b0922dbd9d0fa0e6d8fe24503b3d5051d1f",
+        "target": "aarch64-apple-darwin",
+        "upstream_commit": "a3d93e1e692f1144cf8685175a5d1f6bf7294f57",
+        "version": "0.1.0-dev.1"
+      },
+      "commit": "0d9e274f50714c9207d23ea63f591fa97a87157f",
+      "binary_sha256": "d4f743499f79d9b7febba035383f0671aad98c2557e66eb5cfae6a6a03b75b3a",
+      "run": "https://github.com/Coinsi/code-agent/actions/runs/49158190373",
+      "assets": {
+        "CodeAgent-macos-arm64-app.zip": "96cd230670be51327224bc88a60924a9d08d2f1d38425a15bc745ab0734dec82",
+        "CodeAgent-macos-arm64.zip": "89cb4e6d4fa05f461048cba1369c15fc554dbb6d5d13130e831d98b1aecd6ed0"
+      },
+      "install_checks": 10,
+      "isolation_checks": 12,
+      "appcontainer": 0,
+      "update": {
+        "previous_binary_sha256": "2ed0d6afcb37957da681417feea299d029f0681768c01dc67f63e3111b69e2d9",
+        "sessions": 1,
+        "events": [
+          "installed_previous_and_read_history",
+          "invalid_update_preserved_active",
+          "installed_candidate_and_read_same_history",
+          "rolled_back_and_read_same_history",
+          "detected_installed_binary_corruption"
+        ]
+      },
+      "desktop": {
+        "width": 1024,
+        "height": 653,
+        "sha256": "75c78d6d92ae2e14ff57f056a3c7e5b04e6a43b53838c14510c29a82aca321b1"
+      },
+      "screenshot": "docs/images/setup-macos-arm64.png"
+    },
+    "@macIntel": {
+      "path": "docs/validation/macos-x64.json",
+      "sha256": "5937a15b281dc447725b2052891ea308fb2932e319f8cf7ea397da13aa63dbf1",
+      "platform": "macos",
+      "label": "macOS Intel",
+      "kind": "native-build",
+      "checks": 110,
+      "build": {
+        "host": "x86_64-apple-darwin",
+        "inputs": 120,
+        "lock_sha256": "9c083009ac296f9b8785b0af0f2fdb0b7080b24e2b79ccda6c2b4b58b6e659dc",
+        "profile": "release",
+        "protocol": 1,
+        "rust_version": "1.99",
+        "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
+        "schema": 1,
+        "source_sha256": "7429f15d018648c4d34153e432b30b0922dbd9d0fa0e6d8fe24503b3d5051d1f",
+        "target": "x86_64-apple-darwin",
+        "upstream_commit": "a3d93e1e692f1144cf8685175a5d1f6bf7294f57",
+        "version": "0.1.0-dev.1"
+      },
+      "commit": "0d9e274f50714c9207d23ea63f591fa97a87157f",
+      "binary_sha256": "ade002ea9b19450d2e97e5e4b8ff2e5e004e1a27912050cecdd66d0aa5c02671",
+      "run": "https://github.com/Coinsi/code-agent/actions/runs/49158182541",
+      "assets": {
+        "CodeAgent-macos-x64-app.zip": "2e4fcbc3235de1430779c8f18da895d9ed963ac7c97ffe719d76b47b6efccb73",
+        "CodeAgent-macos-x64.zip": "8037da2c4b983f6feabe9b8cde3151eb2970ad2515b20dceef1939346815e583"
+      },
+      "install_checks": 10,
+      "isolation_checks": 12,
+      "appcontainer": 0,
+      "update": {
+        "previous_binary_sha256": "051baa460f5ea0ea4b6708ada4bae02b3b906223d07e7ce7b6e0ed8a1a377cc1",
+        "sessions": 1,
+        "events": [
+          "installed_previous_and_read_history",
+          "invalid_update_preserved_active",
+          "installed_candidate_and_read_same_history",
+          "rolled_back_and_read_same_history",
+          "detected_installed_binary_corruption"
+        ]
+      },
+      "desktop": {
+        "width": 1280,
+        "height": 820,
+        "sha256": "e2dfb1d0c900357ac025abf6e40dbb803b7e48e3da29d63a63a163ef67c20d02"
+      },
+      "screenshot": "docs/images/setup-macos-x64.png"
+    }
+  },
+  "evidence": {
+    ".github/workflows/packages.yml": {
+      "path": ".github/workflows/packages.yml",
+      "sha256": "b0762280cd4839101a8f2c54b6ac689a84c32f58e629d2686241ac0617f16ee4",
+      "platform": "macos",
+      "label": "原生构建定义",
+      "kind": "definition",
+      "checks": 0
+    },
+    "docs/validation/linux-x64.json": {
+      "path": "docs/validation/linux-x64.json",
+      "sha256": "4d1c20a29ae8e2179a66733787d48244e1b042fe24a56154db54dfdf63fdad6c",
+      "platform": "linux",
+      "label": "Linux x64",
+      "kind": "native-build",
+      "checks": 110,
+      "build": {
+        "host": "x86_64-unknown-linux-gnu",
+        "inputs": 120,
+        "lock_sha256": "9c083009ac296f9b8785b0af0f2fdb0b7080b24e2b79ccda6c2b4b58b6e659dc",
+        "profile": "release",
+        "protocol": 1,
+        "rust_version": "1.99",
+        "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
+        "schema": 1,
+        "source_sha256": "7429f15d018648c4d34153e432b30b0922dbd9d0fa0e6d8fe24503b3d5051d1f",
+        "target": "x86_64-unknown-linux-gnu",
+        "upstream_commit": "a3d93e1e692f1144cf8685175a5d1f6bf7294f57",
+        "version": "0.1.0-dev.1"
+      },
+      "commit": "0d9e274f50714c9207d23ea63f591fa97a87157f",
+      "binary_sha256": "78ae6c18b737cb4f1eef7e3797c6c088daacd3294b72cffd9f2c7b9da9f0d7e3",
+      "run": "https://github.com/Coinsi/code-agent/actions/runs/49158194328",
+      "assets": {
+        "CodeAgent-linux-x64.zip": "61bc56f577373a9621f461bcac5505cfee3c171b7ed27e6ae22a1c3deabec29b"
+      },
+      "install_checks": 10,
+      "isolation_checks": 12,
+      "appcontainer": 0,
+      "update": {
+        "previous_binary_sha256": "754c0080a04c2ca04054d4d159067edb39933f1b4755370c82702cade57d0363",
+        "sessions": 1,
+        "events": [
+          "installed_previous_and_read_history",
+          "invalid_update_preserved_active",
+          "installed_candidate_and_read_same_history",
+          "rolled_back_and_read_same_history",
+          "detected_installed_binary_corruption"
+        ]
+      },
+      "desktop": {
+        "width": 1280,
+        "height": 820,
+        "sha256": "191495be8e3f2b2a29c70626bff388d87f74dcbc2f5d0b258f0fcab2b8f67966"
+      },
+      "screenshot": "docs/images/setup-linux-x64.png"
+    },
+    "docs/validation/macos-arm64.json": {
+      "path": "docs/validation/macos-arm64.json",
+      "sha256": "1c6a54d20c4358b3d410bb2557625b9097bc62cafe4235f340e8bcf632040bb9",
+      "platform": "macos",
+      "label": "macOS Apple 芯片",
+      "kind": "native-build",
+      "checks": 110,
+      "build": {
+        "host": "aarch64-apple-darwin",
+        "inputs": 120,
+        "lock_sha256": "9c083009ac296f9b8785b0af0f2fdb0b7080b24e2b79ccda6c2b4b58b6e659dc",
+        "profile": "release",
+        "protocol": 1,
+        "rust_version": "1.99",
+        "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
+        "schema": 1,
+        "source_sha256": "7429f15d018648c4d34153e432b30b0922dbd9d0fa0e6d8fe24503b3d5051d1f",
+        "target": "aarch64-apple-darwin",
+        "upstream_commit": "a3d93e1e692f1144cf8685175a5d1f6bf7294f57",
+        "version": "0.1.0-dev.1"
+      },
+      "commit": "0d9e274f50714c9207d23ea63f591fa97a87157f",
+      "binary_sha256": "d4f743499f79d9b7febba035383f0671aad98c2557e66eb5cfae6a6a03b75b3a",
+      "run": "https://github.com/Coinsi/code-agent/actions/runs/49158190373",
+      "assets": {
+        "CodeAgent-macos-arm64-app.zip": "96cd230670be51327224bc88a60924a9d08d2f1d38425a15bc745ab0734dec82",
+        "CodeAgent-macos-arm64.zip": "89cb4e6d4fa05f461048cba1369c15fc554dbb6d5d13130e831d98b1aecd6ed0"
+      },
+      "install_checks": 10,
+      "isolation_checks": 12,
+      "appcontainer": 0,
+      "update": {
+        "previous_binary_sha256": "2ed0d6afcb37957da681417feea299d029f0681768c01dc67f63e3111b69e2d9",
+        "sessions": 1,
+        "events": [
+          "installed_previous_and_read_history",
+          "invalid_update_preserved_active",
+          "installed_candidate_and_read_same_history",
+          "rolled_back_and_read_same_history",
+          "detected_installed_binary_corruption"
+        ]
+      },
+      "desktop": {
+        "width": 1024,
+        "height": 653,
+        "sha256": "75c78d6d92ae2e14ff57f056a3c7e5b04e6a43b53838c14510c29a82aca321b1"
+      },
+      "screenshot": "docs/images/setup-macos-arm64.png"
+    },
+    "docs/validation/macos-x64.json": {
+      "path": "docs/validation/macos-x64.json",
+      "sha256": "5937a15b281dc447725b2052891ea308fb2932e319f8cf7ea397da13aa63dbf1",
+      "platform": "macos",
+      "label": "macOS Intel",
+      "kind": "native-build",
+      "checks": 110,
+      "build": {
+        "host": "x86_64-apple-darwin",
+        "inputs": 120,
+        "lock_sha256": "9c083009ac296f9b8785b0af0f2fdb0b7080b24e2b79ccda6c2b4b58b6e659dc",
+        "profile": "release",
+        "protocol": 1,
+        "rust_version": "1.99",
+        "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
+        "schema": 1,
+        "source_sha256": "7429f15d018648c4d34153e432b30b0922dbd9d0fa0e6d8fe24503b3d5051d1f",
+        "target": "x86_64-apple-darwin",
+        "upstream_commit": "a3d93e1e692f1144cf8685175a5d1f6bf7294f57",
+        "version": "0.1.0-dev.1"
+      },
+      "commit": "0d9e274f50714c9207d23ea63f591fa97a87157f",
+      "binary_sha256": "ade002ea9b19450d2e97e5e4b8ff2e5e004e1a27912050cecdd66d0aa5c02671",
+      "run": "https://github.com/Coinsi/code-agent/actions/runs/49158182541",
+      "assets": {
+        "CodeAgent-macos-x64-app.zip": "2e4fcbc3235de1430779c8f18da895d9ed963ac7c97ffe719d76b47b6efccb73",
+        "CodeAgent-macos-x64.zip": "8037da2c4b983f6feabe9b8cde3151eb2970ad2515b20dceef1939346815e583"
+      },
+      "install_checks": 10,
+      "isolation_checks": 12,
+      "appcontainer": 0,
+      "update": {
+        "previous_binary_sha256": "051baa460f5ea0ea4b6708ada4bae02b3b906223d07e7ce7b6e0ed8a1a377cc1",
+        "sessions": 1,
+        "events": [
+          "installed_previous_and_read_history",
+          "invalid_update_preserved_active",
+          "installed_candidate_and_read_same_history",
+          "rolled_back_and_read_same_history",
+          "detected_installed_binary_corruption"
+        ]
+      },
+      "desktop": {
+        "width": 1280,
+        "height": 820,
+        "sha256": "e2dfb1d0c900357ac025abf6e40dbb803b7e48e3da29d63a63a163ef67c20d02"
+      },
+      "screenshot": "docs/images/setup-macos-x64.png"
+    },
+    "docs/validation/windows-x64.json": {
+      "path": "docs/validation/windows-x64.json",
+      "sha256": "404d6a990b4ca3c317d6fc56407a207a16d4197674b3281a2c8f351239b422c3",
+      "platform": "windows",
+      "label": "Windows x64",
+      "kind": "native-build",
+      "checks": 110,
+      "build": {
+        "host": "x86_64-pc-windows-msvc",
+        "inputs": 120,
+        "lock_sha256": "9c083009ac296f9b8785b0af0f2fdb0b7080b24e2b79ccda6c2b4b58b6e659dc",
+        "profile": "release",
+        "protocol": 1,
+        "rust_version": "1.99",
+        "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
+        "schema": 1,
+        "source_sha256": "7429f15d018648c4d34153e432b30b0922dbd9d0fa0e6d8fe24503b3d5051d1f",
+        "target": "x86_64-pc-windows-msvc",
+        "upstream_commit": "a3d93e1e692f1144cf8685175a5d1f6bf7294f57",
+        "version": "0.1.0-dev.1"
+      },
+      "commit": "0d9e274f50714c9207d23ea63f591fa97a87157f",
+      "binary_sha256": "2d02333466beeabdcc2cee652ebe1f9de036d332018dd918013b7f4b762a302e",
+      "run": "https://github.com/Coinsi/code-agent/actions/runs/49158186498",
+      "assets": {
+        "CodeAgent-windows-x64.zip": "5272ed2122b1cf5da10670f6bce9e58cdc723cbdd4dc2caa686635b6a6b5c44a"
+      },
+      "install_checks": 10,
+      "isolation_checks": 12,
+      "appcontainer": 6,
+      "update": {
+        "previous_binary_sha256": "94c43051a4580416fe0b054b1c2633267e069f57f9fc42557f08e362fa1e21fd",
+        "sessions": 1,
+        "events": [
+          "installed_previous_and_read_history",
+          "invalid_update_preserved_active",
+          "installed_candidate_and_read_same_history",
+          "rolled_back_and_read_same_history",
+          "detected_installed_binary_corruption"
+        ]
+      },
+      "desktop": {
+        "width": 1024,
+        "height": 768,
+        "sha256": "219de5960847cde119c7483ef6c95ed047911e6ac912df2d4afb3b03303a46d5"
+      },
+      "screenshot": "docs/images/setup-windows-x64.png"
+    },
+    "evals/runs/compact-local-06/summary.json": {
+      "path": "evals/runs/compact-local-06/summary.json",
+      "sha256": "c6b3ed9332b651cfe80e25e43adef7f4f98531e7b8d3179cf8f6bae72f56d7fe",
+      "platform": "windows",
+      "label": "连续真实压缩",
+      "kind": "local-model",
+      "checks": 4
+    },
+    "evals/runs/editor-05/editor.json": {
+      "path": "evals/runs/editor-05/editor.json",
+      "sha256": "713565764e5a6e3e154445c9dcf77a18f5bad2c3305d6ac6735d79a0bafc925c",
+      "platform": "windows",
+      "label": "VS Code 安装、使用及卸载",
+      "kind": "local-model",
+      "checks": 5,
+      "binary_sha256": "2d02333466beeabdcc2cee652ebe1f9de036d332018dd918013b7f4b762a302e",
+      "archive": "codeagent-local-0.5.0.vsix",
+      "archive_sha256": "9244f48edf3afa41e6000af9b18307f081c2cfc0c9c8af5ffe3fc758ed9fbb25"
+    },
+    "evals/runs/faults-linux-01.txt": {
+      "path": "evals/runs/faults-linux-01.txt",
+      "sha256": "8f576f69ea6225b8ec410a03292b94073ea031b4dd7cf59894aba1f7d1560cd3",
+      "platform": "linux",
+      "label": "受限 tmpfs 磁盘满故障",
+      "kind": "platform",
+      "checks": 2
+    },
+    "evals/runs/first-run-01/first-run.json": {
+      "path": "evals/runs/first-run-01/first-run.json",
+      "sha256": "6e0b006e36d2d87b3f0e5556739a013ab6a005c42ee255a5cf1089f552d2c049",
+      "platform": "windows",
+      "label": "首次运行与恢复",
+      "kind": "local-model",
+      "checks": 7,
+      "binary_sha256": "70ddfcbf063452de7b6f182cd3ac12ca76f58088f4e77e3baa08204a2ede608f"
+    },
+    "evals/runs/follow-up-11/follow-up.json": {
+      "path": "evals/runs/follow-up-11/follow-up.json",
+      "sha256": "e9737c190e13c4823d378df42a1dca34fc688ca1e437861bf9829736710d6b03",
+      "platform": "windows",
+      "label": "提交过程中刷新和恢复",
+      "kind": "integration",
+      "checks": 9,
+      "binary_sha256": "2d02333466beeabdcc2cee652ebe1f9de036d332018dd918013b7f4b762a302e"
+    },
+    "evals/runs/git-recovery-02/git-recovery.json": {
+      "path": "evals/runs/git-recovery-02/git-recovery.json",
+      "sha256": "aafba4ae8f162ac985107280557b929787660ed73825b63877e3d5bbb2aa82e1",
+      "platform": "windows",
+      "label": "Git 强制退出、错误与超时恢复",
+      "kind": "platform",
+      "checks": 9,
+      "binary_sha256": "24e3e98c29ce4bcf8fd1e03b78e20635785d932594531b51d283bf967d6a044c"
+    },
+    "evals/runs/git-recovery-linux-02.txt": {
+      "path": "evals/runs/git-recovery-linux-02.txt",
+      "sha256": "2fe8f1d52c9700f359519a5bcc02021b96901d875eab209047c01f20eb49a1cc",
+      "platform": "linux",
+      "label": "Git 强制退出、错误与超时恢复",
+      "kind": "platform",
+      "checks": 9
+    },
+    "evals/runs/gitea-06/gitea.json": {
+      "path": "evals/runs/gitea-06/gitea.json",
+      "sha256": "3d9f3e7746d35c5135bb802b1284dbe416aebfb49aff9d70a7e68892407af7cb",
+      "platform": "linux",
+      "label": "真实 Gitea 私有仓库及 PR",
+      "kind": "platform",
+      "checks": 7,
+      "binary_sha256": "78ae6c18b737cb4f1eef7e3797c6c088daacd3294b72cffd9f2c7b9da9f0d7e3",
+      "service": "1.27.3",
+      "service_sha256": "4da93c2c10b6980c359bcb86d5573ebfd7770e2e151756534edee24c8c12d971"
+    },
+    "evals/runs/ime-04/result/ime.json": {
+      "path": "evals/runs/ime-04/result/ime.json",
+      "sha256": "495f18f167c8e503d4ab38ca7773e28dcebf7df3b64d469f9c9127194d618805",
+      "platform": "linux",
+      "label": "真实拼音输入法与终端",
+      "kind": "platform",
+      "checks": 5,
+      "binary_sha256": "4b16fda25a6a40e84ffea06d086242dc469bebe35fe2bff917d3ae95d04ac924"
+    },
+    "evals/runs/inference-02/models.json": {
+      "path": "evals/runs/inference-02/models.json",
+      "sha256": "35e100e8dbf4fa1e996f3d6b3c015322c89ab9c783677afc8683e453048b3110",
+      "platform": "windows",
+      "label": "本机推理进程与语音",
+      "kind": "local-model",
+      "checks": 7,
+      "binary_sha256": "370e8a1bbf9880664962562b59eb301c30e33cda88d7c80e4c2a736250bd64d1"
+    },
+    "evals/runs/inventory-16/aarch64-apple-darwin/inventory.json": {
+      "path": "evals/runs/inventory-16/aarch64-apple-darwin/inventory.json",
+      "sha256": "1541d397e0a1169cfb7e768aa71429abff17a3c8ec48ce89016dbad0981873f7",
+      "platform": "windows",
+      "label": "交叉检查 macOS 依赖图",
+      "kind": "target-graph",
+      "checks": 960,
+      "build": null,
+      "source_sha256": "7429f15d018648c4d34153e432b30b0922dbd9d0fa0e6d8fe24503b3d5051d1f",
+      "pending": 2,
+      "target": "aarch64-apple-darwin",
+      "unspecified_msrv": 352,
+      "edges": 4134,
+      "spdx_sha256": "3074170e3e375d38712ac499c0ec7e473527c94f20037ed8af62cabd1aecdf66",
+      "notice_sha256": "691af4dad89ca63a20d923cd87196d65744fc9ad785cbdb6615ca430ef4f926e"
+    },
+    "evals/runs/language-02/language.json": {
+      "path": "evals/runs/language-02/language.json",
+      "sha256": "11041e706c20e10d8cc00dc61995eb06017fd00143607dff39823d5405e3e027",
+      "platform": "windows",
+      "label": "TypeScript 与 Python 语言服务",
+      "kind": "platform",
+      "checks": 5,
+      "binary_sha256": "f38928fc0b428aaf07418e5228519ddeb511ee002d284110f67dc240262200f6"
+    },
+    "evals/runs/latency-07/latency.json": {
+      "path": "evals/runs/latency-07/latency.json",
+      "sha256": "39152bfad82f85f982c7cd699d7ef7246a41d53b32d1bf1dfd0a1ab96e26df2e",
+      "platform": "windows",
+      "label": "历史分页与本机响应",
+      "kind": "performance",
+      "checks": 12,
+      "binary_sha256": "2d02333466beeabdcc2cee652ebe1f9de036d332018dd918013b7f4b762a302e"
+    },
+    "evals/runs/latency-linux-02/latency.json": {
+      "path": "evals/runs/latency-linux-02/latency.json",
+      "sha256": "324903b474e9e2cd668554a1af0120ff4d4e7782189208dd4555a2b2b243d1aa",
+      "platform": "linux",
+      "label": "历史分页与本机响应",
+      "kind": "performance",
+      "checks": 12,
+      "binary_sha256": "78ae6c18b737cb4f1eef7e3797c6c088daacd3294b72cffd9f2c7b9da9f0d7e3"
+    },
+    "evals/runs/linux-export-08/inventory/inventory.json": {
+      "path": "evals/runs/linux-export-08/inventory/inventory.json",
+      "sha256": "5510f974f0c40356344e4c2178f8f9c0ff58dd79dc566eb25befa91a2bde521d",
+      "platform": "linux",
+      "label": "Linux 构建、依赖及第三方声明",
+      "kind": "inventory",
+      "checks": 998,
+      "binary_sha256": "78ae6c18b737cb4f1eef7e3797c6c088daacd3294b72cffd9f2c7b9da9f0d7e3",
+      "build": {
+        "host": "x86_64-unknown-linux-gnu",
+        "inputs": 120,
+        "lock_sha256": "9c083009ac296f9b8785b0af0f2fdb0b7080b24e2b79ccda6c2b4b58b6e659dc",
+        "profile": "release",
+        "protocol": 1,
+        "rust_version": "1.99",
+        "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
+        "schema": 1,
+        "source_sha256": "7429f15d018648c4d34153e432b30b0922dbd9d0fa0e6d8fe24503b3d5051d1f",
+        "target": "x86_64-unknown-linux-gnu",
+        "upstream_commit": "a3d93e1e692f1144cf8685175a5d1f6bf7294f57",
+        "version": "0.1.0-dev.1"
+      },
+      "source_sha256": "7429f15d018648c4d34153e432b30b0922dbd9d0fa0e6d8fe24503b3d5051d1f",
+      "pending": 1,
+      "target": "x86_64-unknown-linux-gnu",
+      "unspecified_msrv": 351,
+      "edges": 4344,
+      "spdx_sha256": "dfa722a1097b13f28018b6e44f3906e582a824c19d755300e6f10fe6aecc69d3",
+      "notice_sha256": "0d3146aca00ec2426fd1d68494c31746fae6bc4196f47cc80a4801fd52e98492"
+    },
+    "evals/runs/linux-export-08/native.json": {
+      "path": "evals/runs/linux-export-08/native.json",
+      "sha256": "a474dc6cefe332aa5a9be8d051c09da22426628941a7fa4872d32037c7646131",
+      "platform": "linux",
+      "label": "Linux 产品的 bubblewrap 实测",
+      "kind": "platform",
+      "checks": 12
+    },
+    "evals/runs/local-suite-08/summary.json": {
+      "path": "evals/runs/local-suite-08/summary.json",
+      "sha256": "c17e4217c93db42caf65e1c1972211f7fec7a86603a5df0dddb86d2687d2947f",
+      "platform": "windows",
+      "label": "50 项三轮本地任务",
+      "kind": "local-model",
+      "checks": 150,
+      "binary_sha256": "1e659845313428c472fb7d2934c761b68f6881a0206569f64a097699af57c951",
+      "passed": 124,
+      "attempts": 150,
+      "cases": 50,
+      "repeats": 3,
+      "wire": "chat_completions",
+      "model_sha256": "8814232b85594dcd46c50e5b8b29324a7efe9e746edbe8a3d1df3d3fce7aad39",
+      "server_sha256": "8f3d4c007ce18d85ceb1258030510c4270a4a6d4cc6273a29ac348d4a580f9a9",
+      "task_evidence_sha256": "728f48166d1ebca54701f7858407ffdccfb551e2912086f1a58f72fbac21e7d0",
+      "suite_sha256": "87a52306a9d8cda820f85c47cfae6b95057ad851b4923af4e46c624e9bf37835"
+    },
+    "evals/runs/local-suite-09/summary.json": {
+      "path": "evals/runs/local-suite-09/summary.json",
+      "sha256": "95a6692f3b3d94f11f875b4b2c3a8c440533140e18e84f786dc444dcbcc5ee27",
+      "platform": "windows",
+      "label": "本地 50 项三轮，768 token 推理预算",
+      "kind": "local-model",
+      "checks": 150,
+      "binary_sha256": "69d81cdd7590de303332c310ced0ef4bf4968fe9856788fb61dfa9670a99fcb9",
+      "passed": 130,
+      "attempts": 150,
+      "cases": 50,
+      "repeats": 3,
+      "wire": "chat_completions",
+      "model_sha256": "8814232b85594dcd46c50e5b8b29324a7efe9e746edbe8a3d1df3d3fce7aad39",
+      "server_sha256": "8f3d4c007ce18d85ceb1258030510c4270a4a6d4cc6273a29ac348d4a580f9a9",
+      "task_evidence_sha256": "cb8212b57d792a46ad3a4bf563f20f14d3a2f119a3408cabc3ac42e8e29263a6",
+      "suite_sha256": "3be6ee92e1208f1ebc18e3da0ef5064ab85837b0c6e32dc9cbf083c14b9a7b8c"
+    },
+    "evals/runs/local-suite-10/summary.json": {
+      "path": "evals/runs/local-suite-10/summary.json",
+      "sha256": "4feb767aa83e90f7cba21dd374440d6f679b8c79ce3b90d2208a7d0401a27ec9",
+      "platform": "windows",
+      "label": "本地 50 项三轮，规划工具后直接作答",
+      "kind": "local-model",
+      "checks": 150,
+      "binary_sha256": "41f6469ae216a72d737d6d9e8ccd386ec31e2aaee15e9838aefa0b3d07e7ad18",
+      "passed": 135,
+      "attempts": 150,
+      "cases": 50,
+      "repeats": 3,
+      "wire": "chat_completions",
+      "model_sha256": "8814232b85594dcd46c50e5b8b29324a7efe9e746edbe8a3d1df3d3fce7aad39",
+      "server_sha256": "8f3d4c007ce18d85ceb1258030510c4270a4a6d4cc6273a29ac348d4a580f9a9",
+      "task_evidence_sha256": "9d6df291e42c9a3214a7056b1e9d2021d90c84a9c4ce22c86740c5d43e437c08",
+      "suite_sha256": "9c24eca7343bf87356347894c0da8a8a731a1a8e2864c052931906d85e8e5acc"
+    },
+    "evals/runs/local-suite-11/summary.json": {
+      "path": "evals/runs/local-suite-11/summary.json",
+      "sha256": "319311d8a14d1bd2748b7c5e4c1241ad0e92c10e35d05288be5ac90518456489",
+      "platform": "windows",
+      "label": "限定编辑文件的 50 题三轮运行",
+      "kind": "local-model",
+      "checks": 150,
+      "binary_sha256": "558d1e80d1cdfbf41841124b2ffe1fca05275dc77f49b2b6be465d51957f3ef9",
+      "passed": 131,
+      "attempts": 150,
+      "cases": 50,
+      "repeats": 3,
+      "wire": "chat_completions",
+      "model_sha256": "8814232b85594dcd46c50e5b8b29324a7efe9e746edbe8a3d1df3d3fce7aad39",
+      "server_sha256": "8f3d4c007ce18d85ceb1258030510c4270a4a6d4cc6273a29ac348d4a580f9a9",
+      "task_evidence_sha256": "d6e399fc657c0690bb3cd920fdcdedfa012bc84da3116cf383e8676398d9ed86",
+      "suite_sha256": "508303433be2edd44392e839e3933cc26d67953a455415b4a86ebe60f1ef225e"
+    },
+    "evals/runs/local-suite-wire5/summary.json": {
+      "path": "evals/runs/local-suite-wire5/summary.json",
+      "sha256": "640e37e84ec087b16e1fbc79ba56178afb077f03f7f3d823fc1376b114256d8e",
+      "platform": "windows",
+      "label": "Responses 兼容服务",
+      "kind": "local-model",
+      "checks": 24,
+      "binary_sha256": "fe280539dc469829850c4c88915c2e617365bb52c4c5178fb0ff6b14e4c10a3b",
+      "passed": 17,
+      "attempts": 24,
+      "cases": 12,
+      "repeats": 2,
+      "wire": "responses",
+      "model_sha256": "8814232b85594dcd46c50e5b8b29324a7efe9e746edbe8a3d1df3d3fce7aad39",
+      "server_sha256": "8f3d4c007ce18d85ceb1258030510c4270a4a6d4cc6273a29ac348d4a580f9a9",
+      "task_evidence_sha256": "f5affeedcbd24b2dff8ff4788c79e50cdbb4060dd95667bca8a3df8f8e50c31e",
+      "suite_sha256": "995f18c516231b9f61b6aea4ae6375998dc6c118c532303c6ccb10cdcd98baa3"
+    },
+    "evals/runs/local-suite-wire8/summary.json": {
+      "path": "evals/runs/local-suite-wire8/summary.json",
+      "sha256": "6a25a3c6da2a4256e078ed5dce38ff27c05dcc5562259fa38ebd5c5b7cdab2ce",
+      "platform": "windows",
+      "label": "Messages 兼容服务",
+      "kind": "local-model",
+      "checks": 24,
+      "binary_sha256": "28c90a5ecfdbe6e45f76b897060159a2a018cf1d9200b0669c72dcf0ce23d65b",
+      "passed": 23,
+      "attempts": 24,
+      "cases": 12,
+      "repeats": 2,
+      "wire": "anthropic_messages",
+      "model_sha256": "8814232b85594dcd46c50e5b8b29324a7efe9e746edbe8a3d1df3d3fce7aad39",
+      "server_sha256": "8f3d4c007ce18d85ceb1258030510c4270a4a6d4cc6273a29ac348d4a580f9a9",
+      "task_evidence_sha256": "85a5e3ce8bd0f5a75d6bed233781b18b23f47b3ca4a2c6c11ddbcba7764e74e5",
+      "suite_sha256": "0eb0b481c2970bc1f052dab5d7d876e1d13815cb6552d684e9b8213382956959"
+    },
+    "evals/runs/machine-policy-linux-01.txt": {
+      "path": "evals/runs/machine-policy-linux-01.txt",
+      "sha256": "bddbb9f80707170714224a4398b435e1a6a90464da4d46f2205480aba28ae8d8",
+      "platform": "linux",
+      "label": "机器策略加载和上限",
+      "kind": "platform",
+      "checks": 4
+    },
+    "evals/runs/mcp-reference-01/report.json": {
+      "path": "evals/runs/mcp-reference-01/report.json",
+      "sha256": "f634d1c7958cfac0c21e11a3c02caacb7e23c742ec5f40217c87951a6fd47170",
+      "platform": "windows",
+      "label": "文件系统 MCP 与真实回执",
+      "kind": "local-model",
+      "checks": 7,
+      "binary_sha256": "31c59e0d00381d7bf4f32a119a181c065e71f224716da7d65efc7c32f6659394"
+    },
+    "evals/runs/migration-linux-01.txt": {
+      "path": "evals/runs/migration-linux-01.txt",
+      "sha256": "2a8ddcebc24bc0b3207d22a09f63d84b2ba619b8385238507b32a3675395ca08",
+      "platform": "linux",
+      "label": "项目记忆升级磁盘写满与回退",
+      "kind": "platform",
+      "checks": 7
+    },
+    "evals/runs/native-win-01/inventory/inventory.json": {
+      "path": "evals/runs/native-win-01/inventory/inventory.json",
+      "sha256": "39a9d766004db2a2cf4c84e6817fc3aab56b343f69aac3e783dbc502e3a4290a",
+      "platform": "windows",
+      "label": "Windows 构建、依赖及第三方声明",
+      "kind": "inventory",
+      "checks": 970,
+      "binary_sha256": "2d02333466beeabdcc2cee652ebe1f9de036d332018dd918013b7f4b762a302e",
+      "build": {
+        "host": "x86_64-pc-windows-msvc",
+        "inputs": 120,
+        "lock_sha256": "9c083009ac296f9b8785b0af0f2fdb0b7080b24e2b79ccda6c2b4b58b6e659dc",
+        "profile": "release",
+        "protocol": 1,
+        "rust_version": "1.99",
+        "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
+        "schema": 1,
+        "source_sha256": "7429f15d018648c4d34153e432b30b0922dbd9d0fa0e6d8fe24503b3d5051d1f",
+        "target": "x86_64-pc-windows-msvc",
+        "upstream_commit": "a3d93e1e692f1144cf8685175a5d1f6bf7294f57",
+        "version": "0.1.0-dev.1"
+      },
+      "source_sha256": "7429f15d018648c4d34153e432b30b0922dbd9d0fa0e6d8fe24503b3d5051d1f",
+      "pending": 1,
+      "target": "x86_64-pc-windows-msvc",
+      "unspecified_msrv": 353,
+      "edges": 4139,
+      "spdx_sha256": "b32515011ba917aba489e72440b1d4b1869a929f2ed60f7fd2048da899642889",
+      "notice_sha256": "5008e3c2bf63053a9e707be81d575ba38310cff9289c0fdc2682e60e8fec3485"
+    },
+    "evals/runs/offline-02/offline.json": {
+      "path": "evals/runs/offline-02/offline.json",
+      "sha256": "d7bfefe9d1a82d0af77343b7050ef746a9d96e3a28b2dbd2147798696f510ddf",
+      "platform": "windows",
+      "label": "本地模型各入口",
+      "kind": "local-model",
+      "checks": 5,
+      "binary_sha256": "69d81cdd7590de303332c310ced0ef4bf4968fe9856788fb61dfa9670a99fcb9"
+    },
+    "evals/runs/package-05/package.json": {
+      "path": "evals/runs/package-05/package.json",
+      "sha256": "14e30bc7b009f63088fe84d84dffc166055e7cbace72673f2ebb4f6fb7bd60a0",
+      "platform": "windows",
+      "label": "便携包、桌面启动及本机模型",
+      "kind": "package",
+      "checks": 12,
+      "archive_sha256": "5272ed2122b1cf5da10670f6bce9e58cdc723cbdd4dc2caa686635b6a6b5c44a",
+      "binary_sha256": "2d02333466beeabdcc2cee652ebe1f9de036d332018dd918013b7f4b762a302e",
+      "build": {
+        "host": "x86_64-pc-windows-msvc",
+        "inputs": 120,
+        "lock_sha256": "9c083009ac296f9b8785b0af0f2fdb0b7080b24e2b79ccda6c2b4b58b6e659dc",
+        "profile": "release",
+        "protocol": 1,
+        "rust_version": "1.99",
+        "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
+        "schema": 1,
+        "source_sha256": "7429f15d018648c4d34153e432b30b0922dbd9d0fa0e6d8fe24503b3d5051d1f",
+        "target": "x86_64-pc-windows-msvc",
+        "upstream_commit": "a3d93e1e692f1144cf8685175a5d1f6bf7294f57",
+        "version": "0.1.0-dev.1"
+      }
+    },
+    "evals/runs/package-linux-03/package.json": {
+      "path": "evals/runs/package-linux-03/package.json",
+      "sha256": "60ee81cfc5356d867ff4c4f5ff3b667d26dc9419d9f2ee6da93a79928162b3bf",
+      "platform": "linux",
+      "label": "便携包、文件编辑与重装",
+      "kind": "package",
+      "checks": 10,
+      "archive_sha256": "61bc56f577373a9621f461bcac5505cfee3c171b7ed27e6ae22a1c3deabec29b",
+      "binary_sha256": "78ae6c18b737cb4f1eef7e3797c6c088daacd3294b72cffd9f2c7b9da9f0d7e3",
+      "build": {
+        "host": "x86_64-unknown-linux-gnu",
+        "inputs": 120,
+        "lock_sha256": "9c083009ac296f9b8785b0af0f2fdb0b7080b24e2b79ccda6c2b4b58b6e659dc",
+        "profile": "release",
+        "protocol": 1,
+        "rust_version": "1.99",
+        "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
+        "schema": 1,
+        "source_sha256": "7429f15d018648c4d34153e432b30b0922dbd9d0fa0e6d8fe24503b3d5051d1f",
+        "target": "x86_64-unknown-linux-gnu",
+        "upstream_commit": "a3d93e1e692f1144cf8685175a5d1f6bf7294f57",
+        "version": "0.1.0-dev.1"
+      }
+    },
+    "evals/runs/quality-linux-08/contract/acceptance.json": {
+      "path": "evals/runs/quality-linux-08/contract/acceptance.json",
+      "sha256": "99e09cda9fe253436b8242c7d60a89719cd1dcc5f64cd18ae8f01203b4d9d0e2",
+      "platform": "linux",
+      "label": "47 组",
+      "kind": "contract-index",
+      "checks": 351,
+      "groups": 47,
+      "binary_sha256": "78ae6c18b737cb4f1eef7e3797c6c088daacd3294b72cffd9f2c7b9da9f0d7e3",
+      "build": {
+        "host": "x86_64-unknown-linux-gnu",
+        "inputs": 120,
+        "lock_sha256": "9c083009ac296f9b8785b0af0f2fdb0b7080b24e2b79ccda6c2b4b58b6e659dc",
+        "profile": "release",
+        "protocol": 1,
+        "rust_version": "1.99",
+        "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
+        "schema": 1,
+        "source_sha256": "7429f15d018648c4d34153e432b30b0922dbd9d0fa0e6d8fe24503b3d5051d1f",
+        "target": "x86_64-unknown-linux-gnu",
+        "upstream_commit": "a3d93e1e692f1144cf8685175a5d1f6bf7294f57",
+        "version": "0.1.0-dev.1"
+      },
+      "tests_sha256": "95c71314f767d25b2889f0856ba203df9b599b9ab19d4cfaf96af4108115b09c",
+      "updated": "2026-12-13T21:03:49+00:00"
+    },
+    "evals/runs/quality-linux-08/contract/agents-f4a877e4e1/proof/agents.json": {
+      "path": "evals/runs/quality-linux-08/contract/agents-f4a877e4e1/proof/agents.json",
+      "sha256": "b8897617c645c182d05e6cc65bed07e006db932ead48b8c3b0df1b2b16621249",
+      "platform": "linux",
+      "label": "agents",
+      "kind": "contract",
+      "checks": 8,
+      "binary_sha256": "78ae6c18b737cb4f1eef7e3797c6c088daacd3294b72cffd9f2c7b9da9f0d7e3"
+    },
+    "evals/runs/quality-linux-08/contract/artifacts-f257bb624d/proof/artifacts.json": {
+      "path": "evals/runs/quality-linux-08/contract/artifacts-f257bb624d/proof/artifacts.json",
+      "sha256": "470068488eba876f9a8a02ca648cb8b914629f846bffd85c535b53dcdd71e668",
+      "platform": "linux",
+      "label": "artifacts",
+      "kind": "contract",
+      "checks": 4,
+      "binary_sha256": "78ae6c18b737cb4f1eef7e3797c6c088daacd3294b72cffd9f2c7b9da9f0d7e3"
+    },
+    "evals/runs/quality-linux-08/contract/audit-5e08f10932/proof/events.json": {
+      "path": "evals/runs/quality-linux-08/contract/audit-5e08f10932/proof/events.json",
+      "sha256": "096756de86369e0409c142c58a6b09f62558a9feeecae3266d3fd6df577588f8",
+      "platform": "linux",
+      "label": "audit",
+      "kind": "contract",
+      "checks": 5,
+      "binary_sha256": "78ae6c18b737cb4f1eef7e3797c6c088daacd3294b72cffd9f2c7b9da9f0d7e3"
+    },
+    "evals/runs/quality-linux-08/contract/basic-fff6080472/proof/result.json": {
+      "path": "evals/runs/quality-linux-08/contract/basic-fff6080472/proof/result.json",
+      "sha256": "01beb23b21a8c6b37254709c3e53658393ab2a1f22fccc47b944068e27f48392",
+      "platform": "linux",
+      "label": "basic",
+      "kind": "contract",
+      "checks": 13,
+      "binary_sha256": "78ae6c18b737cb4f1eef7e3797c6c088daacd3294b72cffd9f2c7b9da9f0d7e3"
+    },
+    "evals/runs/quality-linux-08/contract/brief-ae84b5e3cd/proof/brief.json": {
+      "path": "evals/runs/quality-linux-08/contract/brief-ae84b5e3cd/proof/brief.json",
+      "sha256": "bbecb3be94070048106231e6e0a2da6b565da2c8897cd3f3704d02be4c5b3542",
+      "platform": "linux",
+      "label": "brief",
+      "kind": "contract",
+      "checks": 7,
+      "binary_sha256": "78ae6c18b737cb4f1eef7e3797c6c088daacd3294b72cffd9f2c7b9da9f0d7e3"
+    },
+    "evals/runs/quality-linux-08/contract/catalog-b695f999f8/proof/catalog.json": {
+      "path": "evals/runs/quality-linux-08/contract/catalog-b695f999f8/proof/catalog.json",
+      "sha256": "873a9392accb6e48367bcb78755c39f13a55d1ebc7726920049ce087f524ad87",
+      "platform": "linux",
+      "label": "catalog",
+      "kind": "contract",
+      "checks": 5,
+      "binary_sha256": "78ae6c18b737cb4f1eef7e3797c6c088daacd3294b72cffd9f2c7b9da9f0d7e3"
+    },
+    "evals/runs/quality-linux-08/contract/cli-e2f5481b4f/proof/cli.json": {
+      "path": "evals/runs/quality-linux-08/contract/cli-e2f5481b4f/proof/cli.json",
+      "sha256": "a45ee0cb133fd1619e76c355684b4d4190838d9e7d82ccd1b7621da4dd04f9c9",
+      "platform": "linux",
+      "label": "cli",
+      "kind": "contract",
+      "checks": 6,
+      "binary_sha256": "78ae6c18b737cb4f1eef7e3797c6c088daacd3294b72cffd9f2c7b9da9f0d7e3"
+    },
+    "evals/runs/quality-linux-08/contract/comparison-7d56f19f78/proof/comparison.json": {
+      "path": "evals/runs/quality-linux-08/contract/comparison-7d56f19f78/proof/comparison.json",
+      "sha256": "a5191c92dd33dfdb043d2c68339ed82e23af395b144ef273445d06df8dbd5004",
+      "platform": "linux",
+      "label": "comparison",
+      "kind": "contract",
+      "checks": 5,
+      "binary_sha256": "78ae6c18b737cb4f1eef7e3797c6c088daacd3294b72cffd9f2c7b9da9f0d7e3"
+    },
+    "evals/runs/quality-linux-08/contract/compat-afcb5b7a28/proof/result.json": {
+      "path": "evals/runs/quality-linux-08/contract/compat-afcb5b7a28/proof/result.json",
+      "sha256": "e99a3140cd0734f9a6421b96e336e9a69e7239fbee81b92df96eea9978760913",
+      "platform": "linux",
+      "label": "compat",
+      "kind": "contract",
+      "checks": 10,
+      "binary_sha256": "78ae6c18b737cb4f1eef7e3797c6c088daacd3294b72cffd9f2c7b9da9f0d7e3"
+    },
+    "evals/runs/quality-linux-08/contract/context-ed2b2f3e20/proof/context.json": {
+      "path": "evals/runs/quality-linux-08/contract/context-ed2b2f3e20/proof/context.json",
+      "sha256": "7d836810ca759ccf41ba058daaf9c26ab4e915c045c818b2e4191af9b8e13318",
+      "platform": "linux",
+      "label": "context",
+      "kind": "contract",
+      "checks": 14,
+      "binary_sha256": "78ae6c18b737cb4f1eef7e3797c6c088daacd3294b72cffd9f2c7b9da9f0d7e3"
+    },
+    "evals/runs/quality-linux-08/contract/fairness-3e567464c3/proof/fairness.json": {
+      "path": "evals/runs/quality-linux-08/contract/fairness-3e567464c3/proof/fairness.json",
+      "sha256": "ed3a5ce30460bb1e6e07e892c45455c7f69d6bce8a6723a18a8fb8f5bd02d562",
+      "platform": "linux",
+      "label": "fairness",
+      "kind": "contract",
+      "checks": 3,
+      "binary_sha256": "78ae6c18b737cb4f1eef7e3797c6c088daacd3294b72cffd9f2c7b9da9f0d7e3"
+    },
+    "evals/runs/quality-linux-08/contract/faults-ca25bbaa97/proof/faults.json": {
+      "path": "evals/runs/quality-linux-08/contract/faults-ca25bbaa97/proof/faults.json",
+      "sha256": "e58c31e8528018ce4e6b4439b5359d3dfb545d16f789936c66e2c0d7b21f09f6",
+      "platform": "linux",
+      "label": "faults",
+      "kind": "contract",
+      "checks": 5,
+      "binary_sha256": "78ae6c18b737cb4f1eef7e3797c6c088daacd3294b72cffd9f2c7b9da9f0d7e3"
+    },
+    "evals/runs/quality-linux-08/contract/git-recovery-e0f3588419/proof/git-recovery.json": {
+      "path": "evals/runs/quality-linux-08/contract/git-recovery-e0f3588419/proof/git-recovery.json",
+      "sha256": "dea48f32520e8ae194217416f75ddfaee8bf7dfaa37951ee236a13da7f66df48",
+      "platform": "linux",
+      "label": "git-recovery",
+      "kind": "contract",
+      "checks": 6,
+      "binary_sha256": "78ae6c18b737cb4f1eef7e3797c6c088daacd3294b72cffd9f2c7b9da9f0d7e3"
+    },
+    "evals/runs/quality-linux-08/contract/goals-7fc6c64980/proof/goals.json": {
+      "path": "evals/runs/quality-linux-08/contract/goals-7fc6c64980/proof/goals.json",
+      "sha256": "f3df76e81e844eaa1d3ae188f8ae7bccb9825be1033afb8b0393317b56b002f5",
+      "platform": "linux",
+      "label": "goals",
+      "kind": "contract",
+      "checks": 6,
+      "binary_sha256": "78ae6c18b737cb4f1eef7e3797c6c088daacd3294b72cffd9f2c7b9da9f0d7e3"
+    },
+    "evals/runs/quality-linux-08/contract/guide-7f0c515a8b/proof/guide.json": {
+      "path": "evals/runs/quality-linux-08/contract/guide-7f0c515a8b/proof/guide.json",
+      "sha256": "7a91a2bf618060de8eec31730f1ce90db30cf158d0bc2ce603d3f51121e01307",
+      "platform": "linux",
+      "label": "guide",
+      "kind": "contract",
+      "checks": 8,
+      "binary_sha256": "78ae6c18b737cb4f1eef7e3797c6c088daacd3294b72cffd9f2c7b9da9f0d7e3"
+    },
+    "evals/runs/quality-linux-08/contract/leases-8342201db1/proof/leases.json": {
+      "path": "evals/runs/quality-linux-08/contract/leases-8342201db1/proof/leases.json",
+      "sha256": "403043a8926fa906aa98c7d1212fea06bd67e84f06104b032415be9d140b7a25",
+      "platform": "linux",
+      "label": "leases",
+      "kind": "contract",
+      "checks": 3,
+      "binary_sha256": "78ae6c18b737cb4f1eef7e3797c6c088daacd3294b72cffd9f2c7b9da9f0d7e3"
+    },
+    "evals/runs/quality-linux-08/contract/loop-strict-approval-dcf0f6be5a/proof/integration-result.json": {
+      "path": "evals/runs/quality-linux-08/contract/loop-strict-approval-dcf0f6be5a/proof/integration-result.json",
+      "sha256": "5929a3ef2b5530847363a577e38076a2557c258dd1ee75943dfac964a585035b",
+      "platform": "linux",
+      "label": "loop-strict-approval",
+      "kind": "contract",
+      "checks": 1,
+      "binary_sha256": "78ae6c18b737cb4f1eef7e3797c6c088daacd3294b72cffd9f2c7b9da9f0d7e3"
+    },
+    "evals/runs/quality-linux-08/contract/loop-tool-loop-b786c6b801/proof/integration-result.json": {
+      "path": "evals/runs/quality-linux-08/contract/loop-tool-loop-b786c6b801/proof/integration-result.json",
+      "sha256": "df2413d0df45b604d6e32cb6371479cc8003d01aa8a7ce2631ab9092177e9c0c",
+      "platform": "linux",
+      "label": "loop-tool-loop",
+      "kind": "contract",
+      "checks": 1,
+      "binary_sha256": "78ae6c18b737cb4f1eef7e3797c6c088daacd3294b72cffd9f2c7b9da9f0d7e3"
+    },
+    "evals/runs/quality-linux-08/contract/mcp-2feabbb105/proof/mcp.json": {
+      "path": "evals/runs/quality-linux-08/contract/mcp-2feabbb105/proof/mcp.json",
+      "sha256": "b1bd8318a69a509336615192ad93c2d2751987860ae47d70ceead6c5442bece8",
+      "platform": "linux",
+      "label": "mcp",
+      "kind": "contract",
+      "checks": 9,
+      "binary_sha256": "78ae6c18b737cb4f1eef7e3797c6c088daacd3294b72cffd9f2c7b9da9f0d7e3"
+    },
+    "evals/runs/quality-linux-08/contract/memory-3e6a1c6148/proof/memory.json": {
+      "path": "evals/runs/quality-linux-08/contract/memory-3e6a1c6148/proof/memory.json",
+      "sha256": "aacb7f21d941ef08a8c9d4a6f92e9a974810765fcbcb85ea5d9c2d4d27d592a6",
+      "platform": "linux",
+      "label": "memory",
+      "kind": "contract",
+      "checks": 6,
+      "binary_sha256": "78ae6c18b737cb4f1eef7e3797c6c088daacd3294b72cffd9f2c7b9da9f0d7e3"
+    },
+    "evals/runs/quality-linux-08/contract/memory-lifecycle-15f0f02a72/proof/memory-lifecycle.json": {
+      "path": "evals/runs/quality-linux-08/contract/memory-lifecycle-15f0f02a72/proof/memory-lifecycle.json",
+      "sha256": "9138772fd67e902e8e299883975aac4725bbea450f850fb0dcbebc12c46b34fe",
+      "platform": "linux",
+      "label": "memory-lifecycle",
+      "kind": "contract",
+      "checks": 16,
+      "binary_sha256": "78ae6c18b737cb4f1eef7e3797c6c088daacd3294b72cffd9f2c7b9da9f0d7e3"
+    },
+    "evals/runs/quality-linux-08/contract/meter-30faa4daac/proof/meter.json": {
+      "path": "evals/runs/quality-linux-08/contract/meter-30faa4daac/proof/meter.json",
+      "sha256": "b02c81ccc980b321995b42145b53bef6e3a37532597410e58d1edcb3105dcbc7",
+      "platform": "linux",
+      "label": "meter",
+      "kind": "contract",
+      "checks": 6,
+      "binary_sha256": "78ae6c18b737cb4f1eef7e3797c6c088daacd3294b72cffd9f2c7b9da9f0d7e3"
+    },
+    "evals/runs/quality-linux-08/contract/migration-f7b71f965c/proof/migration.json": {
+      "path": "evals/runs/quality-linux-08/contract/migration-f7b71f965c/proof/migration.json",
+      "sha256": "580592dccd7bc7e31e1c7e996eeabf9497086ff520e1cbe78b788c4ee344128c",
+      "platform": "linux",
+      "label": "migration",
+      "kind": "contract",
+      "checks": 6,
+      "binary_sha256": "78ae6c18b737cb4f1eef7e3797c6c088daacd3294b72cffd9f2c7b9da9f0d7e3"
+    },
+    "evals/runs/quality-linux-08/contract/patch-56bb5b33c1/proof/events.json": {
+      "path": "evals/runs/quality-linux-08/contract/patch-56bb5b33c1/proof/events.json",
+      "sha256": "eb61d66ba2aafcd63ca82503a2cdbe7846403e61c769c34b5a32513e6bce56c9",
+      "platform": "linux",
+      "label": "patch",
+      "kind": "contract",
+      "checks": 6,
+      "binary_sha256": "78ae6c18b737cb4f1eef7e3797c6c088daacd3294b72cffd9f2c7b9da9f0d7e3"
+    },
+    "evals/runs/quality-linux-08/contract/paths-d579290a20/proof/paths.json": {
+      "path": "evals/runs/quality-linux-08/contract/paths-d579290a20/proof/paths.json",
+      "sha256": "dd77fdbfaee90f4aa30a1f76411b6cc47d681a74b149dfcf80d7d4be8d8f7835",
+      "platform": "linux",
+      "label": "paths",
+      "kind": "contract",
+      "checks": 5,
+      "binary_sha256": "78ae6c18b737cb4f1eef7e3797c6c088daacd3294b72cffd9f2c7b9da9f0d7e3"
+    },
+    "evals/runs/quality-linux-08/contract/plugins-3554d71d80/proof/plugins.json": {
+      "path": "evals/runs/quality-linux-08/contract/plugins-3554d71d80/proof/plugins.json",
+      "sha256": "026664f959326d968681c7e651d61e1a1992c8d3c2a880bd03ccb44757f5fcff",
+      "platform": "linux",
+      "label": "plugins",
+      "kind": "contract",
+      "checks": 7,
+      "binary_sha256": "78ae6c18b737cb4f1eef7e3797c6c088daacd3294b72cffd9f2c7b9da9f0d7e3"
+    },
+    "evals/runs/quality-linux-08/contract/policy-e3d1810d3b/proof/policy.json": {
+      "path": "evals/runs/quality-linux-08/contract/policy-e3d1810d3b/proof/policy.json",
+      "sha256": "4533e763b9c21363cc82d29bbda1091a90ca7cc5437cba30cc375ad99b65c5f2",
+      "platform": "linux",
+      "label": "policy",
+      "kind": "contract",
+      "checks": 6,
+      "binary_sha256": "78ae6c18b737cb4f1eef7e3797c6c088daacd3294b72cffd9f2c7b9da9f0d7e3"
+    },
+    "evals/runs/quality-linux-08/contract/portable-c276824eda/proof/portable.json": {
+      "path": "evals/runs/quality-linux-08/contract/portable-c276824eda/proof/portable.json",
+      "sha256": "b1e49f60e88d9a4cc717948a63bb21fd5a04b0cd6a55b13789d9f20732a6bc14",
+      "platform": "linux",
+      "label": "portable",
+      "kind": "contract",
+      "checks": 4,
+      "binary_sha256": "78ae6c18b737cb4f1eef7e3797c6c088daacd3294b72cffd9f2c7b9da9f0d7e3"
+    },
+    "evals/runs/quality-linux-08/contract/process-be822384b7/proof/process.json": {
+      "path": "evals/runs/quality-linux-08/contract/process-be822384b7/proof/process.json",
+      "sha256": "09f610522ae32643b92d4d2773d47f550cee2231d9aa2a15cab5a5fba7a5d76c",
+      "platform": "linux",
+      "label": "process",
+      "kind": "contract",
+      "checks": 6,
+      "binary_sha256": "78ae6c18b737cb4f1eef7e3797c6c088daacd3294b72cffd9f2c7b9da9f0d7e3"
+    },
+    "evals/runs/quality-linux-08/contract/providers-50cb6bbdc9/proof/providers.json": {
+      "path": "evals/runs/quality-linux-08/contract/providers-50cb6bbdc9/proof/providers.json",
+      "sha256": "dbe45030e7449f111a1068bc6cc61c22f17b23a7323d80c4f3a9ec777a0d6341",
+      "platform": "linux",
+      "label": "providers",
+      "kind": "contract",
+      "checks": 45,
+      "binary_sha256": "78ae6c18b737cb4f1eef7e3797c6c088daacd3294b72cffd9f2c7b9da9f0d7e3"
+    },
+    "evals/runs/quality-linux-08/contract/pulls-e886385ca0/proof/pulls.json": {
+      "path": "evals/runs/quality-linux-08/contract/pulls-e886385ca0/proof/pulls.json",
+      "sha256": "44a450dee0a2c46027a6ec95b5910e1856569a380bca04162781ce3acb7ff443",
+      "platform": "linux",
+      "label": "pulls",
+      "kind": "contract",
+      "checks": 5,
+      "binary_sha256": "78ae6c18b737cb4f1eef7e3797c6c088daacd3294b72cffd9f2c7b9da9f0d7e3"
+    },
+    "evals/runs/quality-linux-08/contract/recovery-03fc6baf84/proof/recovery.json": {
+      "path": "evals/runs/quality-linux-08/contract/recovery-03fc6baf84/proof/recovery.json",
+      "sha256": "1195c797b6d57b01981ff696a4fae40ecfbc7d660537c84b91df5b6582314c57",
+      "platform": "linux",
+      "label": "recovery",
+      "kind": "contract",
+      "checks": 7,
+      "binary_sha256": "78ae6c18b737cb4f1eef7e3797c6c088daacd3294b72cffd9f2c7b9da9f0d7e3"
+    },
+    "evals/runs/quality-linux-08/contract/scheduler-d688f5c697/proof/scheduler.json": {
+      "path": "evals/runs/quality-linux-08/contract/scheduler-d688f5c697/proof/scheduler.json",
+      "sha256": "262d4ee8d6ebbeaa07a69ee9c53f342fae3e6830b5508ea949d2e06096a0ab9b",
+      "platform": "linux",
+      "label": "scheduler",
+      "kind": "contract",
+      "checks": 9,
+      "binary_sha256": "78ae6c18b737cb4f1eef7e3797c6c088daacd3294b72cffd9f2c7b9da9f0d7e3"
+    },
+    "evals/runs/quality-linux-08/contract/scopes-680e63a683/proof/scopes.json": {
+      "path": "evals/runs/quality-linux-08/contract/scopes-680e63a683/proof/scopes.json",
+      "sha256": "dd2191f16cf845e219abcf8f6a3e07d9efe8fa73e73171c726768a96e8db8476",
+      "platform": "linux",
+      "label": "scopes",
+      "kind": "contract",
+      "checks": 7,
+      "binary_sha256": "78ae6c18b737cb4f1eef7e3797c6c088daacd3294b72cffd9f2c7b9da9f0d7e3"
+    },
+    "evals/runs/quality-linux-08/contract/server-a9ce8a6ab8/proof/server.json": {
+      "path": "evals/runs/quality-linux-08/contract/server-a9ce8a6ab8/proof/server.json",
+      "sha256": "d66838f63ef1213cec2eb9fc2e9ec30f2c61a33455e7a706a4c6545811aa4fbd",
+      "platform": "linux",
+      "label": "server",
+      "kind": "contract",
+      "checks": 4,
+      "binary_sha256": "78ae6c18b737cb4f1eef7e3797c6c088daacd3294b72cffd9f2c7b9da9f0d7e3"
+    },
+    "evals/runs/quality-linux-08/contract/skills-e83b402e31/proof/skills.json": {
+      "path": "evals/runs/quality-linux-08/contract/skills-e83b402e31/proof/skills.json",
+      "sha256": "e06360e5deb0358aeb0105c327c7c2868674c6a2ac0106d6b06c1f5742e1dd20",
+      "platform": "linux",
+      "label": "skills",
+      "kind": "contract",
+      "checks": 7,
+      "binary_sha256": "78ae6c18b737cb4f1eef7e3797c6c088daacd3294b72cffd9f2c7b9da9f0d7e3"
+    },
+    "evals/runs/quality-linux-08/contract/sync-b63e667c6a/proof/sync.json": {
+      "path": "evals/runs/quality-linux-08/contract/sync-b63e667c6a/proof/sync.json",
+      "sha256": "7dae652d513a5a38153a3bf20643b9f0afdd694bebd9605014b643e9c643832a",
+      "platform": "linux",
+      "label": "sync",
+      "kind": "contract",
+      "checks": 1,
+      "binary_sha256": "78ae6c18b737cb4f1eef7e3797c6c088daacd3294b72cffd9f2c7b9da9f0d7e3"
+    },
+    "evals/runs/quality-linux-08/contract/terminal-94a211f142/proof/terminal.json": {
+      "path": "evals/runs/quality-linux-08/contract/terminal-94a211f142/proof/terminal.json",
+      "sha256": "30a7173f119cb0aec6f7ecc4fe810657bd3bf183301cfb26a5f4a0807ad3cefe",
+      "platform": "linux",
+      "label": "terminal",
+      "kind": "contract",
+      "checks": 10,
+      "binary_sha256": "78ae6c18b737cb4f1eef7e3797c6c088daacd3294b72cffd9f2c7b9da9f0d7e3"
+    },
+    "evals/runs/quality-linux-08/contract/tui-53bc221065/proof/result.json": {
+      "path": "evals/runs/quality-linux-08/contract/tui-53bc221065/proof/result.json",
+      "sha256": "88a9721c8bb528019d424bd13b8528327d6a6b330c8fba02865c3eeba78fceda",
+      "platform": "linux",
+      "label": "tui",
+      "kind": "contract",
+      "checks": 10,
+      "binary_sha256": "78ae6c18b737cb4f1eef7e3797c6c088daacd3294b72cffd9f2c7b9da9f0d7e3"
+    },
+    "evals/runs/quality-linux-08/contract/verification-59fd55b66b/proof/verification.json": {
+      "path": "evals/runs/quality-linux-08/contract/verification-59fd55b66b/proof/verification.json",
+      "sha256": "e9f6de7a6b90c5e14bc9c891ec45c737f70baeac11791e9d700cd3e74706be8c",
+      "platform": "linux",
+      "label": "verification",
+      "kind": "contract",
+      "checks": 14,
+      "binary_sha256": "78ae6c18b737cb4f1eef7e3797c6c088daacd3294b72cffd9f2c7b9da9f0d7e3"
+    },
+    "evals/runs/quality-linux-08/contract/web-45362d42e9/proof/web.json": {
+      "path": "evals/runs/quality-linux-08/contract/web-45362d42e9/proof/web.json",
+      "sha256": "54714bc477547dc24c35e88668b619d7d8a32f827df548a26180f05c35ba7bab",
+      "platform": "linux",
+      "label": "web",
+      "kind": "contract",
+      "checks": 8,
+      "binary_sha256": "78ae6c18b737cb4f1eef7e3797c6c088daacd3294b72cffd9f2c7b9da9f0d7e3"
+    },
+    "evals/runs/quality-linux-08/contract/workbench-cc0228fa12/proof/workbench.json": {
+      "path": "evals/runs/quality-linux-08/contract/workbench-cc0228fa12/proof/workbench.json",
+      "sha256": "be1051045bcba8d3d7f64d6bc1f0b16e7bb46f6a306ff9e7071ace14de08240b",
+      "platform": "linux",
+      "label": "workbench",
+      "kind": "contract",
+      "checks": 12,
+      "binary_sha256": "78ae6c18b737cb4f1eef7e3797c6c088daacd3294b72cffd9f2c7b9da9f0d7e3"
+    },
+    "evals/runs/quality-linux-08/contract/workflow-b973e87d64/proof/workflow.json": {
+      "path": "evals/runs/quality-linux-08/contract/workflow-b973e87d64/proof/workflow.json",
+      "sha256": "a98609b7cb5ca2727fd0e9da6e366b70d6235447701aa92605a20ca2ee88877a",
+      "platform": "linux",
+      "label": "workflow",
+      "kind": "contract",
+      "checks": 5,
+      "binary_sha256": "78ae6c18b737cb4f1eef7e3797c6c088daacd3294b72cffd9f2c7b9da9f0d7e3"
+    },
+    "evals/runs/quality-linux-08/contract/workspace-4a8f34c0e5/proof/workspace.json": {
+      "path": "evals/runs/quality-linux-08/contract/workspace-4a8f34c0e5/proof/workspace.json",
+      "sha256": "332ffde4d64dc69e52c15d4aa42bd645d68aed7ab2691b8fcc64bd05a04d5d11",
+      "platform": "linux",
+      "label": "workspace",
+      "kind": "contract",
+      "checks": 10,
+      "binary_sha256": "78ae6c18b737cb4f1eef7e3797c6c088daacd3294b72cffd9f2c7b9da9f0d7e3"
+    },
+    "evals/runs/quality-linux-08/contract/worktrees-386eb63cff/proof/worktrees.json": {
+      "path": "evals/runs/quality-linux-08/contract/worktrees-386eb63cff/proof/worktrees.json",
+      "sha256": "ad35bb2108aa2a838f4c1624a302c9d6727996998baf86a95e4a56f251d2ae21",
+      "platform": "linux",
+      "label": "worktrees",
+      "kind": "contract",
+      "checks": 8,
+      "binary_sha256": "78ae6c18b737cb4f1eef7e3797c6c088daacd3294b72cffd9f2c7b9da9f0d7e3"
+    },
+    "evals/runs/quality-win-12/acceptance.json": {
+      "path": "evals/runs/quality-win-12/acceptance.json",
+      "sha256": "fbd07e1500d71ade726e53020cc66133bb8009e2853045f592a7dab8950612e8",
+      "platform": "windows",
+      "label": "61 组",
+      "kind": "contract-index",
+      "checks": 484,
+      "groups": 61,
+      "binary_sha256": "2d02333466beeabdcc2cee652ebe1f9de036d332018dd918013b7f4b762a302e",
+      "build": {
+        "host": "x86_64-pc-windows-msvc",
+        "inputs": 120,
+        "lock_sha256": "9c083009ac296f9b8785b0af0f2fdb0b7080b24e2b79ccda6c2b4b58b6e659dc",
+        "profile": "release",
+        "protocol": 1,
+        "rust_version": "1.99",
+        "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
+        "schema": 1,
+        "source_sha256": "7429f15d018648c4d34153e432b30b0922dbd9d0fa0e6d8fe24503b3d5051d1f",
+        "target": "x86_64-pc-windows-msvc",
+        "upstream_commit": "a3d93e1e692f1144cf8685175a5d1f6bf7294f57",
+        "version": "0.1.0-dev.1"
+      },
+      "tests_sha256": "c7b9b1ce51a9c2a8edca0f89d3cb9c1bc9c4728873e4ec2e6f481c3507c1c934",
+      "updated": "2026-12-13T21:45:38+00:00"
+    },
+    "evals/runs/quality-win-12/agents-1f00acc7eb/proof/agents.json": {
+      "path": "evals/runs/quality-win-12/agents-1f00acc7eb/proof/agents.json",
+      "sha256": "37f9a6d92dc69215095cb0177edfd9c2e961d5d1cb5724a04b25ae2dcdc66600",
+      "platform": "windows",
+      "label": "agents",
+      "kind": "contract",
+      "checks": 8,
+      "binary_sha256": "2d02333466beeabdcc2cee652ebe1f9de036d332018dd918013b7f4b762a302e"
+    },
+    "evals/runs/quality-win-12/appcontainer-8dc89da335/proof/appcontainer.json": {
+      "path": "evals/runs/quality-win-12/appcontainer-8dc89da335/proof/appcontainer.json",
+      "sha256": "d6cc472e66da8c6d973960caf232a8c7175c8e281783243a949de1522bdd2f2e",
+      "platform": "windows",
+      "label": "appcontainer",
+      "kind": "contract",
+      "checks": 7,
+      "binary_sha256": "2d02333466beeabdcc2cee652ebe1f9de036d332018dd918013b7f4b762a302e"
+    },
+    "evals/runs/quality-win-12/apps-acc8a0c963/proof/apps.json": {
+      "path": "evals/runs/quality-win-12/apps-acc8a0c963/proof/apps.json",
+      "sha256": "a314f24fe17e62713070d0ad5c071b182c16dbd7c16c33186b175c8d3afa6d3d",
+      "platform": "windows",
+      "label": "apps",
+      "kind": "contract",
+      "checks": 3,
+      "binary_sha256": "2d02333466beeabdcc2cee652ebe1f9de036d332018dd918013b7f4b762a302e"
+    },
+    "evals/runs/quality-win-12/artifacts-1b95613c19/proof/artifacts.json": {
+      "path": "evals/runs/quality-win-12/artifacts-1b95613c19/proof/artifacts.json",
+      "sha256": "514c18071a0a25528f828802158f14168ae8fa2b8baa424d619bdfa001b0ae55",
+      "platform": "windows",
+      "label": "artifacts",
+      "kind": "contract",
+      "checks": 4,
+      "binary_sha256": "2d02333466beeabdcc2cee652ebe1f9de036d332018dd918013b7f4b762a302e"
+    },
+    "evals/runs/quality-win-12/audit-f4939ec6b2/proof/events.json": {
+      "path": "evals/runs/quality-win-12/audit-f4939ec6b2/proof/events.json",
+      "sha256": "53fa0abb2b4d4058db21392c61ef6e8531cf88066fcd5582136ed013057ed170",
+      "platform": "windows",
+      "label": "audit",
+      "kind": "contract",
+      "checks": 6,
+      "binary_sha256": "2d02333466beeabdcc2cee652ebe1f9de036d332018dd918013b7f4b762a302e"
+    },
+    "evals/runs/quality-win-12/basic-9f7c398172/proof/result.json": {
+      "path": "evals/runs/quality-win-12/basic-9f7c398172/proof/result.json",
+      "sha256": "d4b52a6a261d994cc6b504f2be30c062be7400e49a5836c88f3e8e57897c444d",
+      "platform": "windows",
+      "label": "basic",
+      "kind": "contract",
+      "checks": 13,
+      "binary_sha256": "2d02333466beeabdcc2cee652ebe1f9de036d332018dd918013b7f4b762a302e"
+    },
+    "evals/runs/quality-win-12/brief-7ed0897dff/proof/brief.json": {
+      "path": "evals/runs/quality-win-12/brief-7ed0897dff/proof/brief.json",
+      "sha256": "3165b817d157ec495887c1b0bb1f1edd4de26cc6ec7a3ddf77f64d89469cb843",
+      "platform": "windows",
+      "label": "brief",
+      "kind": "contract",
+      "checks": 9,
+      "binary_sha256": "2d02333466beeabdcc2cee652ebe1f9de036d332018dd918013b7f4b762a302e"
+    },
+    "evals/runs/quality-win-12/browser-03ea613e7a/proof/flows.json": {
+      "path": "evals/runs/quality-win-12/browser-03ea613e7a/proof/flows.json",
+      "sha256": "fcecfaeb5a115266f1c48c817b0ff1b376752e054bc66aaca7d7524a2d9b3d80",
+      "platform": "windows",
+      "label": "browser",
+      "kind": "contract",
+      "checks": 5,
+      "binary_sha256": "2d02333466beeabdcc2cee652ebe1f9de036d332018dd918013b7f4b762a302e"
+    },
+    "evals/runs/quality-win-12/browsing-7c821f9600/proof/browsing.json": {
+      "path": "evals/runs/quality-win-12/browsing-7c821f9600/proof/browsing.json",
+      "sha256": "343309eb76acac7201021308d6821dcd33b1f29c2b1289e28b1b9a1a3b386727",
+      "platform": "windows",
+      "label": "browsing",
+      "kind": "contract",
+      "checks": 5,
+      "binary_sha256": "2d02333466beeabdcc2cee652ebe1f9de036d332018dd918013b7f4b762a302e"
+    },
+    "evals/runs/quality-win-12/catalog-ad0d9c4bf7/proof/catalog.json": {
+      "path": "evals/runs/quality-win-12/catalog-ad0d9c4bf7/proof/catalog.json",
+      "sha256": "479b6b9a88d58bbf7cfcca94b75a03183bb58d164f8ce1fa61e5bbca2e99f5dc",
+      "platform": "windows",
+      "label": "catalog",
+      "kind": "contract",
+      "checks": 6,
+      "binary_sha256": "2d02333466beeabdcc2cee652ebe1f9de036d332018dd918013b7f4b762a302e"
+    },
+    "evals/runs/quality-win-12/cli-54a0c181d0/proof/cli.json": {
+      "path": "evals/runs/quality-win-12/cli-54a0c181d0/proof/cli.json",
+      "sha256": "4631830734ab4eac768fe24c4c338da0de19505254a6a8900957a7f64b116724",
+      "platform": "windows",
+      "label": "cli",
+      "kind": "contract",
+      "checks": 7,
+      "binary_sha256": "2d02333466beeabdcc2cee652ebe1f9de036d332018dd918013b7f4b762a302e"
+    },
+    "evals/runs/quality-win-12/companion-cb91505c06/proof/companion.json": {
+      "path": "evals/runs/quality-win-12/companion-cb91505c06/proof/companion.json",
+      "sha256": "01a1c7f47e17f69cd394ff5fe8f995631f8e84ae4d8baa11fc9a2d32894d019c",
+      "platform": "windows",
+      "label": "companion",
+      "kind": "contract",
+      "checks": 5,
+      "binary_sha256": "2d02333466beeabdcc2cee652ebe1f9de036d332018dd918013b7f4b762a302e"
+    },
+    "evals/runs/quality-win-12/comparison-12db6cbf1c/proof/comparison.json": {
+      "path": "evals/runs/quality-win-12/comparison-12db6cbf1c/proof/comparison.json",
+      "sha256": "3a65607ec10772f6c16bf29518bcbe44592d1314f45f74aaadd842489e6c89ca",
+      "platform": "windows",
+      "label": "comparison",
+      "kind": "contract",
+      "checks": 6,
+      "binary_sha256": "2d02333466beeabdcc2cee652ebe1f9de036d332018dd918013b7f4b762a302e"
+    },
+    "evals/runs/quality-win-12/compat-13b3397060/proof/result.json": {
+      "path": "evals/runs/quality-win-12/compat-13b3397060/proof/result.json",
+      "sha256": "9b2cdd7b271f9c6b97b11f1c24bf9b2a1d82b81a164b5c5f60d2a369c5d44773",
+      "platform": "windows",
+      "label": "compat",
+      "kind": "contract",
+      "checks": 10,
+      "binary_sha256": "2d02333466beeabdcc2cee652ebe1f9de036d332018dd918013b7f4b762a302e"
+    },
+    "evals/runs/quality-win-12/context-53262f69ba/proof/context.json": {
+      "path": "evals/runs/quality-win-12/context-53262f69ba/proof/context.json",
+      "sha256": "3fda5b2ea9ed763523d46559ba388d3fe6748c1e5080cb3ad7de79be62507969",
+      "platform": "windows",
+      "label": "context",
+      "kind": "contract",
+      "checks": 14,
+      "binary_sha256": "2d02333466beeabdcc2cee652ebe1f9de036d332018dd918013b7f4b762a302e"
+    },
+    "evals/runs/quality-win-12/editor-33f927ba91/proof/editor.json": {
+      "path": "evals/runs/quality-win-12/editor-33f927ba91/proof/editor.json",
+      "sha256": "5b25e48b9a61261a65e07b97eb395cc2929dacf6091010d3cb76574bd8d48329",
+      "platform": "windows",
+      "label": "editor",
+      "kind": "contract",
+      "checks": 4,
+      "binary_sha256": "2d02333466beeabdcc2cee652ebe1f9de036d332018dd918013b7f4b762a302e"
+    },
+    "evals/runs/quality-win-12/fairness-7f9999f50b/proof/fairness.json": {
+      "path": "evals/runs/quality-win-12/fairness-7f9999f50b/proof/fairness.json",
+      "sha256": "3a70434bc51e60ee111da128aaaa4c29b7378a429fe6588d4b02b90bc6fbf4ce",
+      "platform": "windows",
+      "label": "fairness",
+      "kind": "contract",
+      "checks": 3,
+      "binary_sha256": "2d02333466beeabdcc2cee652ebe1f9de036d332018dd918013b7f4b762a302e"
+    },
+    "evals/runs/quality-win-12/faults-7534a1c556/proof/faults.json": {
+      "path": "evals/runs/quality-win-12/faults-7534a1c556/proof/faults.json",
+      "sha256": "36ec7f82c4b0887c6874ef822efa5f5cc081f081d1e505f32de3bfc797a95aee",
+      "platform": "windows",
+      "label": "faults",
+      "kind": "contract",
+      "checks": 6,
+      "binary_sha256": "2d02333466beeabdcc2cee652ebe1f9de036d332018dd918013b7f4b762a302e"
+    },
+    "evals/runs/quality-win-12/follow-up-f3024cbdda/proof/follow-up.json": {
+      "path": "evals/runs/quality-win-12/follow-up-f3024cbdda/proof/follow-up.json",
+      "sha256": "e9737c190e13c4823d378df42a1dca34fc688ca1e437861bf9829736710d6b03",
+      "platform": "windows",
+      "label": "follow-up",
+      "kind": "contract",
+      "checks": 9,
+      "binary_sha256": "2d02333466beeabdcc2cee652ebe1f9de036d332018dd918013b7f4b762a302e"
+    },
+    "evals/runs/quality-win-12/git-recovery-d3eb3c7756/proof/git-recovery.json": {
+      "path": "evals/runs/quality-win-12/git-recovery-d3eb3c7756/proof/git-recovery.json",
+      "sha256": "fb830b1699b0455e4ddf47d396638a8c78c82418801b1064e641fb828c9b005e",
+      "platform": "windows",
+      "label": "git-recovery",
+      "kind": "contract",
+      "checks": 6,
+      "binary_sha256": "2d02333466beeabdcc2cee652ebe1f9de036d332018dd918013b7f4b762a302e"
+    },
+    "evals/runs/quality-win-12/goals-87f7e8cfb8/proof/goals.json": {
+      "path": "evals/runs/quality-win-12/goals-87f7e8cfb8/proof/goals.json",
+      "sha256": "6bfe9679e8b6047a076a6280215f089af168bf7cb48abff7450bc149e73c73d6",
+      "platform": "windows",
+      "label": "goals",
+      "kind": "contract",
+      "checks": 7,
+      "binary_sha256": "2d02333466beeabdcc2cee652ebe1f9de036d332018dd918013b7f4b762a302e"
+    },
+    "evals/runs/quality-win-12/guide-9a92deda5f/proof/guide.json": {
+      "path": "evals/runs/quality-win-12/guide-9a92deda5f/proof/guide.json",
+      "sha256": "5eb0f3bef0fadbd1d9c12994a495938b8a337b1099fde1efdfd3190962a161f5",
+      "platform": "windows",
+      "label": "guide",
+      "kind": "contract",
+      "checks": 8,
+      "binary_sha256": "2d02333466beeabdcc2cee652ebe1f9de036d332018dd918013b7f4b762a302e"
+    },
+    "evals/runs/quality-win-12/leases-410b79121e/proof/leases.json": {
+      "path": "evals/runs/quality-win-12/leases-410b79121e/proof/leases.json",
+      "sha256": "c3482599bfe8f32f8f3c99f94fedb7bb7256053f2c0577144cd05607ef6ef079",
+      "platform": "windows",
+      "label": "leases",
+      "kind": "contract",
+      "checks": 3,
+      "binary_sha256": "2d02333466beeabdcc2cee652ebe1f9de036d332018dd918013b7f4b762a302e"
+    },
+    "evals/runs/quality-win-12/loop-strict-approval-4c30247877/proof/integration-result.json": {
+      "path": "evals/runs/quality-win-12/loop-strict-approval-4c30247877/proof/integration-result.json",
+      "sha256": "5f26894b525f2d31aa70b8b8140000085f4f333b0e3921949a300b5271998e98",
+      "platform": "windows",
+      "label": "loop-strict-approval",
+      "kind": "contract",
+      "checks": 1,
+      "binary_sha256": "2d02333466beeabdcc2cee652ebe1f9de036d332018dd918013b7f4b762a302e"
+    },
+    "evals/runs/quality-win-12/loop-tool-loop-d752afeb57/proof/integration-result.json": {
+      "path": "evals/runs/quality-win-12/loop-tool-loop-d752afeb57/proof/integration-result.json",
+      "sha256": "6f604ac688054dbbf0f781b95800e18eb28f7871b0053e226cd16c60d3818db0",
+      "platform": "windows",
+      "label": "loop-tool-loop",
+      "kind": "contract",
+      "checks": 1,
+      "binary_sha256": "2d02333466beeabdcc2cee652ebe1f9de036d332018dd918013b7f4b762a302e"
+    },
+    "evals/runs/quality-win-12/mcp-34322956a9/proof/mcp.json": {
+      "path": "evals/runs/quality-win-12/mcp-34322956a9/proof/mcp.json",
+      "sha256": "8877aef71bfad86017e4b18ffac958156c5b66a0b230988351d09aa0d5730ec6",
+      "platform": "windows",
+      "label": "mcp",
+      "kind": "contract",
+      "checks": 9,
+      "binary_sha256": "2d02333466beeabdcc2cee652ebe1f9de036d332018dd918013b7f4b762a302e"
+    },
+    "evals/runs/quality-win-12/memory-d3cbf0eb7d/proof/memory.json": {
+      "path": "evals/runs/quality-win-12/memory-d3cbf0eb7d/proof/memory.json",
+      "sha256": "a363e7f6b9f1fb37b0eab89b2ae6e23936b9d9f550c983cb74b36fa49a53b547",
+      "platform": "windows",
+      "label": "memory",
+      "kind": "contract",
+      "checks": 6,
+      "binary_sha256": "2d02333466beeabdcc2cee652ebe1f9de036d332018dd918013b7f4b762a302e"
+    },
+    "evals/runs/quality-win-12/memory-lifecycle-90649b06c3/proof/memory-lifecycle.json": {
+      "path": "evals/runs/quality-win-12/memory-lifecycle-90649b06c3/proof/memory-lifecycle.json",
+      "sha256": "7a313ff55b22241b7b368c1dcbfa20eef115fcb3070f2af1f33741b57b8bf8c3",
+      "platform": "windows",
+      "label": "memory-lifecycle",
+      "kind": "contract",
+      "checks": 19,
+      "binary_sha256": "2d02333466beeabdcc2cee652ebe1f9de036d332018dd918013b7f4b762a302e"
+    },
+    "evals/runs/quality-win-12/meter-6be745ed17/proof/meter.json": {
+      "path": "evals/runs/quality-win-12/meter-6be745ed17/proof/meter.json",
+      "sha256": "8c53668e0581e183a81a61ec6e2a10e900a4c2a37fd073244c186c73ccf1a3dd",
+      "platform": "windows",
+      "label": "meter",
+      "kind": "contract",
+      "checks": 6,
+      "binary_sha256": "2d02333466beeabdcc2cee652ebe1f9de036d332018dd918013b7f4b762a302e"
+    },
+    "evals/runs/quality-win-12/migration-a0a89f9b88/proof/migration.json": {
+      "path": "evals/runs/quality-win-12/migration-a0a89f9b88/proof/migration.json",
+      "sha256": "edec885019de5afa9eab6b5543fa54a9fd4ea184b47308efa8e15cccffb8ba2f",
+      "platform": "windows",
+      "label": "migration",
+      "kind": "contract",
+      "checks": 8,
+      "binary_sha256": "2d02333466beeabdcc2cee652ebe1f9de036d332018dd918013b7f4b762a302e"
+    },
+    "evals/runs/quality-win-12/patch-79ac1bea5e/proof/events.json": {
+      "path": "evals/runs/quality-win-12/patch-79ac1bea5e/proof/events.json",
+      "sha256": "9ecfd3ff735450f4a1719de2f4c70975037469f7b142e1ef1525a312d8cc8bf6",
+      "platform": "windows",
+      "label": "patch",
+      "kind": "contract",
+      "checks": 7,
+      "binary_sha256": "2d02333466beeabdcc2cee652ebe1f9de036d332018dd918013b7f4b762a302e"
+    },
+    "evals/runs/quality-win-12/paths-e5742f9ae5/proof/paths.json": {
+      "path": "evals/runs/quality-win-12/paths-e5742f9ae5/proof/paths.json",
+      "sha256": "dc018e00631dfe83e5cc0641de3d741e2a5dcca9e28dbefce3bf2ebcd120788d",
+      "platform": "windows",
+      "label": "paths",
+      "kind": "contract",
+      "checks": 5,
+      "binary_sha256": "2d02333466beeabdcc2cee652ebe1f9de036d332018dd918013b7f4b762a302e"
+    },
+    "evals/runs/quality-win-12/plugins-726bd971e6/proof/plugins.json": {
+      "path": "evals/runs/quality-win-12/plugins-726bd971e6/proof/plugins.json",
+      "sha256": "6f487cdd3e2bce778282e23ebc4fd8ab317080a33c7e93203052ab3d62525791",
+      "platform": "windows",
+      "label": "plugins",
+      "kind": "contract",
+      "checks": 8,
+      "binary_sha256": "2d02333466beeabdcc2cee652ebe1f9de036d332018dd918013b7f4b762a302e"
+    },
+    "evals/runs/quality-win-12/policy-d327034536/proof/policy.json": {
+      "path": "evals/runs/quality-win-12/policy-d327034536/proof/policy.json",
+      "sha256": "0efbb7d671921d1a5857e20a46b0dff148c4eed75ba9c358c4baafacf7a03855",
+      "platform": "windows",
+      "label": "policy",
+      "kind": "contract",
+      "checks": 6,
+      "binary_sha256": "2d02333466beeabdcc2cee652ebe1f9de036d332018dd918013b7f4b762a302e"
+    },
+    "evals/runs/quality-win-12/portable-df7cc3190b/proof/portable.json": {
+      "path": "evals/runs/quality-win-12/portable-df7cc3190b/proof/portable.json",
+      "sha256": "7652d8cd19c3a912553be4d34e330f875fecd260a572c11958ee30ebb744c086",
+      "platform": "windows",
+      "label": "portable",
+      "kind": "contract",
+      "checks": 5,
+      "binary_sha256": "2d02333466beeabdcc2cee652ebe1f9de036d332018dd918013b7f4b762a302e"
+    },
+    "evals/runs/quality-win-12/process-c2cf72b21a/proof/process.json": {
+      "path": "evals/runs/quality-win-12/process-c2cf72b21a/proof/process.json",
+      "sha256": "6056e403d5f472cec9c4d192e4f1fae85abc0d573e4dc626a3033d43a9a45f30",
+      "platform": "windows",
+      "label": "process",
+      "kind": "contract",
+      "checks": 6,
+      "binary_sha256": "2d02333466beeabdcc2cee652ebe1f9de036d332018dd918013b7f4b762a302e"
+    },
+    "evals/runs/quality-win-12/providers-5907bb903f/proof/providers.json": {
+      "path": "evals/runs/quality-win-12/providers-5907bb903f/proof/providers.json",
+      "sha256": "78b50f65b271b6499d5f2d39d4011af5d5a6380a1414a227e5674b8dec346a2e",
+      "platform": "windows",
+      "label": "providers",
+      "kind": "contract",
+      "checks": 45,
+      "binary_sha256": "2d02333466beeabdcc2cee652ebe1f9de036d332018dd918013b7f4b762a302e"
+    },
+    "evals/runs/quality-win-12/pulls-2f77dabb90/proof/pulls.json": {
+      "path": "evals/runs/quality-win-12/pulls-2f77dabb90/proof/pulls.json",
+      "sha256": "d40fab643d09d768c3315929709572c290c8da1916d90f7ddb710bfbb811f18a",
+      "platform": "windows",
+      "label": "pulls",
+      "kind": "contract",
+      "checks": 7,
+      "binary_sha256": "2d02333466beeabdcc2cee652ebe1f9de036d332018dd918013b7f4b762a302e"
+    },
+    "evals/runs/quality-win-12/recovery-9f4d7c6c60/proof/recovery.json": {
+      "path": "evals/runs/quality-win-12/recovery-9f4d7c6c60/proof/recovery.json",
+      "sha256": "e3e44eacc094acba9830efbdfb26a5747b65fe1aa77ec14b6ac36d68eae7617d",
+      "platform": "windows",
+      "label": "recovery",
+      "kind": "contract",
+      "checks": 7,
+      "binary_sha256": "2d02333466beeabdcc2cee652ebe1f9de036d332018dd918013b7f4b762a302e"
+    },
+    "evals/runs/quality-win-12/roadmap-247a7a244d/proof/result.json": {
+      "path": "evals/runs/quality-win-12/roadmap-247a7a244d/proof/result.json",
+      "sha256": "08acf9e7dd68829fa8e22dfc4bfcfe432807dee44793d41311a9773a57f74bc5",
+      "platform": "windows",
+      "label": "roadmap",
+      "kind": "contract",
+      "checks": 15,
+      "binary_sha256": "2d02333466beeabdcc2cee652ebe1f9de036d332018dd918013b7f4b762a302e"
+    },
+    "evals/runs/quality-win-12/safety-5f8fc1c85f/proof/20261213T214255600354Z-71efb98a/result.json": {
+      "path": "evals/runs/quality-win-12/safety-5f8fc1c85f/proof/20261213T214255600354Z-71efb98a/result.json",
+      "sha256": "225af4d4b4a72071cdef6f0d983a0b4c7bee1b011c2ea9391ea2291933c6ddcd",
+      "platform": "windows",
+      "label": "safety",
+      "kind": "contract",
+      "checks": 12,
+      "binary_sha256": "2d02333466beeabdcc2cee652ebe1f9de036d332018dd918013b7f4b762a302e"
+    },
+    "evals/runs/quality-win-12/scheduler-613d2f994f/proof/scheduler.json": {
+      "path": "evals/runs/quality-win-12/scheduler-613d2f994f/proof/scheduler.json",
+      "sha256": "2b3720d1adebe7c9101729f0fb304a7516ef85da9b7ecbe6f6e4bedb99b6d116",
+      "platform": "windows",
+      "label": "scheduler",
+      "kind": "contract",
+      "checks": 9,
+      "binary_sha256": "2d02333466beeabdcc2cee652ebe1f9de036d332018dd918013b7f4b762a302e"
+    },
+    "evals/runs/quality-win-12/schema-9cea5e913d/proof/cli.json": {
+      "path": "evals/runs/quality-win-12/schema-9cea5e913d/proof/cli.json",
+      "sha256": "6f7dd35d079d6b1a6a3edfcfa1a0517e49e9b0c9c50dfeab41095c355ad4ce3a",
+      "platform": "windows",
+      "label": "schema",
+      "kind": "contract",
+      "checks": 7,
+      "binary_sha256": "2d02333466beeabdcc2cee652ebe1f9de036d332018dd918013b7f4b762a302e"
+    },
+    "evals/runs/quality-win-12/scopes-f6cf63aa17/proof/scopes.json": {
+      "path": "evals/runs/quality-win-12/scopes-f6cf63aa17/proof/scopes.json",
+      "sha256": "26982dcc27e4457bc96d7923382a99e5713e8cb6faac00e5a5ec07aaec7d41b2",
+      "platform": "windows",
+      "label": "scopes",
+      "kind": "contract",
+      "checks": 7,
+      "binary_sha256": "2d02333466beeabdcc2cee652ebe1f9de036d332018dd918013b7f4b762a302e"
+    },
+    "evals/runs/quality-win-12/sdk-5fc0d8b8c1/proof/sdk.json": {
+      "path": "evals/runs/quality-win-12/sdk-5fc0d8b8c1/proof/sdk.json",
+      "sha256": "c0d8bf5b999b88037a5149059aa687bdb6767e6a23e7a897da2d1f3bba7c437e",
+      "platform": "windows",
+      "label": "sdk",
+      "kind": "contract",
+      "checks": 9,
+      "binary_sha256": "2d02333466beeabdcc2cee652ebe1f9de036d332018dd918013b7f4b762a302e"
+    },
+    "evals/runs/quality-win-12/server-f24cb9e34f/proof/server.json": {
+      "path": "evals/runs/quality-win-12/server-f24cb9e34f/proof/server.json",
+      "sha256": "bfefc0471c7fd986c02bbf83ca7bd2c8781f3667910ff64d0183aac5212fe0f1",
+      "platform": "windows",
+      "label": "server",
+      "kind": "contract",
+      "checks": 4,
+      "binary_sha256": "2d02333466beeabdcc2cee652ebe1f9de036d332018dd918013b7f4b762a302e"
+    },
+    "evals/runs/quality-win-12/shared-c93eb881a3/proof/shared.json": {
+      "path": "evals/runs/quality-win-12/shared-c93eb881a3/proof/shared.json",
+      "sha256": "7eb8e3ffff68a4aac4c0b16fb3083804ec0f48dc25cfe9ef94037ed6af221463",
+      "platform": "windows",
+      "label": "shared",
+      "kind": "contract",
+      "checks": 6,
+      "binary_sha256": "2d02333466beeabdcc2cee652ebe1f9de036d332018dd918013b7f4b762a302e"
+    },
+    "evals/runs/quality-win-12/skills-0882999789/proof/skills.json": {
+      "path": "evals/runs/quality-win-12/skills-0882999789/proof/skills.json",
+      "sha256": "c97c310b07e65b9dac14da66d60a685505b5865b05c779ce2add3a571ecdfa86",
+      "platform": "windows",
+      "label": "skills",
+      "kind": "contract",
+      "checks": 9,
+      "binary_sha256": "2d02333466beeabdcc2cee652ebe1f9de036d332018dd918013b7f4b762a302e"
+    },
+    "evals/runs/quality-win-12/sync-4d72f349de/proof/sync.json": {
+      "path": "evals/runs/quality-win-12/sync-4d72f349de/proof/sync.json",
+      "sha256": "6ad243af813171ab52138e9b173d6c5baf64530a7a78034ba66cf95a1b2605ed",
+      "platform": "windows",
+      "label": "sync",
+      "kind": "contract",
+      "checks": 3,
+      "binary_sha256": "2d02333466beeabdcc2cee652ebe1f9de036d332018dd918013b7f4b762a302e"
+    },
+    "evals/runs/quality-win-12/terminal-0c93d926a1/proof/terminal.json": {
+      "path": "evals/runs/quality-win-12/terminal-0c93d926a1/proof/terminal.json",
+      "sha256": "376c18278dc63319f5dfdfff286035672b23ea82a2a1350cdbc6281e59ce7b7b",
+      "platform": "windows",
+      "label": "terminal",
+      "kind": "contract",
+      "checks": 9,
+      "binary_sha256": "2d02333466beeabdcc2cee652ebe1f9de036d332018dd918013b7f4b762a302e"
+    },
+    "evals/runs/quality-win-12/tools-1065619cec/proof/result.json": {
+      "path": "evals/runs/quality-win-12/tools-1065619cec/proof/result.json",
+      "sha256": "60e70599386a3ad1da30711b4d18344d6a7a1565418add56c635b706203a7787",
+      "platform": "windows",
+      "label": "tools",
+      "kind": "contract",
+      "checks": 15,
+      "binary_sha256": "2d02333466beeabdcc2cee652ebe1f9de036d332018dd918013b7f4b762a302e"
+    },
+    "evals/runs/quality-win-12/tui-9c042549f5/proof/result.json": {
+      "path": "evals/runs/quality-win-12/tui-9c042549f5/proof/result.json",
+      "sha256": "5b59a4281b2d863fba099bf02795254e6858aadcf6c46e8e95fd19cd76306cf7",
+      "platform": "windows",
+      "label": "tui",
+      "kind": "contract",
+      "checks": 10,
+      "binary_sha256": "2d02333466beeabdcc2cee652ebe1f9de036d332018dd918013b7f4b762a302e"
+    },
+    "evals/runs/quality-win-12/verification-1e4025bb5b/proof/verification.json": {
+      "path": "evals/runs/quality-win-12/verification-1e4025bb5b/proof/verification.json",
+      "sha256": "da3174a1c37ef6c667068a23f8f1760ed6b3720984c233eebe0203a8e25c0cd2",
+      "platform": "windows",
+      "label": "verification",
+      "kind": "contract",
+      "checks": 14,
+      "binary_sha256": "2d02333466beeabdcc2cee652ebe1f9de036d332018dd918013b7f4b762a302e"
+    },
+    "evals/runs/quality-win-12/web-d8cc0362fe/proof/web.json": {
+      "path": "evals/runs/quality-win-12/web-d8cc0362fe/proof/web.json",
+      "sha256": "f2de4813192cfc9b18a71597a2483df1229288cfbf79b3a6b2b202bca7ded273",
+      "platform": "windows",
+      "label": "web",
+      "kind": "contract",
+      "checks": 9,
+      "binary_sha256": "2d02333466beeabdcc2cee652ebe1f9de036d332018dd918013b7f4b762a302e"
+    },
+    "evals/runs/quality-win-12/workbench-b538fc09c3/proof/workbench.json": {
+      "path": "evals/runs/quality-win-12/workbench-b538fc09c3/proof/workbench.json",
+      "sha256": "6deb88e46ae2ae4ed0fa28f180eb76ec6413d8a68c4e4ad44b7c934dc8c9b1d9",
+      "platform": "windows",
+      "label": "workbench",
+      "kind": "contract",
+      "checks": 13,
+      "binary_sha256": "2d02333466beeabdcc2cee652ebe1f9de036d332018dd918013b7f4b762a302e"
+    },
+    "evals/runs/quality-win-12/workflow-bc9373c7dd/proof/workflow.json": {
+      "path": "evals/runs/quality-win-12/workflow-bc9373c7dd/proof/workflow.json",
+      "sha256": "4ea757f96e504db1aebbfecceda7df54bd27272395600ef414326797d2b844ee",
+      "platform": "windows",
+      "label": "workflow",
+      "kind": "contract",
+      "checks": 6,
+      "binary_sha256": "2d02333466beeabdcc2cee652ebe1f9de036d332018dd918013b7f4b762a302e"
+    },
+    "evals/runs/quality-win-12/workspace-e9a33efe5a/proof/workspace.json": {
+      "path": "evals/runs/quality-win-12/workspace-e9a33efe5a/proof/workspace.json",
+      "sha256": "03606fec212237ce4b38dfe06fbb7f2bee545476a7eefcf25ed43d67ead2ba94",
+      "platform": "windows",
+      "label": "workspace",
+      "kind": "contract",
+      "checks": 10,
+      "binary_sha256": "2d02333466beeabdcc2cee652ebe1f9de036d332018dd918013b7f4b762a302e"
+    },
+    "evals/runs/quality-win-12/worktrees-20fc88bf84/proof/worktrees.json": {
+      "path": "evals/runs/quality-win-12/worktrees-20fc88bf84/proof/worktrees.json",
+      "sha256": "2b5372fb487b49e7377888adfb7a985ee934861bfbc39209066233d90a640d48",
+      "platform": "windows",
+      "label": "worktrees",
+      "kind": "contract",
+      "checks": 8,
+      "binary_sha256": "2d02333466beeabdcc2cee652ebe1f9de036d332018dd918013b7f4b762a302e"
+    },
+    "evals/runs/quality-win-12/wsl-8dad502dbe/proof/wsl.json": {
+      "path": "evals/runs/quality-win-12/wsl-8dad502dbe/proof/wsl.json",
+      "sha256": "f314054f9621c740e7b258cc85be51eff283dad1e0e6233dcc201a534bb4364e",
+      "platform": "windows",
+      "label": "wsl",
+      "kind": "contract",
+      "checks": 7,
+      "binary_sha256": "2d02333466beeabdcc2cee652ebe1f9de036d332018dd918013b7f4b762a302e"
+    },
+    "evals/runs/reference-report-02/summary.json": {
+      "path": "evals/runs/reference-report-02/summary.json",
+      "sha256": "26fdf44a08433d087e2a921f102ad3ad7269efe8f012f81ab380b6dfe89181c1",
+      "platform": "linux",
+      "label": "同一模型三客户端共同任务",
+      "kind": "comparison",
+      "checks": 360,
+      "outcomes": {
+        "codex": 69,
+        "claude": 73,
+        "codeagent": 81
+      },
+      "index_sha256": "93820761d282cfa09e61912cccb75b0df20222ca171c48a561aaac4e48f9f9f6"
+    },
+    "evals/runs/release-linux-model-01-report/summary.json": {
+      "path": "evals/runs/release-linux-model-01-report/summary.json",
+      "sha256": "dc01586683986a7c3c84f9e7ce2e1fb9a3ef3b66a45fb7a5c63fb50092788a67",
+      "platform": "linux",
+      "label": "Linux 发行程序与本机模型独立编码任务",
+      "kind": "local-model",
+      "checks": 40,
+      "binary_sha256": "78ae6c18b737cb4f1eef7e3797c6c088daacd3294b72cffd9f2c7b9da9f0d7e3",
+      "index_sha256": "cf1a26376a64749694ef1c63c629806431b851fdf533eb16f904ae8806e53b94",
+      "model_sha256": "8814232b85594dcd46c50e5b8b29324a7efe9e746edbe8a3d1df3d3fce7aad39",
+      "passed": 28,
+      "budget_unknown": 0
+    },
+    "evals/runs/retrieval-02/retrieval.json": {
+      "path": "evals/runs/retrieval-02/retrieval.json",
+      "sha256": "09fe39ff8859217c618a1791255062a9e2ef74b931576525d59d4274f777bede",
+      "platform": "windows",
+      "label": "跨语言检索和语音",
+      "kind": "local-model",
+      "checks": 66,
+      "binary_sha256": "d822d48a02bab88f76d1607ceae7fb443ac6225dd298df21e6c643c62bacdeb8"
+    },
+    "evals/runs/semantic-01/semantic.json": {
+      "path": "evals/runs/semantic-01/semantic.json",
+      "sha256": "cab189894b38de9b384e3985abeb61d5ff6519e42cdf3373562126797338f2f5",
+      "platform": "windows",
+      "label": "记忆语义搜索",
+      "kind": "local-model",
+      "checks": 5,
+      "binary_sha256": "fe280539dc469829850c4c88915c2e617365bb52c4c5178fb0ff6b14e4c10a3b"
+    },
+    "evals/runs/shared-linux-03/shared.json": {
+      "path": "evals/runs/shared-linux-03/shared.json",
+      "sha256": "2b77e550f5815c0c189053ab258f1e96578fa9b1743631a55821356684df26c4",
+      "platform": "linux",
+      "label": "原生桌面与网页同步",
+      "kind": "platform",
+      "checks": 5,
+      "binary_sha256": "96130386b9fb501d3849bdc2ea87ac78914905e46214054d2b2b27826466ee2b"
+    },
+    "evals/runs/soak-04/soak.json": {
+      "path": "evals/runs/soak-04/soak.json",
+      "sha256": "1446ab31d3b0f0a8ff4ae020ebffc346dd8528a282dc9d95a0a9fff45f72c18a",
+      "platform": "windows",
+      "label": "8 小时长会话与进程回收",
+      "kind": "performance",
+      "checks": 1440,
+      "binary_sha256": "c353ff5b7c23ce585cf4edf044e12967410315eaba0a9d05941a7ede2261f68e",
+      "duration_seconds": 28810.85
+    },
+    "evals/runs/teams-local-01/summary.json": {
+      "path": "evals/runs/teams-local-01/summary.json",
+      "sha256": "f28b3151d4992e2d4416c745569ddacedaf5793ffc97aaafb38275a368839e37",
+      "platform": "windows",
+      "label": "本机模型委派",
+      "kind": "local-model",
+      "checks": 3
+    },
+    "evals/runs/transfer-08/results.json": {
+      "path": "evals/runs/transfer-08/results.json",
+      "sha256": "78078a6edd2e53cdb0ecb2145c478edd28682e49e5a5936dace58eb525f8e3cd",
+      "platform": "windows",
+      "label": "OpenSSH 和媒体任务",
+      "kind": "platform",
+      "checks": 12,
+      "binary_sha256": "d2e64c44b4ecfb3cdaecd32a5a75dbd9d058ff88ff12d4a4f1e08879c5af5dcb"
+    },
+    "evals/runs/typed-providers-06/typed-providers.json": {
+      "path": "evals/runs/typed-providers-06/typed-providers.json",
+      "sha256": "6eac6c98aaadf30bdd9c0f481e5e95be6e10a66812ce8554a35c47e10d1cd8a6",
+      "platform": "windows",
+      "label": "官方 SDK 类型与严格本地协议端点",
+      "kind": "integration",
+      "checks": 3,
+      "binary_sha256": "2d02333466beeabdcc2cee652ebe1f9de036d332018dd918013b7f4b762a302e",
+      "sdk_versions": {
+        "openai": "2.49.0",
+        "anthropic": "0.115.1",
+        "pydantic": "2.13.4"
+      }
+    },
+    "evals/runs/upgrade-06/channel.json": {
+      "path": "evals/runs/upgrade-06/channel.json",
+      "sha256": "c601ebf1546d20912ded10dbfd1497e74260ca42df261fd94fca29bf968ba5c7",
+      "platform": "windows",
+      "label": "本机更新源及回退",
+      "kind": "upgrade",
+      "checks": 9,
+      "binary_sha256": "2d02333466beeabdcc2cee652ebe1f9de036d332018dd918013b7f4b762a302e"
+    },
+    "evals/runs/upgrade-06/update.json": {
+      "path": "evals/runs/upgrade-06/update.json",
+      "sha256": "01882b49de57ceed97d31a61b8392d7ed99a410729b52995a4bbe52fc316a29a",
+      "platform": "windows",
+      "label": "旧版本升级、回退与会话兼容",
+      "kind": "upgrade",
+      "checks": 5,
+      "sessions": 16,
+      "binary_sha256": "2d02333466beeabdcc2cee652ebe1f9de036d332018dd918013b7f4b762a302e"
+    },
+    "evals/runs/upstream-40db507e-01.json": {
+      "path": "evals/runs/upstream-40db507e-01.json",
+      "sha256": "1051b41e1aca0a769655d14b838776ce99cdd66287ade5c0d6562da5aacecb1c",
+      "platform": "windows",
+      "label": "候选上游回归",
+      "kind": "upgrade",
+      "checks": 9,
+      "binary_sha256": "e0209e361e116ca9c848a05b4093301e6f6d9294500cf3df865f17065e9603c8"
+    },
+    "evals/runs/vision-01/vision.json": {
+      "path": "evals/runs/vision-01/vision.json",
+      "sha256": "f2d360f9e358274e45f3b63e4bf9a1376933e9f40cb853d040b829eeaafaa5f1",
+      "platform": "windows",
+      "label": "图像读取",
+      "kind": "local-model",
+      "checks": 3
+    }
+  }
+}

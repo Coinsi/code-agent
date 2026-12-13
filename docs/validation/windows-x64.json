@@ -1,0 +1,112 @@
+{
+  "schema": 1,
+  "status": "passed",
+  "architecture": "windows-x64",
+  "run": 49158186498,
+  "attempt": 1,
+  "run_url": "https://github.com/Coinsi/code-agent/actions/runs/49158186498",
+  "commit": "0d9e274f50714c9207d23ea63f591fa97a87157f",
+  "platform": "Windows-2025Server-10.0.26100-SP0",
+  "build": {
+    "host": "x86_64-pc-windows-msvc",
+    "inputs": 120,
+    "lock_sha256": "9c083009ac296f9b8785b0af0f2fdb0b7080b24e2b79ccda6c2b4b58b6e659dc",
+    "profile": "release",
+    "protocol": 1,
+    "rust_version": "1.99",
+    "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
+    "schema": 1,
+    "source_sha256": "7429f15d018648c4d34153e432b30b0922dbd9d0fa0e6d8fe24503b3d5051d1f",
+    "target": "x86_64-pc-windows-msvc",
+    "upstream_commit": "a3d93e1e692f1144cf8685175a5d1f6bf7294f57",
+    "version": "0.1.0-dev.1"
+  },
+  "binary_sha256": "2d02333466beeabdcc2cee652ebe1f9de036d332018dd918013b7f4b762a302e",
+  "assets": {
+    "CodeAgent-windows-x64.zip": "5272ed2122b1cf5da10670f6bce9e58cdc723cbdd4dc2caa686635b6a6b5c44a"
+  },
+  "inventory": 970,
+  "installation": 10,
+  "native_execution": false,
+  "native_cases": {
+    "workspace_write": [
+      "diagnostic",
+      "network",
+      "outside-write",
+      "private-read",
+      "shell",
+      "workspace-write"
+    ],
+    "read_only": [
+      "diagnostic",
+      "network",
+      "outside-write",
+      "private-read",
+      "shell",
+      "workspace-write"
+    ]
+  },
+  "appcontainer": 6,
+  "desktop": {
+    "width": 1024,
+    "height": 768,
+    "sha256": "219de5960847cde119c7483ef6c95ed047911e6ac912df2d4afb3b03303a46d5"
+  },
+  "suites": {
+    "basic": {
+      "checks": 13,
+      "report_sha256": "d4b52a6a261d994cc6b504f2be30c062be7400e49a5836c88f3e8e57897c444d"
+    },
+    "cli": {
+      "checks": 6,
+      "report_sha256": "7eba1e081c0a09b94e261b533fff63882ea4ac8beca188fe39854960c9ec0701"
+    },
+    "guide": {
+      "checks": 8,
+      "report_sha256": "5eb0f3bef0fadbd1d9c12994a495938b8a337b1099fde1efdfd3190962a161f5"
+    },
+    "memory": {
+      "checks": 6,
+      "report_sha256": "a363e7f6b9f1fb37b0eab89b2ae6e23936b9d9f550c983cb74b36fa49a53b547"
+    },
+    "policy": {
+      "checks": 6,
+      "report_sha256": "0efbb7d671921d1a5857e20a46b0dff148c4eed75ba9c358c4baafacf7a03855"
+    },
+    "process": {
+      "checks": 6,
+      "report_sha256": "6056e403d5f472cec9c4d192e4f1fae85abc0d573e4dc626a3033d43a9a45f30"
+    },
+    "providers": {
+      "checks": 45,
+      "report_sha256": "78b50f65b271b6499d5f2d39d4011af5d5a6380a1414a227e5674b8dec346a2e"
+    },
+    "schema": {
+      "checks": 6,
+      "report_sha256": "1a84584a96d078addc50c8c278a66636121f0c96864d81502d26f31b7a6798e3"
+    },
+    "verification": {
+      "checks": 14,
+      "report_sha256": "da3174a1c37ef6c667068a23f8f1760ed6b3720984c233eebe0203a8e25c0cd2"
+    }
+  },
+  "reports": {
+    "installation/package.json": "ca12637c22ecb1a4aa12c1758aeddf759c8d9e17ac7d42b4e6c58d4013a88659",
+    "inventory/inventory.json": "39a9d766004db2a2cf4c84e6817fc3aab56b343f69aac3e783dbc502e3a4290a",
+    "contracts/acceptance-public.json": "c1863fd470e0491b9376b66bf917c2c49e9250fd8b1845068da1362f43182235",
+    "native-results.json": "b7ab022df53ace7791b27533795347b14524b2ef49aab7b0e68f60c09da1039b",
+    "isolated/appcontainer.json": "201c42e675f34ec5be450bed0bde1309315c3777591e86542ceaf63ed22e69af",
+    "update-results.json": "bc16a861ada6725046f22460dd89687efd168d559ee448b77220fffb6c050349"
+  },
+  "update": {
+    "previous_binary_sha256": "94c43051a4580416fe0b054b1c2633267e069f57f9fc42557f08e362fa1e21fd",
+    "sessions": 1,
+    "events": [
+      "installed_previous_and_read_history",
+      "invalid_update_preserved_active",
+      "installed_candidate_and_read_same_history",
+      "rolled_back_and_read_same_history",
+      "detected_installed_binary_corruption"
+    ]
+  }
+}

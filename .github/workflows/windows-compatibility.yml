@@ -1,6 +1,11 @@
 name: Windows runner compatibility
 on:
   workflow_dispatch:
+    inputs:
+      previous_sha256:
+        description: Trusted SHA-256 from a previous Windows package job in this cache
+        type: string
+        required: true
 
 permissions:
   contents: read
@@ -11,6 +16,7 @@ jobs:
     timeout-minutes: 12
     env:
       PYTHONUTF8: "1"
+      PREVIOUS_SHA: ${{ inputs.previous_sha256 }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -23,13 +29,12 @@ jobs:
       - name: Check a verified reference build in the service environment
         run: |
           $bin='target/optimized/release/codeagent.exe'
-          if ((Get-FileHash -LiteralPath $bin).Hash -ne '94c43051a4580416fe0b054b1c2633267e069f57f9fc42557f08e362fa1e21fd') { throw 'Unexpected diagnostic binary' }
+          if ($env:PREVIOUS_SHA -cnotmatch '^[a-fA-F0-9]{64}$' -or (Get-FileHash -LiteralPath $bin).Hash -ne $env:PREVIOUS_SHA) { throw 'Unexpected diagnostic binary' }
           python -I -B scripts/fixtures/appcontainer/console.py $bin
       - name: Check a private software OpenGL copy
-        if: ${{ !cancelled() }}
         run: |
           $bin='target/optimized/release/codeagent.exe'
-          if ((Get-FileHash -LiteralPath $bin).Hash -ne '94c43051a4580416fe0b054b1c2633267e069f57f9fc42557f08e362fa1e21fd') { throw 'Unexpected diagnostic binary' }
+          if ($env:PREVIOUS_SHA -cnotmatch '^[a-fA-F0-9]{64}$' -or (Get-FileHash -LiteralPath $bin).Hash -ne $env:PREVIOUS_SHA) { throw 'Unexpected diagnostic binary' }
           $desktop=./scripts/runner-graphics.ps1 -Binary $bin -Directory runner-only
           $test=(New-Item -ItemType Directory -Path runner-demo).FullName
           & $desktop --home "$test/state" -C "$test" desktop --view setup --screenshot "$test/screen.png"

@@ -68,3 +68,17 @@ Claude Code 作为公开行为和文件格式的参考，不假设其未公开�
 | Codex Rust 派生 + 独立产品层 | 可复用成熟执行和交互基础，更符合功能覆盖优先 | 上游耦合、升级冲突、多模型适配和兼容测试仍需投入 | **主路线** |
 
 M0 先用固定快照完成编译和两种模型协议的最小验证。若某个上游模块过度耦合，仅替换该边界；只有明确证明核心不可维护时才重审整套路线。整个项目不依赖获取闭源源码。
+
+## 5. 原生预览版与分发
+
+2026-12-14 补充。这里列出打包实现依据。运行结果以[验收记录](implementation-status.md)和各架构的构建日志为准。
+
+- GitHub 的[托管构建机说明](https://docs.github.com/en/actions/reference/runners/github-hosted-runners)和 [Actions 计费说明](https://docs.github.com/en/billing/concepts/product-billing/github-actions)可用于选择原生架构和估算成本。工作流只手动运行。使用[缓存操作](https://github.com/actions/cache)加速依赖编译，启用升级测试前核对旧程序的 SHA-256。
+- 项目按[GitHub 版本管理](https://docs.github.com/en/repositories/releasing-projects-on-github/managing-releases-in-a-repository)和 [GitHub CLI 发布说明](https://cli.github.com/manual/gh_release_create)先建草稿，校验文件名、大小和摘要后发布预览版。预览包与短期留存的工作流产物分开管理。
+- Apple 的[应用包结构](https://developer.apple.com/library/archive/documentation/CoreFoundation/Conceptual/CFBundles/BundleTypes/BundleTypes.html)和[文件夹选择器](https://developer.apple.com/library/archive/documentation/LanguagesUtilities/Conceptual/MacAutomationScriptingGuide/PromptforaFileorFolder.html)用于 macOS 启动器。关于开发者身份与系统提示，参见 [Apple 的打开说明](https://support.apple.com/guide/mac-help/open-a-mac-app-from-an-unknown-developer-mh40616/mac)。
+- GitHub Windows 服务会话的截图使用 [Mesa llvmpipe 26.3.2](https://github.com/mmozeiko/build-mesa/releases/tag/26.3.2) 的 x64 版本。[校验值与加载目录](../scripts/runner-graphics.ps1)仅用于 CI，安装包不含第三方图形驱动。
+- Windows AppContainer 在独立的隐藏控制台中先运行 [chcp](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/chcp)，再启动执行用户命令的 [cmd](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/cmd)。测试覆盖中英文、表情、标准错误和外部进程 UTF-8 输出。自行选择其他编码的工具可能需要单独配置。
+- 对照 Apple 的 [Mach-O 格式定义](https://github.com/apple-oss-distributions/xnu/blob/main/EXTERNAL_HEADERS/mach-o/loader.h)核对二进制架构、最低目标系统和指令区。App 与便携版的签名可能不同，因此单独比对 `__TEXT,__text`。签名验证在原生 macOS 打包流程执行。
+- Mac 进程组回收逻辑参考 XNU 的 [killpg1](https://github.com/apple-oss-distributions/xnu/blob/main/bsd/kern/kern_sig.c)、[进程列表](https://github.com/apple-oss-distributions/xnu/blob/main/bsd/kern/proc_info.c)与 [libproc 包装](https://github.com/apple-oss-distributions/xnu/blob/main/libsyscall/wrappers/libproc/libproc.c)。仅在直接子进程已退出且未回收、其组内仅剩它自身时处理空组返回的权限错误。组内仍有其他成员或查询失败时会报告清理未确认。
+- 内置中文字体改自 [Noto Sans SC](https://github.com/google/fonts/tree/97b86ff6f36da243cc5de16185f9e82eebec2970/ofl/notosanssc)，附带 [SIL Open Font License 1.1](../crates/codeagent-cli/assets/OFL.txt)。项目内源码的 Apache 2.0 许可不替代字体许可。
+- 上游 [debugserver-types](https://github.com/Marwes/debugserver-types) 与 [rust-dispatch](https://github.com/SSheldon/rust-dispatch) 的依赖清单声明 MIT。已检查的锁定版本缺少上游的完整许可文本，打包时保留声明、作者和复核提示。
