@@ -63,6 +63,41 @@ fn mount_path(path: &str) -> Result<String> {
     ))
 }
 
+// macOS sh needs to open the root directory to establish the current
+// working directory. Match exactly that vnode, never the subtree below it.
+// PROJECT comes from sandbox-exec -D and is never interpolated into SBPL.
+fn seatbelt_rules(write: bool, network: bool) -> String {
+    let mut rules = String::from(
+        r#"(version 1)
+(deny default)
+(allow process-fork)
+(allow process-exec)
+(allow signal (target self))
+(allow sysctl-read)
+(allow file-read-metadata)
+(allow file-read-data (literal "/"))
+(allow file-read*
+    (subpath "/System")
+    (subpath "/usr/bin")
+    (subpath "/usr/lib")
+    (subpath "/usr/libexec")
+    (subpath "/usr/share")
+    (subpath "/bin")
+    (subpath "/Library/Apple")
+    (literal "/dev/null")
+    (subpath (param "PROJECT")))
+(allow file-write* (literal "/dev/null"))
+"#,
+    );
+    if write {
+        rules.push_str(r#"(allow file-write* (subpath (param "PROJECT")))"#);
+    }
+    if network {
+        rules.push_str("(allow network*)");
+    }
+    rules
+}
+
 fn command(
     c: &ResolvedConfig,
     script: &str,
@@ -75,16 +110,7 @@ fn command(
     let mut args: Vec<String> = Vec::new();
     let mut add = |parts: &[&str]| args.extend(parts.iter().map(|part| part.to_string()));
     if cfg!(target_os = "macos") {
-        // Seatbelt binds the path as a parameter, never as policy source.
-        let mut rules = String::from(
-            "(version 1)(deny default)(allow process-fork)(allow process-exec)(allow signal (target self))(allow sysctl-read)(allow file-read-metadata)(allow file-read* (subpath \"/System\") (subpath \"/usr\") (subpath \"/bin\") (subpath \"/Library/Apple\") (literal \"/dev/null\") (subpath (param \"PROJECT\")))(allow file-write* (literal \"/dev/null\"))",
-        );
-        if write {
-            rules.push_str("(allow file-write* (subpath (param \"PROJECT\")))");
-        }
-        if c.config.sandbox.network {
-            rules.push_str("(allow network*)");
-        }
+        let rules = seatbelt_rules(write, c.config.sandbox.network);
         add(&["-D", &format!("PROJECT={path}"), "-p", &rules]);
         env.insert("PATH".into(), "/usr/bin:/bin".into());
         env.insert("LANG".into(), "C".into());
@@ -334,6 +360,25 @@ pub(crate) async fn run_checked(
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn seatbelt_root_access_is_literal_and_write_requires_a_project() {
+        let read = seatbelt_rules(false, false);
+        assert!(read.contains(r#"(allow file-read-data (literal "/"))"#));
+        assert!(!read.contains(r#"(subpath "/")"#));
+        assert!(!read.contains(r#"(subpath "/usr")"#));
+        assert!(!read.contains("network*"));
+        assert_eq!(read.matches("file-write").count(), 1);
+        let write = seatbelt_rules(true, false);
+        assert_eq!(
+            write.strip_prefix(&read).unwrap(),
+            r#"(allow file-write* (subpath (param "PROJECT")))"#
+        );
+        assert_eq!(
+            seatbelt_rules(false, true).strip_prefix(&read).unwrap(),
+            "(allow network*)"
+        );
+    }
+
     #[test]
     fn wsl_workspace_drive_argument() {
         assert_eq!(

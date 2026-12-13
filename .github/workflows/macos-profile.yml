@@ -2,83 +2,16 @@ name: macOS profile compatibility
 on:
   workflow_dispatch:
 
-permissions: {}
+permissions:
+  contents: read
 
 jobs:
   probe:
     runs-on: macos-15
     timeout-minutes: 4
     steps:
-      - name: Exercise fixed shell programs in a temporary workspace
-        shell: bash
-        run: |
-          set -eu
-          python3 -I - <<'PY'
-          import os, sys, subprocess, tempfile
-          from pathlib import Path
-          base = '(version 1)(deny default)(allow process-fork)(allow process-exec)(allow signal (target self))(allow sysctl-read)(allow file-read-metadata)(allow file-read* (subpath "/System") (subpath "/usr") (subpath "/bin") (subpath "/Library/Apple") (literal "/dev/null") (subpath (param "PROJECT")))(allow file-write* (literal "/dev/null"))'
-          paths = '(subpath "/System") (subpath "/usr/lib") (subpath "/Library/Apple")'
-          libraries = '(allow file-map-executable ' + paths + ')'
-          binaries = '(allow file-map-executable (subpath "/bin") (subpath "/usr/bin"))'
-          start = '(allow file-test-existence)(allow file-read* (literal "/"))'
-          guard = '(allow system-mac-syscall (mac-policy-name "vnguard"))'
-          ipc = '(allow mach-lookup (global-name "com.apple.system.opendirectoryd.libinfo"))'
-          same = base.replace('(target self)', '(target same-sandbox)')
-          existence = '(allow file-test-existence)'
-          root_read = '(allow file-read-data (literal "/"))'
-          root_stat = '(allow file-test-existence (literal "/"))'
-          specific = '(allow file-test-existence ' + paths + ' (subpath "/bin") (subpath "/usr/bin") (subpath (param "PROJECT")) (literal "/"))'
-          limited = base.replace('(subpath "/usr")','(subpath "/usr/bin") (subpath "/usr/lib") (subpath "/usr/share")')
-          variants = {
-              'original': base,
-              'same-root': base + root_read,
-              'same-rootstat': base + root_stat,
-              'same-existence': base + existence,
-              'same-specific': base + specific,
-              'loader-root': base + libraries + root_read,
-              'loader-existence': base + libraries + existence,
-              'loader-stat': base + libraries + root_stat,
-              'loader-rootspecific': base + libraries + root_read + specific,
-              'start-basic': base + start,
-              'start-restricted': limited + specific,
-              'start-limited': limited + libraries + specific,
-              'start-read': limited + libraries + root_read + specific,
-              'start-root-exact': limited + libraries + root_read + root_stat,
-              'start-guarded': limited + libraries + binaries + root_read + specific,
-              'start': same + libraries + binaries + start,
-          }
-          with tempfile.TemporaryDirectory() as tmp:
-              root=Path(tmp).resolve()
-              project=root/'测试 project'
-              project.mkdir()
-              outside=root/'private'
-              outside.write_text('dummy')
-              (project/'local').write_text('visible')
-              good=[]
-              for key,policy in variants.items():
-                  def run(script,write=False):
-                      p=policy + ('(allow file-write* (subpath (param "PROJECT")))' if write else '')
-                      return subprocess.run(['/usr/bin/sandbox-exec','-D','PROJECT='+str(project),'-p',p,'/bin/sh','-c',script],
-                          cwd=project,env={'PATH':'/usr/bin:/bin','LANG':'C'},stdin=subprocess.DEVNULL,
-                          capture_output=True,timeout=8,start_new_session=True)
-                  try:
-                      check=run('printf codeagent-ready')
-                      print(key, 'shell', check.returncode, repr(check.stdout[:40]),repr(check.stderr[:240]),flush=True)
-                      if check.returncode or check.stdout!=b'codeagent-ready':
-                          continue
-                      commands=[('visible','cat local',False,True),('private','cat ../private',False,False),
-                                ('write','printf yes > own',True,True),('readonly','printf no > own',False,False),
-                                ('outside','printf wrong > ../private',True,False)]
-                      results=[]
-                      for name,script,w,ok in commands:
-                          trial=run(script,w)
-                          print('   ',name,trial.returncode,repr(trial.stderr[:120]),flush=True)
-                          results.append((trial.returncode==0)==ok)
-                      assert outside.read_text()=='dummy'
-                      if all(results) and (project/'own').read_text()=='yes':
-                          good.append(key)
-                  except subprocess.TimeoutExpired:
-                      print('timeout',key)
-              print('Passing profiles', good)
-              sys.exit(int(not good))
-          PY
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check the macOS profile without compiling the workspace
+        run: python3 -I -B scripts/macos/check-profile.py

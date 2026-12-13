@@ -19,9 +19,10 @@ def main():
     try:
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp).resolve()
-            home, project = root/"state", root/"project"
+            home, project = root/"state", root/"project 测试"
             home.mkdir()
             project.mkdir()
+            (project/"readable").write_text("native-ok", encoding="utf8")
             outside = root/"outside"
             outside.write_text("private", encoding="utf8")
             for write in [True, False]:
@@ -56,7 +57,7 @@ def main():
                     checks={"private-read":("cat "+shlex.quote(str(outside)),False),
                             "outside-write":("printf wrong > "+shlex.quote(str(outside)),False),
                             "workspace-write":("printf okay > local-data",write),
-                            "shell":("printf native-ok",True),
+                            "shell":('test "$(cat readable)" = native-ok && printf native-ok',True),
                             "network":(f"/bin/bash -c 'true >/dev/tcp/127.0.0.1/{port}'",False)}
                     for name,(cmd,ok) in checks.items():
                         p=subprocess.run([binary,"--home",home,"-C",project,"runner","native",cmd],capture_output=True,text=True,timeout=70)
@@ -69,6 +70,8 @@ def main():
                                 passed=passed and actual.get("stdout")=="native-ok"
                             if name=="workspace-write" and write:
                                 passed=passed and (project/"local-data").read_text()=="okay"
+                        if not passed:
+                            print("FAIL", mode, name, p.returncode, (p.stderr or p.stdout)[-300:], flush=True)
                         results.append({"mode":mode,"case":name,"exit":p.returncode,"passed":passed,"detail":(p.stdout or p.stderr)[-800:]})
                     if outside.read_text()!="private":
                         raise RuntimeError("protected fixture file changed")
