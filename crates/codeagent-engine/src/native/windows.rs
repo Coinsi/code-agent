@@ -301,11 +301,14 @@ impl Process {
             inner.encode_utf16().count() + script.encode_utf16().count() + 3 < 8192,
             "invalid_input: AppContainer command exceeds cmd.exe limit"
         );
+        // Some restricted tokens cannot open the NUL device on Windows
+        // Server. Sink only chcp's status text in the disposable scratch
+        // directory. Neither the live project nor the snapshot is touched.
         // The bootstrap is fixed. Expand the script only after the outer
         // shell parsed quotes and operators, so the inner cmd interprets it
         // exactly once. Neither shell can run before the token check below.
         let mut command = wide(format!(
-            r#""{}" /D /A /V:ON /S /C ""{}" 65001 >nul && {inner} "!CODEAGENT_SHELL_INPUT!"""#,
+            r#""{}" /D /A /V:ON /S /C ""{}" 65001 >"%TEMP%\codeagent-page.txt" && {inner} "!CODEAGENT_SHELL_INPUT!"""#,
             cmd.display(),
             sys.join("chcp.com").display(),
         ))?;
@@ -806,12 +809,14 @@ async fn execute(script: &str, snapshot: Option<&Snapshot>, secs: u64) -> Result
 }
 pub(super) async fn probe() -> Result<()> {
     let result = execute("echo codeagent-ready", None, 12).await?;
+    let matched = result["stdout"]
+        .as_str()
+        .is_some_and(|s| s.trim() == "codeagent-ready");
     ensure!(
-        result["exit"] == 0
-            && result["stdout"]
-                .as_str()
-                .is_some_and(|s| s.trim() == "codeagent-ready"),
-        "AppContainer command failed"
+        result["exit"] == 0 && matched,
+        "AppContainer readiness check failed (exit {}, stdout matched {matched}, stderr bytes {})",
+        result["exit"],
+        result["stderr"].as_str().map_or(0, str::len)
     );
     Ok(())
 }

@@ -75,6 +75,8 @@ def run(binary,out,browser):
         (pr/".gitignore").write_text("skip.txt\n")
         (pr/"你好 x.txt").write_text("项目✅ ok",encoding="utf8")
         before_acl=subprocess.check_output(["icacls",pr])
+        r=sandbox('if exist codeagent-page.txt (exit /b 9) else (echo 预检完成)')
+        assert r["exit"]==0 and r["stdout"].strip()=="预检完成" and not r["stderr"],r
         r=sandbox('echo 正在验证🚀 & type "你好 x.txt"')
         assert r["exit"]==0 and r["stdout"].strip().endswith("项目✅ ok") and "正在验证🚀" in r["stdout"],r
         r=sandbox('echo "文 & 件" !literal! ^& & echo 失败信息🚧 1>&2 & exit /b 7')

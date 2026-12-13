@@ -107,13 +107,19 @@ def main(args):
         {"selected":chosen[identity(r)] is r} for r in history])
     table=["# 本机离线编码对照","","同一组 "+str(len(meta["cases"]))+" 道题，每题各跑 "+str(meta["repeats"])+" 次。对照已检查相同 Git 基线和用户提示。判定包含产物、隐藏测试、编辑范围、进程结果和能观测到的预算。缺失 token 用量或工具数时保留任务结果并单列。","",
        "|客户端|通过|比例|Wilson 95%|耗时 P50 / P95|预算记录缺失|","|---|---:|---:|---:|---:|---:|"]
+    if clients==["codeagent"]:
+        table[0]="# CodeAgent 本地模型验收"
+        table[2]=f'使用隔离容器中的 Linux 程序运行 {len(meta["cases"])} 道题，每题 {meta["repeats"]} 次。核对产物、隐藏测试、编辑范围、进程结果和可观测预算。程序 SHA-256 为 `{binaries["codeagent"]}`。'
     for client in clients:
         r=summary["metrics"][client]
         low,high=r["wilson95_pct"]
         time=r["time_seconds"]
         table.append(f'|{client}|{r["passed"]}/{r["valid"]}|{r["percent"]}%|{low}–{high}%|{time["p50"]} / {time["p95"]} s|{r["budget_unknown"]}|')
         print(client,r["passed"],r["valid"],r["budget_unknown"],r["passed_and_budget_reported"],flush=True)
-    table+=["","这些任务共用本地模型、温度、同组种子、容器和用户输入。系统提示、工具面、协议和各端计量能力不同。Codex 使用 Responses，Claude Code 使用 Messages，CodeAgent 使用 Chat Completions。运行环境为断网的一次性非特权容器，未调用厂商托管模型。不能从这个小样本推断整体产品等价。","","同一任务内的重复结果有关联。以下区间以题目为单位进行 10,000 次配对重抽样。",""]
+    if clients==["codeagent"]:
+        table+=["","CodeAgent 使用 Chat Completions 连接本机模型。测试容器禁用外部网络。结果只代表指定的模型、任务与程序组合。"]
+    else:
+        table+=["","这些任务共用本地模型、温度、同组种子、容器和用户输入。系统提示、工具面、协议和各端计量能力不同。Codex 使用 Responses，Claude Code 使用 Messages，CodeAgent 使用 Chat Completions。运行环境为断网的一次性非特权容器，未调用厂商托管模型。不能从这个小样本推断整体产品等价。","","同一任务内的重复结果有关联。以下区间以题目为单位进行 10,000 次配对重抽样。",""]
     for c,d in summary["comparison"].items():
         lo,hi=d["paired_task_bootstrap95_pp"]
         table.append(f'- CodeAgent 对 {c} 的通过率差为 {d["point_difference_pp"]} 个百分点，区间 {lo} 至 {hi}。')

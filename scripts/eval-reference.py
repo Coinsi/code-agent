@@ -163,7 +163,7 @@ def launch(client,case,row,url,args,image):
             "cost_usd":None,"tool_time_ms":None,"approval_time_ms":0,"pass":False,"failed":["runner_error"]}
     cmd=["docker","run","--pull=never","--rm","--name",name,"--network","none","--init","-i","--cpus","2","--memory","2200m",
          "--pids-limit","128","--ulimit","fsize=8388608:8388608","--read-only","--cap-drop","ALL","--security-opt","no-new-privileges",
-         "--tmpfs","/tmp:rw,nosuid,nodev,size=80m,mode=1777","--mount","type=volume,source="+args.volume+",target=/opt/ref,readonly",
+         "--tmpfs","/tmp:rw,nosuid,nodev,size=80m,mode=1777","--mount",args.mount,
          "--user","65534:65534","--workdir","/tmp",args.tag,"python3","-I","-B","-c",WORKER.read_text("utf8")]
     def stop():
         subprocess.run(["docker","stop","-t","1",name],timeout=15,capture_output=True)
@@ -209,15 +209,24 @@ def options(p):
     p.add_argument("--tag",default="codeagent-desktop-local:1.99.1")
     p.add_argument("--image",default="python:3.13-slim")
     p.add_argument("--volume",default="codeagent-test-references-v1")
+    p.add_argument("--standalone",action="store_true",help="Test only --client codeagent from a read-only Linux --binary instead of the reference volume.")
 def main(args):
     if any(len(x)>100 for x in (args.tag,args.image)) or any(x.startswith("-") for x in (args.tag,args.image)):raise ValueError("bad tag")
     if not re.fullmatch(r"codeagent-test-references-v\d+",args.volume):raise ValueError("incorrect fixture volume")
+    if args.standalone:
+        if args.client!=["codeagent"] or not args.binary.is_file() or any(c in str(args.binary) for c in ',"\r\n'):
+            raise ValueError("--standalone requires --client codeagent and a single file mount")
+        args.mount=f"type=bind,source={args.binary},target=/opt/ref/codeagent,readonly"
+    else:
+        args.mount="type=volume,source="+args.volume+",target=/opt/ref,readonly"
     def image(tag):
         return subprocess.check_output(["docker","image","inspect",tag,"--format","{{.Id}}"],timeout=20).decode().strip()
     args.tag=image(args.tag)
     args.image=image(args.image)
     versions=subprocess.check_output(["docker","run","--rm","--network","none","--read-only","--cap-drop","ALL","--user","65534:65534","--security-opt","no-new-privileges",
-         "--mount","type=volume,source="+args.volume+",target=/opt/ref,readonly",args.tag,"sha256sum",*["/opt/ref/"+("codex-exec" if v=="codex" else v) for v in args.client]],timeout=60).decode().strip()
+         "--mount",args.mount,args.tag,"sha256sum",*["/opt/ref/"+("codex-exec" if v=="codex" else v) for v in args.client]],timeout=60).decode().strip()
+    if args.standalone and versions.split()!=[lm.sha(args.binary),"/opt/ref/codeagent"]:
+        raise ValueError("Mounted file differs from --binary")
     items=[c for c in TARGETS if not args.only or c.key in args.only]
     path=args.output
     manifest={"schema":1,"client_sha256":versions,"worker":lm.sha(WORKER),"runner":lm.sha(__file__),"checks":lm.sha(suite.__file__),

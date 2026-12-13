@@ -82,6 +82,53 @@ def check_members(archive, allowed):
     require(members == allowed, f"Missing members {sorted(allowed - members)}")
 
 
+def mach_text(stream, file_size):
+    """Compare executable code even after codesign has rewritten the load commands."""
+    header = stream.read(32)
+    require(len(header) == 32, "Missing Mach-O header")
+    count, size = struct.unpack_from("<II", header, 16)
+    require(1 <= count <= 4096 and 8 * count <= size <= 2 << 20, "Invalid Mach-O command table")
+    commands = stream.read(size)
+    require(len(commands) == size, "Truncated Mach-O commands")
+    pos, code, minimum = 0, None, None
+    for _ in range(count):
+        require(pos + 8 <= size, "Truncated load command")
+        command, length = struct.unpack_from("<II", commands, pos)
+        require(length >= 8 and length % 8 == 0 and pos + length <= size, "Invalid load command")
+        if command == 0x32:  # LC_BUILD_VERSION
+            require(length >= 24 and minimum is None, "Invalid build version")
+            platform, minimum = struct.unpack_from("<II", commands, pos + 8)
+            require(platform == 1, "Expected macOS")
+        elif command & 0x7fff_ffff in {0x0c, 0x18, 0x1f, 0x20, 0x23}:
+            require(length >= 24, "Short dylib command")
+            rel = struct.unpack_from("<I", commands, pos + 8)[0]
+            require(24 <= rel < length, "Invalid dylib name offset")
+            name, separator, _ = commands[pos + rel:pos + length].partition(b"\0")
+            require(separator and name.startswith((b"/usr/lib/", b"/System/Library/"))
+                    and b".." not in name.split(b"/"), f"Non-system macOS library {name[:180]!r}")
+        elif command == 0x19:  # LC_SEGMENT_64 and section_64
+            require(length >= 72, "Short Mach-O segment")
+            sections = struct.unpack_from("<I", commands, pos + 64)[0]
+            require(72 + sections * 80 == length, "Segment size mismatch")
+            for start in range(pos + 72, pos + length, 80):
+                section, segment, _, nbytes, offset = struct.unpack_from("<16s16sQQI", commands, start)
+                if (section.rstrip(b"\0"), segment.rstrip(b"\0")) == (b"__text", b"__TEXT"):
+                    require(code is None and offset >= 32 + size and nbytes and offset + nbytes <= file_size,
+                            "Invalid Mach-O code section")
+                    code = offset, nbytes
+        pos += length
+    require(pos == size and minimum == 13 << 16 and code is not None, "Check macOS target 13.0 and code")
+    offset, remain = code
+    stream.seek(offset)
+    digest = hashlib.sha256()
+    while remain:
+        data = stream.read(min(remain, 1024 * 1024))
+        require(data, "Truncated Mach-O code")
+        digest.update(data)
+        remain -= len(data)
+    return digest.hexdigest()
+
+
 def machine(archive, name, key):
     entry = archive.getinfo(name)
     require(entry.file_size > 4096, f"Short executable {name}")
@@ -101,6 +148,8 @@ def machine(archive, name, key):
         cpu = 0x0100000c if key == "macos-arm64" else 0x01000007
         require(struct.unpack_from("<II", header) == (0xfeedfacf, cpu), "Wrong Mach-O CPU")
         require(struct.unpack_from("<I", header, 12)[0] == 2, "Not a Mach-O executable")
+        with archive.open(name) as stream:
+            return mach_text(stream, entry.file_size)
 
 
 def portable(z, key):
@@ -154,10 +203,10 @@ def app(z, key, sibling):
              "config.schema.json", "THIRD-PARTY-NOTICES.txt", "dependencies.spdx.json"}
     assets = {base + "Resources/" + n for n in names}
     check_members(z, assets | {launcher, cli, info, signature})
-    for item in (launcher, cli):
-        machine(z, item, key)
+    machine(z, launcher, key)
+    app_text = machine(z, cli, key)
     meta = plistlib.loads(z.read(info))
-    require(meta["CFBundleExecutable"] == "CodeAgentLauncher"
+    require(meta["LSMinimumSystemVersion"] == "13.0" and meta["CFBundleExecutable"] == "CodeAgentLauncher"
             and meta["CFBundleIdentifier"] == "io.github.coinsi.codeagent"
             and meta["CFBundleShortVersionString"] == VERSION.split("-")[0], "Wrong app metadata")
     # Only macOS codesign verifies signatures. This checks the ZIP and its resource hashes.
@@ -171,12 +220,14 @@ def app(z, key, sibling):
     for n in names & RESOURCES.keys():
         require(z.read(base + "Resources/" + n) == (ROOT / RESOURCES[n]).read_bytes(), "Wrong app resource " + n)
     if sibling is not None:
+        require(not sibling.is_symlink(), "Unexpected sibling symlink")
         with zipfile.ZipFile(sibling) as portable_zip:
+            require(machine(portable_zip, "codeagent", key) == app_text, "App CLI differs from portable code")
             for n in names:
                 require(z.read(base + "Resources/" + n) == portable_zip.read(n), "App and portable differ " + n)
     require(z.testzip() is None, "Damaged app archive")
     return {"target": TARGETS[key][0], "bundle": meta["CFBundleShortVersionString"],
-            "minimum": meta["LSMinimumSystemVersion"]}
+            "minimum": meta["LSMinimumSystemVersion"], "text_sha256": app_text}
 
 
 def extension(z):
@@ -219,13 +270,51 @@ def inspect(path, pair=False):
     return {"asset": name, "sha256": file_digest(path), "size": path.stat().st_size, **detail}
 
 
-def verify(directory, write):
+def checked_digests(root, index):
+    """Bind downloads to the independently checked workflow and installed VSIX."""
+    require(index["schema"] == 2 and index["draft"] is False and index["missing"] == [],
+            "Use a completed verification index")
+    require(index["source_sha256"] == build_identity.source_sha256(build_identity.inputs(root)),
+            "Verification index was built for different sources")
+    hashes = {}
+    extra = index["extra"]
+    from native_evidence import validate
+    for label, arch in (("@winBuild", "windows-x64"), ("@linuxBuild", "linux-x64"),
+                        ("@macArm", "macos-arm64"), ("@macIntel", "macos-x64")):
+        record = extra[label]
+        proof_path = root / "docs" / "validation" / (arch + ".json")
+        require(record["kind"] == "native-build" and record["sha256"] == file_digest(proof_path),
+                f"Invalid test record for {arch}")
+        proof = json.loads(proof_path.read_bytes(), object_pairs_hook=unique)
+        require(validate(proof) == record["checks"] and proof["architecture"] == arch
+                and proof["run_url"] == record["run"] and proof["commit"] == record["commit"]
+                and proof["assets"] == record["assets"] and proof["binary_sha256"] == record["binary_sha256"]
+                and proof["build"] == record["build"], f"Wrong evidence for {arch}")
+        hashes.update(proof["assets"])
+    editor = extra["@editor"]
+    require(editor["binary_sha256"] == extra["@winBuild"]["binary_sha256"]
+            and editor["archive"] == VSIX and editor["checks"] >= 5, "Different VS Code integration test")
+    hashes[VSIX] = editor["archive_sha256"]
+    require(set(hashes) == set(FILES) | set(APPS) | {VSIX}, "Wrong download list")
+    return hashes
+
+
+def compare_evidence(rows, index_path):
+    index = json.loads(index_path.read_bytes(), object_pairs_hook=unique)
+    hashes = checked_digests(ROOT, index)
+    for row in rows:
+        require(row["sha256"] == hashes[row["asset"]], f'File differs from tested archive {row["asset"]}')
+
+
+def verify(directory, write, evidence=None):
     expected = set(FILES) | set(APPS) | {VSIX}
     if not write:
         expected.add(SUMS)
     found = {p.name for p in directory.iterdir()}
     require(expected == found, f"Release file set differs {sorted(found ^ expected)}")
     rows = [inspect(directory / name, True) for name in sorted(expected - {SUMS})]
+    if evidence is not None:
+        compare_evidence(rows, evidence)
     sums = "".join(f'{row["sha256"]}  {row["asset"]}\n' for row in rows).encode("ascii")
     file = directory / SUMS
     if write:
@@ -241,10 +330,14 @@ def main():
     ap.add_argument("directory", type=Path, nargs="?")
     ap.add_argument("--write-sums", action="store_true")
     ap.add_argument("--asset", type=Path, action="append")
+    ap.add_argument("--evidence", action="store_const", const=ROOT / "docs/verification-index.json",
+                    help="Also compare each archive with tested release hashes in the checked-out tag.")
     a = ap.parse_args()
     if bool(a.directory) == bool(a.asset) or (a.write_sums and not a.directory):
         ap.error("Specify a directory or one or more --asset arguments")
-    rows = verify(a.directory, a.write_sums) if a.directory else [inspect(p) for p in a.asset]
+    rows = verify(a.directory, a.write_sums, a.evidence) if a.directory else [inspect(p) for p in a.asset]
+    if a.asset and a.evidence:
+        compare_evidence(rows, a.evidence)
     for row in rows:
         print(json.dumps(row, sort_keys=True))
 

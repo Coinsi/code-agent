@@ -186,6 +186,11 @@ jobs:
         timeout-minutes: 4
         run: |
           $bin=if ($IsWindows) {'target/optimized/release/codeagent.exe'} else {'target/optimized/release/codeagent'}
+          # Windows service sessions offer only the legacy OpenGL driver.
+          # Test an identical copy in a private folder, outside all package inputs.
+          if ($IsWindows) {
+            $bin=./scripts/runner-graphics.ps1 -Binary $bin -Directory runner-only
+          }
           $here=(New-Item -ItemType Directory -Path desktop-test).FullName
           $pr=(New-Item -ItemType Directory -Path desktop-test/Project).FullName
           $params=@('--home',"$here/state",'-C',$pr,'desktop','--view','setup','--screenshot',"$here/setup.png")

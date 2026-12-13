@@ -67,6 +67,8 @@ jobs:
         run: ./scripts/build.ps1 -Action test
       - name: Lint product code and tests
         run: ./scripts/build.ps1 -Action lint
+      - name: Check release archives and mismatched downloads
+        run: python -B scripts/test-release-verifier.py
       - name: Verify confinement and JSON Schema
         run: |
           $bin = if ($IsWindows) { 'target/debug/codeagent.exe' } else { 'target/debug/codeagent' }
