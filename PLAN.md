@@ -1,4 +1,4 @@
-# Rust CodeAgent 复刻总计划
+# Rust CodeAgent 产品与验收计划
 
 编制日期：2026-10-23。保留最初的目标范围和阶段出口。2026-12-14 已进入本地预览版验收，最新支持平台、安装方式和证据见 [README](README.md) 和[开发记录](docs/implementation-status.md)。
 
@@ -6,7 +6,7 @@
 
 在本目录建设一个自己的 **Rust 编码 Agent**：能理解项目、搜索和编辑代码、执行命令与测试、管理长会话、接入模型和工具，并具备可扩展、可恢复、可观测的运行机制。
 
-用户已确认没有原项目源码，因此本计划采用 **Codex + Claude Code 的公开能力并集**作为参考基线，不声称已经盘点或逐行还原某个现存 codeagent。用户原文中的“claude codex”按 Claude Code 理解。
+能力清单参考 **Codex 与 Claude Code 的公开能力**，覆盖本项目的目标范围。各项支持程度以[逐项验收报告](docs/verification.md)为准。
 
 “复刻”以可观察行为和真实任务结果为标准：能否完成修改、测试、恢复、审批和协作，而不仅是界面上有同名按钮。全部功能列入[覆盖矩阵](docs/feature-matrix.md)，按阶段交付，不把首个聊天 Demo 当完整产品。
 

@@ -339,8 +339,8 @@
       "git-recovery",
       "@gitea"
     ],
-    "progress": "独立分支、提交、冲突处理和合并复测实测通过。断网环境中运行独立 Gitea 服务，核对私有仓库、显式批准创建草稿、只读权限拒绝、去重和结果复查。",
-    "scope": "GitHub.com 仅用回环接口验收。工具不会自动推送分支，组织权限和分支保护需在目标服务复核。"
+    "progress": "已验证独立分支、提交、冲突处理和合并复测。在隔离的 Gitea 实例中检查草稿审批、只读权限、去重和结果复查。",
+    "scope": "GitHub.com 仅使用回环模拟接口。预览版浏览器需等待工作树列表显示后再点操作记录，过早点击可能返回 workspace_busy。"
   },
   "F024": {
     "status": "通过",
@@ -672,49 +672,63 @@
       "wsl",
       "safety",
       "tools",
-      "@native"
+      "@native",
+      "@winBuild",
+      "@linuxBuild",
+      "@macArm",
+      "@macIntel"
     ],
-    "progress": "命令行和网页分别展示配置与现场探测结果。实测 Linux bubblewrap、Windows AppContainer、WSL2 和 Docker 的命令访问范围，要求隔离时后端不可用会报错。",
-    "scope": "探测只覆盖列出的后端和观测项。AppContainer 使用只读副本，Docker 探测不启动任意镜像。macOS 尚未实测。"
+    "progress": "CLI 和网页都展示配置及现场探测结果。实测 Windows AppContainer、WSL2、Docker、Linux bubblewrap 和 macOS Seatbelt。要求隔离而后端不可用时拒绝运行。",
+    "scope": "探测只覆盖所列后端和观测项。AppContainer 使用只读副本，Docker 诊断不启动任意镜像。"
   },
   "F046": {
     "status": "通过",
     "source": [
       "crates/codeagent-engine/src/native.rs",
       "crates/codeagent-engine/src/native/windows.rs",
-      "crates/codeagent-engine/src/executions.rs"
+      "crates/codeagent-engine/src/executions.rs",
+      "scripts/test-appcontainer.py"
     ],
     "evidence": [
       "appcontainer",
       "wsl",
       "process",
-      "terminal"
+      "terminal",
+      "@winBuild"
     ],
-    "progress": "实测中文路径、转义、后代回收、权限不足拒绝与命令启动后的取消。WSL2 使用指定发行版，应用容器在离线副本上工作。",
+    "progress": "本机与英文 Windows 构建机实测中文路径、表情、混合子进程输出、引号、后代回收与权限拒绝。本机另测 WSL2 和执行中取消。",
     "scope": "Windows 仅声明已测的 AppContainer 和 WSL2 配置，不默认启用主机命令。"
   },
   "F047": {
     "status": "通过",
     "source": [
       "crates/codeagent-engine/src/native.rs",
+      "crates/codeagent-engine/src/executions/watch.rs",
+      "scripts/test-native.py"
+    ],
+    "evidence": [
+      "@native",
+      "@linuxBuild"
+    ],
+    "progress": "同一份 Linux 二进制在 GitHub Ubuntu 和本机 WSL2 Ubuntu 执行 bubblewrap 测试，覆盖工作区写入、禁止越界和网络限制。",
+    "scope": "仅覆盖已测内核及权限组合。使用者所在系统需要允许非特权用户命名空间和相关挂载。"
+  },
+  "F048": {
+    "status": "通过",
+    "source": [
+      "crates/codeagent-engine/src/native.rs",
+      "scripts/test-native.py",
+      "scripts/macos/check-profile.py",
+      "scripts/macos/launcher.rs",
       "crates/codeagent-engine/src/executions/watch.rs"
     ],
     "evidence": [
-      "@native"
+      "@ci",
+      "@macArm",
+      "@macIntel"
     ],
-    "progress": "实际 Linux 二进制在 WSL2 Ubuntu 使用 bubblewrap，通过工作区写入、禁止越界、网络限制与失败路径检查。",
-    "scope": "环境为 WSL2 的 Linux 内核及容器，不覆盖所有原生发行版、内核配置或硬件。"
-  },
-  "F048": {
-    "status": "受限",
-    "source": [
-      "crates/codeagent-engine/src/native.rs"
-    ],
-    "evidence": [
-      "@ci"
-    ],
-    "progress": "已提供 macOS 后端、平台测试和 CI 任务定义。",
-    "scope": "缺少可用的 macOS 实机或已执行的 runner，无法验证构建、沙箱、交互和安装。"
+    "progress": "Apple 芯片与 Intel 的 macOS 15 构建机均实测核心任务和进程清理。两种权限模式下检查 Seatbelt 的工作区访问、项目外文件读写、网络限制和 shell 启动。",
+    "scope": "原生桌面验证至启动和设置页。未在个人 Mac 上验证浏览器下载后的首次打开、系统拦截提示或真实模型推理。"
   },
   "F049": {
     "status": "通过",
@@ -1218,11 +1232,13 @@
     "scope": "合并需另行授权与检查。"
   },
   "F084": {
-    "status": "通过",
+    "status": "部分通过",
     "source": [
       "crates/codeagent-engine/src/git_ops.rs",
       "crates/codeagent-engine/src/git_ops/sync.rs",
-      "crates/codeagent-engine/src/git_ops/journal.rs"
+      "crates/codeagent-engine/src/git_ops/journal.rs",
+      "scripts/sync.cjs",
+      "crates/codeagent-cli/ui/ui.js"
     ],
     "evidence": [
       "worktrees",
@@ -1231,8 +1247,8 @@
       "@gitWin",
       "@gitLinux"
     ],
-    "progress": "展示汇总差异，检查分支变化，支持冲突预览、手动解决、暂存、提交、合并与合并后验证。写入超时、中断或收到异常返回时保留待核对记录，禁止自动重试。",
-    "scope": "遇到冲突或目录不干净不会强制覆盖。"
+    "progress": "完成列表加载后，可以预览冲突、保留草稿、手动解决、暂存、提交和合并。合并后会重新验证。",
+    "scope": "Windows 浏览器快速打开工作树记录时，两次测试均提示工作区忙。关闭对话框，重新打开并等待分支出现再查看记录。主分支的修复未包含在这些下载包中。"
   },
   "F085": {
     "status": "通过",
@@ -1404,16 +1420,21 @@
     "status": "通过",
     "source": [
       "crates/codeagent-cli/src/client.rs",
-      "crates/codeagent-engine/src/live/queue.rs"
+      "crates/codeagent-engine/src/live/queue.rs",
+      "crates/codeagent-cli/src/ui/drafts.rs",
+      "crates/codeagent-cli/ui/drafts.js",
+      "crates/codeagent-engine/src/live.rs"
     ],
     "evidence": [
       "browsing",
       "tui",
       "follow-up",
-      "scheduler"
+      "scheduler",
+      "workbench",
+      "@reconnect"
     ],
-    "progress": "查找并切换会话，恢复后台任务、等待输入和待处理队列，手机与桌面有历史分页。",
-    "scope": "服务重启不继续运行旧终端。"
+    "progress": "手机与桌面会话分页、任务追踪、排队与取回。草稿只保存在本机工作台服务的内存里。用真实浏览器复现服务已收到请求、发送方尚未收到回执时刷新，恢复到原任务且只发送一次。",
+    "scope": "草稿有容量和时限，服务退出后不保留。服务重启不会自动重放未确认请求或继续运行已结束的终端。"
   },
   "F097": {
     "status": "通过",
@@ -1469,10 +1490,14 @@
       "shared",
       "workbench",
       "@offline",
-      "@desktop"
+      "@desktop",
+      "@winBuild",
+      "@linuxBuild",
+      "@macArm",
+      "@macIntel"
     ],
     "progress": "原生桌面使用共享 Rust 服务，具备模型选择、会话、文件、差异、审批、终端和设置。实测与网页同步。",
-    "scope": "高级管理功能通过同一工作台的网页视图提供。"
+    "scope": "原生桌面的完整交互以 Windows 为主。其他系统核对设置页截图。高级管理功能由本机网页提供。"
   },
   "F101": {
     "status": "通过",
@@ -1482,14 +1507,22 @@
       "scripts/inventory.py",
       "crates/codeagent-protocol/build.rs",
       "scripts/build_identity.py",
-      "scripts/package-release.py"
+      "scripts/package-release.py",
+      "scripts/verify-release.py",
+      "scripts/native_evidence.py"
     ],
     "evidence": [
       "@inventory",
       "@upstream",
       "@macDependencies",
       "cli",
-      "@package"
+      "@package",
+      "@inventoryLinux",
+      "@packageLinux",
+      "@winBuild",
+      "@linuxBuild",
+      "@macArm",
+      "@macIntel"
     ],
     "progress": "二进制、命令行与设置页可追溯上游提交、Rust 工具链、最低版本、平台及输入摘要。依赖图、SPDX 与通知文件逐件校验并关联安装包。",
     "scope": "此项只判定可追溯性。部分依赖没有声明最低 Rust 版本，debugserver-types 与 macOS 目标中的 dispatch 缺少上游原始许可文本，公开分发前需人工复核。"
@@ -1554,10 +1587,12 @@
       "@local",
       "@reference",
       "@reasoning",
-      "@planLocal"
+      "@planLocal",
+      "@scopedLocal",
+      "@releaseModel"
     ],
-    "progress": "固定本地基准 50 项各三次，另对三款客户端执行 40 项各三次的共同任务，有独立检查、失败原因和不确定区间。",
-    "scope": "客户端协议、提示和预算观测不同，不能据此宣称功能或模型等价。"
+    "progress": "固定本地基准 50 题，每题三次。最近两批分别通过 135/150 和 131/150。另对三个客户端执行 40 题各三次的共同任务，保留失败原因和不确定区间。",
+    "scope": "三个客户端的对照使用历史构建。Linux 下载包单独执行 40 题一轮。协议、提示和计量各有差异，无法据此推断产品整体等价。"
   },
   "F106": {
     "status": "通过",
@@ -1570,22 +1605,37 @@
       "@latency",
       "@linuxLatency"
     ],
-    "progress": "记录长会话、回放、冷启动、资源占用和事件一致性，另测大历史的首次显示与分页。",
-    "scope": "负载采用本地可控响应，只代表已测环境与时长。"
+    "progress": "开发构建持续运行 8 小时，1,440 轮，检查事件回放、终态、资源占用与进程回收。另在发布程序上验证历史分页和本机响应时间。",
+    "scope": "长稳使用可控的本机响应与较早的开发程序，驻留内存在对比窗口间增长约 107 MiB，低于本次 192 MiB 上限。更长会话的趋势尚待观察。"
   },
   "F107": {
-    "status": "部分通过",
+    "status": "通过",
     "source": [
       ".github/workflows/ci.yml",
-      "scripts/package-release.py"
+      "scripts/package-release.py",
+      ".github/workflows/packages.yml",
+      "scripts/desktop-launcher.rs",
+      "scripts/macos/launcher.rs",
+      "scripts/macos/bundle.py",
+      "scripts/verify-release.py",
+      "scripts/test-update.py",
+      "scripts/native_evidence.py",
+      "scripts/test-release-verifier.py"
     ],
     "evidence": [
       "@package",
       "@editor",
-      "@ci"
+      "@ci",
+      "@packageLinux",
+      "@upgrade",
+      "@channel",
+      "@winBuild",
+      "@linuxBuild",
+      "@macArm",
+      "@macIntel"
     ],
-    "progress": "提供平台矩阵、二进制与离线打包脚本，实测本机安装、升级与移除。",
-    "scope": "没有远程 CI 结果、全新三平台机器及 macOS 安装证据，未公开发布。"
+    "progress": "四个原生构建均验证全新安装、启动、模拟模型调用、实际文件修改、读取旧会话、更新、回退及卸载。Windows 另测包含本机模型的使用流程和 VS Code 安装。",
+    "scope": "升级在同一预览版本号的不同提交间执行。macOS 未调用真实模型。Windows 未做发行者签名，Mac App 未经 Apple 公证。"
   },
   "F108": {
     "status": "通过",
@@ -1596,7 +1646,9 @@
     "evidence": [
       "@channel",
       "@package",
-      "@upstream"
+      "@upstream",
+      "@upgrade",
+      "@packageLinux"
     ],
     "progress": "本地更新仓验证签名、摘要、版本回退防护、密钥轮换、安装失败与显式回滚。读回旧会话验证兼容性。",
     "scope": "仅在本地更新源测试，未配置公开信任根或上线更新服务。"

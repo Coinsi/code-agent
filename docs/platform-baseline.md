@@ -1,5 +1,7 @@
 # M0 Windows 平台基线
 
+> 本文记录当时的功能与限制。预览版请看[下载与启动](../README.md#下载与启动)和[逐项验收](verification.md)。文内 `evals/runs/` 为本机记录，仓库仅保留核对摘要。
+
 核验日期：2026-10-23（Asia/Shanghai）。固定上游：`a3d93e1e692f1144cf8685175a5d1f6bf7294f57`。本报告是独立平台夹具和源码审阅，不代表 CodeAgent 产品二进制已通过 Windows/沙箱验收。
 
 ## 本机实测与证据
@@ -27,15 +29,15 @@
 | 文件/网络 sandbox | 未测试 | 未构建或配置 CodeAgent 隔离后端；不能标注 sandboxed。`sandbox.required=true` 必须在后端不可用时拒绝执行 |
 | WSL/Linux/macOS | 未测试 | 仅观察 `wsl.exe` 存在，不推断发行版已安装或 Linux 隔离可用 |
 
-最近可重复通过结果：[20261022T183339802Z/result.json](../evals/runs/m0-platform/20261022T183339802Z/result.json)：4 项 pass、1 项 observed、1 项 blocked、1 项 not_tested，进程退出码 0 只表示本探测脚本没有未解释失败。
+最近可重复通过结果：20261022T183339802Z/result.json（`evals/runs/m0-platform/20261022T183339802Z/result.json`）：4 项 pass、1 项 observed、1 项 blocked、1 项 not_tested，进程退出码 0 只表示本探测脚本没有未解释失败。
 
-故障保留：[首次失败](../evals/runs/m0-platform/20261022T183035327Z/result.json)、[修复后首次通过](../evals/runs/m0-platform/20261022T183140757Z/result.json)。不得删除失败记录或用最后一次的结果覆盖历史。
+故障保留：首次失败（`evals/runs/m0-platform/20261022T183035327Z/result.json`）、修复后首次通过（`evals/runs/m0-platform/20261022T183140757Z/result.json`）。不得删除失败记录或用最后一次的结果覆盖历史。
 
 ## 发现并复现的 ConPTY 边界
 
 首轮未设置 `STARTF_USESTDHANDLES`，在当前 stdout 被重定向的宿主环境中，子进程退出码虽然为 0，`CONPTY_OK 中文终端` 却写到宿主 stdout，PTY 管道只有终端控制序列，断言失败。第二轮将 `STARTF_USESTDHANDLES` 置位并让标准句柄为空，输出进入 PTY 管道，中文 UTF-8 字节和退出状态均通过。
 
-此问题与 [Microsoft Terminal 官方仓库讨论 #15814](https://github.com/microsoft/terminal/discussions/15814) 描述一致。固定上游已在 [`utils/pty/src/win/psuedocon.rs`](../vendor/codex/codex-rs/utils/pty/src/win/psuedocon.rs) 的 `spawn_command` 设置该 flag 和 invalid 标准句柄，复用时必须保留；本夹具使用 null 句柄，不宣称两种形式已完成产品等价测试。
+此问题与 [Microsoft Terminal 官方仓库讨论 #15814](https://github.com/microsoft/terminal/discussions/15814) 描述一致。固定上游已在 [`utils/pty/src/win/psuedocon.rs`](https://github.com/openai/codex/blob/a3d93e1e692f1144cf8685175a5d1f6bf7294f57/codex-rs/utils/pty/src/win/psuedocon.rs) 的 `spawn_command` 设置该 flag 和 invalid 标准句柄，复用时必须保留；本夹具使用 null 句柄，不宣称两种形式已完成产品等价测试。
 
 捕获的输出包含 OSC title 等 VT 序列；产品 headless 输出不能直接转发原始终端控制内容，TUI 的过滤策略仍需单独测试。
 

@@ -1,6 +1,6 @@
 # M0 Provider 接入边界与最小语义 fixtures
 
-2026-12-09 已接入 Chat Completions 与 Anthropic Messages 的完整响应适配。对外保留同一套工具调用和会话循环。当前协议范围与离线验收见 [主流能力接入记录](mainstream-capabilities.md)。下文保留早期源码调研与原生流式 M0 出口要求。
+2026-12-14 更新。Responses、Chat Completions 和 Anthropic Messages 已有流式处理及完整响应适配。三条路径使用同一套工具执行和会话管理。测试包括本机模拟事件、官方 SDK 类型核对和本地模型。未使用在线官方服务，相关限制见[逐项验收](verification.md#f005)。下文保留早期调研与 M0 的协议条件。
 
 核验日期：2026-10-23；上游固定 `a3d93e1e692f1144cf8685175a5d1f6bf7294f57`。此处是源码结论与待执行契约，不是 Anthropic 调用成功记录。
 

@@ -1,6 +1,6 @@
 # 功能覆盖矩阵
 
-本表是目标范围与验收清单，不是已完成功能宣传。建立日期：2026-10-23；所有条目的初始状态均为“计划中 / 待继承验证”。当前逐项状态、来源、平台、证据与缺口记录在 [feature-status.json](feature-status.json)，阶段说明见 [开发记录](implementation-status.md)。
+本表是目标范围与验收清单，不是已完成功能宣传。建立日期：2026-10-23；所有条目的初始状态均为“计划中 / 待继承验证”。请查看[逐项验收](verification.md)、[机器可读状态](feature-status.json)和[开发记录](implementation-status.md)。
 
 优先级：P0 = v0.1 必做；P1 = v1.0 必做；P2 = 产品扩展；P3 = 可选探索。阶段 M0–M7 见[里程碑](roadmap-and-acceptance.md)。实现路径：U = 优先继承上游并验证；A = 新增适配或扩展；N = 自建产品功能。U/A 不表示无需开发。
 

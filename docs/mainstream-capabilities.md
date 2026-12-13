@@ -1,5 +1,7 @@
 # CodeAgent 能力对照与使用说明
 
+> 本文记录当时的功能与限制。预览版请看[下载与启动](../README.md#下载与启动)和[逐项验收](verification.md)。文内 `evals/runs/` 为本机记录，仓库仅保留核对摘要。
+
 2026 年 12 月 9 日。对照范围是本地编码 Agent，同时列出主流产品延伸到编辑器和云端的能力。CodeAgent 已经可以在一次任务中读代码、改文件、运行测试、审查差异，再从已有会话继续工作。所有产品运行证据来自 Windows。模型决策由本机确定性服务提供，真实模型调用次数为 0。
 
 ## 对照依据
@@ -104,7 +106,7 @@ args = ["--check"]
 
 ## 验收与剩余范围
 
-含记忆和压缩的 Windows 版本通过了 15 组工作流、12 项安全回归、4 个 Responses 场景和 24 个 Rust 测试。三种模型协议均验证了手动压缩后续聊，Responses 还验证了达到阈值时的自动压缩、摘要中断后恢复，以及重启后用摘要续接。运行使用本地模拟模型。真实模型识别哪些约定值得保存、多轮压缩后能保留多少细节，仍需实测。[本版验收索引](../evals/runs/memory-context-20261209/provenance.json) · [工作流结果](../evals/runs/memory-context-20261209/cli/result.json) · [上一版验收索引](../evals/runs/mainstream-20261209-release/provenance.json)
+含记忆和压缩的 Windows 版本通过了 15 组工作流、12 项安全回归、4 个 Responses 场景和 24 个 Rust 测试。三种模型协议均验证了手动压缩后续聊，Responses 还验证了达到阈值时的自动压缩、摘要中断后恢复，以及重启后用摘要续接。运行使用本地模拟模型。真实模型识别哪些约定值得保存、多轮压缩后能保留多少细节，仍需实测。本版验收索引（`evals/runs/memory-context-20261209/provenance.json`） · 工作流结果（`evals/runs/memory-context-20261209/cli/result.json`） · 上一版验收索引（`evals/runs/mainstream-20261209-release/provenance.json`）
 
 运行 `python scripts/test-mainstream.py --evidence <新目录>` 可以用编译出的产品重跑测试。本地需要 Git、Windows 版 VS Code 和已有 `alpine:latest` 的 Docker，可通过 `--image` 指定其他带有 POSIX Shell 的 Linux 镜像。编辑器测试使用单独的用户数据和扩展目录。
 

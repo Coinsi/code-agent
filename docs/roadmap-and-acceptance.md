@@ -1,6 +1,6 @@
 # 里程碑、开发任务与验收
 
-本文件把[总计划](../PLAN.md)和[功能矩阵](feature-matrix.md)转成可执行工作包。初始任务状态均未开始；现已实施 M0/M1，实际编译、测试、阶段缺口见 [开发记录](implementation-status.md)，未勾选项不代表已经通过。
+本文件把[总计划](../PLAN.md)和[功能矩阵](feature-matrix.md)转成可执行工作包。下文保留立项时的分工与出口标准。当前进度见[逐项验收](verification.md)，构建与发布范围见[开发记录](implementation-status.md)。
 
 ## 1. 阶段与依赖
 

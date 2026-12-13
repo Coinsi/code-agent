@@ -14,6 +14,7 @@ import re
 import tempfile
 
 import build_identity
+import native_evidence
 
 ROOT = Path(__file__).resolve().parents[1]
 DOCS = ROOT / "docs"
@@ -122,10 +123,11 @@ def validate_trials(path, data, expected, name):
     suite = read(file(path.parent, "suite.json"))
     require(suite["wire"] == {"responses": "responses", "messages": "anthropic_messages"}.get(
         name, "chat_completions"), path)
-    if name in {"reasoning","planLocal"}:
+    if name in {"reasoning","planLocal","scopedLocal"}:
         require(suite["public"] and suite["gated"] and suite["repeats"]==3 and
                 suite["extra"]==["--reasoning","on","--reasoning-format","deepseek","--reasoning-budget","768","--n-predict","2048"]
-                and suite.get("llama_plan_direct",False)==(name=="planLocal"),"Check inference options")
+                and suite.get("llama_plan_direct",False)==(name in {"planLocal","scopedLocal"})
+                and suite.get("limit_edits",False)==(name=="scopedLocal"),"Check inference options")
     expected_ids = {(key, repeat + 1) for key in suite["cases"] for repeat in range(suite["repeats"])}
     require(expected == len(expected_ids) == len(data["rows"]) == data["finished"] == data["expected"]
             and not data["pending"], "Incomplete task set")
@@ -156,12 +158,26 @@ def validate_trials(path, data, expected, name):
 
 def validate_extra(name, row):
     platform, relative, title, kind, minimum = row
-    path = file(ROOT if kind == "definition" else RUNS, relative)
+    path = file(ROOT if kind in {"definition", "native-build"} else RUNS, relative)
     require(platform in PLATFORMS, platform)
     fields = {}
     if kind == "definition":
         require(name == "ci" and minimum == 0, title)
         return asset(path, platform, title, kind, 0)
+    if kind == "native-build":
+        proof = read(path)
+        arch = {"winBuild": "windows-x64", "linuxBuild": "linux-x64",
+                "macArm": "macos-arm64", "macIntel": "macos-x64"}[name]
+        require(arch == proof["architecture"] and arch.startswith(platform + "-"), title)
+        checked = native_evidence.validate(proof)
+        screen = file(ROOT, f"docs/images/setup-{arch}.png")
+        require(sha(screen) == proof["desktop"]["sha256"], "Mismatched desktop screenshot " + arch)
+        require(checked >= minimum > 0, title)
+        return asset(path, platform, title, kind, checked, build=proof["build"], commit=proof["commit"],
+                     binary_sha256=proof["binary_sha256"], run=proof["run_url"], assets=proof["assets"],
+                     install_checks=proof["installation"], isolation_checks=sum(map(len, proof["native_cases"].values())),
+                     appcontainer=proof["appcontainer"], update=proof.get("update"), desktop=proof["desktop"],
+                     screenshot=rel(screen))
     if path.suffix == ".txt":
         count = sum(line.startswith("PASS ") for line in path.read_text("utf8").splitlines())
     else:
@@ -172,7 +188,7 @@ def validate_extra(name, row):
                 if re.fullmatch("[a-fA-F0-9]{64}", str(d.get(k, ""))):
                     fields["binary_sha256"] = d[k].lower()
                     break
-        if name in {"local", "responses", "messages", "reasoning", "planLocal"}:
+        if name in {"local", "responses", "messages", "reasoning", "planLocal", "scopedLocal"}:
             fields.update(validate_trials(path, d, minimum, name))
             count = d["finished"]
         elif name == "compact":
@@ -186,6 +202,32 @@ def validate_extra(name, row):
         elif name == "retrieval":
             require(d["complete"] and len(d["speech"]) >= 6 and not d["hosted_model_calls"], title)
             count = len(d["runs"]) + len(d["speech"])
+        elif name == "releaseModel":
+            study, = d["sources"]
+            info = d["sources"][study]
+            metrics = d["metrics"]["codeagent"]
+            index = file(path.parent, "index.json")
+            rows = [r for r in read(index) if r["selected"]]
+            count = d["selected"]
+            cases = set(info["cases"])
+            require(info["clients"] == ["codeagent"] and info["repeats"] == 1 and
+                    len(rows) == count == metrics["valid"] == metrics["attempts"] == len(cases) and
+                    cases == {r["key"] for r in rows} and metrics["passed"] == sum(r["pass"] for r in rows)
+                    and metrics["budget_unknown"] == sum(not r["budget_verified"] for r in rows), title)
+            digest, binary = info["client_sha256"].split()
+            require(binary == "/opt/ref/codeagent" and re.fullmatch("[a-f0-9]{64}", digest)
+                    and read(file(RUNS, study + "/meta.json")) == info, title)
+            for row in rows:
+                require(row["valid"] and row["source"] == study and row["client"] == "codeagent"
+                        and row["repeat"] == 1 and re.fullmatch(r"rep-01/" + re.escape(row["key"])
+                        + r"/codeagent/attempt-\d+", row["dir"]), title)
+                report = file(RUNS, study + "/" + row["dir"] + "/result.json")
+                result = read(report)
+                require(sha(report) == row["sha256"] and all(result[key] == row[key] for key in
+                        ("key", "client", "repeat", "pass", "failed", "changed", "budget_verified"))
+                        and result["assertions"] and row["pass"] == all(result["assertions"].values()), title)
+            fields.update(binary_sha256=digest, index_sha256=sha(index), model_sha256=info["model"],
+                          passed=metrics["passed"], budget_unknown=metrics["budget_unknown"])
         elif name == "reference":
             count = d["selected"]
             require(set(d["metrics"]) == {"codex", "claude", "codeagent"} and
@@ -221,8 +263,15 @@ def validate_extra(name, row):
             count = len(d["gates"])
             require(d["clean"] and d["eligible_for_review"] and d["source_unchanged"]
                     and all(entry["exit"] == 0 for entry in d["gates"].values()), title)
-        elif name == "channel":
+        elif name in {"channel", "upgrade"}:
             count = len(d["events"])
+            require(len(d["packages"])==2 and d["packages"][0]["sha256"]!=d["packages"][1]["sha256"], title)
+            if name=="upgrade":
+                require(d["session_count"]>=1 and "rolled_back_and_read_same_history" in d["events"], title)
+                fields["sessions"]=d["session_count"]
+            else:
+                require(d["feed"]=="loopback",title)
+            fields["binary_sha256"]=d["packages"][1]["sha256"]
         else:
             items = d.get("tests", d.get("checks", []))
             count = len(items)
@@ -241,6 +290,8 @@ def validate_extra(name, row):
                             and all(not x["extensions"] and x["sdk_events"]>0 for x in test["steps"]), title)
                 fields["sdk_versions"]=d["sdk_versions"]
             if name == "gitea":
+                require(sha(ROOT/"scripts/test-gitea.py")==d["test_sha256"]
+                        and len(d["branch_index_checks"])==4 and min(d["branch_index_checks"])>0,title)
                 require(d["read_only_status"]==403 and d["drafts"]==1 and d["ready"]==1
                         and d["disposable"] and d["network"]=="loopback only" and len(set(d["branches"]))==3,title)
                 fields.update(service=d["gitea"],service_sha256=d["gitea_sha256"])
@@ -251,7 +302,9 @@ def validate_extra(name, row):
                               build=archive["manifest"].get("build"))
             if name == "editor":
                 require(read(file(path.parent, "editor-local.json"))["status"] == "completed", title)
-                require(sha(file(path.parent, "codeagent-local-" + d["version"] + ".vsix")) == d["sha256"], title)
+                archive = "codeagent-local-" + d["version"] + ".vsix"
+                require(sha(file(path.parent, archive)) == d["sha256"], title)
+                fields.update(archive=archive, archive_sha256=d["sha256"])
             if name == "mcp":
                 require(len(d["model_cases"]) >= 3 and all(t["passed"] and t["matching_tool_output"]
                         and t["plugin_activated"] for t in d["model_cases"]), title)
@@ -282,6 +335,15 @@ def collect(draft):
     for key, entry in sources["supplementary"].items():
         extras["@" + key] = validate_extra(key, entry)
     for name, item in extras.items():
+        if not draft and item["kind"] == "native-build":
+            if item["platform"] in idx:
+                contract = idx[item["platform"]]
+                require(item["build"] == contract["build"] and item["binary_sha256"] == contract["binary_sha256"],
+                        f"Runner tests and local tests used different executables {name}")
+            require(item["build"]["source_sha256"] == idx["windows"]["build"]["source_sha256"], name)
+        if not draft and name in {"@typed","@editor","@gitea","@upgrade","@channel","@latency","@linuxLatency","@reconnect","@releaseModel"}:
+            require(item.get("binary_sha256")==idx[item["platform"]]["binary_sha256"],
+                    "Test and release binaries differ "+name)
         if not draft and name in {"@inventory", "@inventoryLinux", "@macDependencies","@package", "@packageLinux"}:
             contract=idx[item["platform"]]
             if name=="@macDependencies":
@@ -331,8 +393,8 @@ def collect(draft):
                     evidence.append("Windows 调用 WSL2")
                 if "@native" in tests:
                     evidence.append("Linux 程序在 Ubuntu 中执行")
-            by_os[os_name] = ("有本地证据，范围见记录 " + "、".join(evidence)) if evidence else "未单独验收"
-        row = dict(base, status=status, owner=old["owner"], product_commit=None,
+            by_os[os_name] = ("已实测，范围见记录 " + "、".join(evidence)) if evidence else "未单独验收"
+        row = dict(base, status=status, owner=old["owner"], product_commit=sources["product_commit"],
                    upstream_commit=baseline["upstream_commit"], platform=by_os,
                    evidence_path=[p["path"] for p in matched], evidence_kind=sorted({p["kind"] for p in matched}),
                    current_progress=entry["progress"], known_gap=entry["scope"], source_candidates=candidates)
@@ -353,6 +415,9 @@ def collect(draft):
         index[item["path"]] = item
     doc = {key: baseline[key] for key in ("timezone", "source_matrix", "upstream_repository", "upstream_commit",
                                           "product_commit", "product_commit_note", "status_vocabulary")}
+    require(re.fullmatch("[0-9a-f]{40}",sources["product_commit"]),"Missing source revision")
+    doc.update(product_commit=sources["product_commit"],
+               product_commit_note="包含本次产品全部构建输入的首次 Git 提交。不同平台的打包工作流与专项验收版本另列。")
     stages = {}
     for stage in sorted(by_stage):
         group = [r for r in rows if r["stage"] == stage]
@@ -366,12 +431,22 @@ def collect(draft):
                    "status":"按原矩阵验收条件在列出的范围内判定。部分通过、受限均不计入通过。按项统计不能替代产品质量与版本门槛。",
                    "owner":"工作包仅表示建议归属，未任命个人负责人。",
                    "source_candidates":"路径存在仅便于复核，不能替代行为验证。",
-                   "platform":"有本地证据表示该平台运行了关联场景，不代表整个功能在该平台无条件通过。Linux 为隔离容器或 WSL2 中的 Linux 产品。",
+                   "platform":"已实测表示该平台运行了列出的场景。主要回归在 Windows 本机、Linux 隔离容器或 WSL2 中执行。安装包另有 GitHub 原生构建机的验收记录。",
                    "fixtures":"本地脚本提供可控响应，真实模型另列。OpenAI 和 Anthropic 托管模型未调用。",
                    "evidence_path":"工作区根目录的相对路径。原始证据保留在本地。每份证据的摘要与测试环境见 verification-index.json。",
                    "known_gap":"同时记录未验收部分与已支持能力的边界。不同时间的专项验收可使用不同二进制。"},
                features=rows)
     inputs=build_identity.inputs(ROOT)
+    if not draft:
+        import subprocess
+        revision=sources["product_commit"]
+        tree=subprocess.check_output(["git","ls-tree","-r","-z",revision],cwd=ROOT)
+        hashes={name.decode("utf8"):header.split()[-1].decode("ascii") for header,name in
+                (row.split(b"\t",1) for row in tree.split(b"\0") if row)}
+        for name in inputs:
+            data=file(ROOT,name).read_bytes()
+            oid=hashlib.sha1(f"blob {len(data)}\x00".encode()+data).hexdigest()
+            require(hashes.get(name)==oid,"Product source differs from revision: "+name)
     artifact = {"schema":2, "source_sha256":build_identity.source_sha256(inputs), "inputs":inputs,
                 "baseline_sha256":sha(BASELINE), "as_of":sources["as_of"], "draft":draft, "missing":sorted(missing),
                 "matrix_sha256":sha(MATRIX), "map_sha256":sha(MAP), "source_selection_sha256":sha(SOURCES),
@@ -383,7 +458,7 @@ def markdown(doc, index):
     rows, summary = doc["features"], doc["summary"]
     out = ["# 逐项验收报告" + ("（草稿）" if index["draft"] else ""), "",
            f'{doc["as_of"]} 更新 · [原始验收标准](feature-matrix.md) · [逐项证据](feature-status.json) · [校验摘要](verification-index.json)', "",
-           "范围为 Windows 本机、Linux 隔离容器以及 WSL2。脚本响应、真实本地模型和外部系统分别验收。未使用 OpenAI 或 Anthropic 托管模型，尚无 macOS 运行记录。", "",
+           "本地回归覆盖 Windows、Linux 隔离容器和 WSL2，另在 GitHub 的 Windows、Ubuntu 及两种架构的 macOS 上做原生验收。各平台安装包另见[版本记录](implementation-status.md)。脚本响应、真实本地模型和外部系统分别验收。未使用 OpenAI 或 Anthropic 托管模型。", "",
            "| 优先级 | 通过 | 部分通过 | 受限 | 总计 | 通过比例 |", "| --- | ---: | ---: | ---: | ---: | ---: |"]
     for name, entry in summary["by_release_scope"].items():
         n, total = entry.get("通过", 0), entry["total"]
@@ -392,8 +467,22 @@ def markdown(doc, index):
                 "## 两个平台的本地回归", "",
                 f'本次核对的源码摘要 `{index["source_sha256"]}`，包含 {len(index["inputs"])} 个构建输入。', ""])
     for system, entry in index["contracts"].items():
-        out.append(f'- {PLATFORMS[system]} [{entry["groups"]} 组，{entry["checks"]} 个检查点](../{entry["path"]})，程序指纹 `{entry["binary_sha256"][:16]}`。')
-    out.extend(["", "专项报告可能来自先前构建，按各自时间和程序指纹复核。原始报告、截图与模型输入输出保留在本地，未随源码或程序包公开。", "",
+        out.append(f'- {PLATFORMS[system]} {entry["groups"]} 组，{entry["checks"]} 个检查点，程序指纹 `{entry["binary_sha256"][:16]}`。')
+    native = [v for v in index["extra"].values() if v["kind"] == "native-build"]
+    if native:
+        out += ["", "## GitHub 原生构建", "",
+                "每行对应最终下载包的一个平台。功能列统计命令行回归的检查点。安装、隔离、更新和桌面启动单列。Windows 的默认隔离测试验证未选择后端时拒绝执行，AppContainer 另做实测。", "",
+                "| 架构与运行日志 | 功能 | 安装 | 隔离 | 升级与回退 | 桌面截图 | 核对摘要 |",
+                "| --- | ---: | ---: | --- | --- | --- | --- |"]
+        for row in native:
+            isolation = str(row["isolation_checks"])
+            if row["appcontainer"]:
+                isolation += f' + {row["appcontainer"]} AppContainer'
+            update = "通过" if row.get("update") else "未测"
+            size = f'{row["desktop"]["width"]} × {row["desktop"]["height"]}'
+            out.append(f'| [{row["label"]}]({row["run"]}) | {row["checks"]} | {row["install_checks"]} | '
+                       f'{isolation} | {update} | [{size}](../{row["screenshot"]}) | [JSON](../{row["path"]}) |')
+    out.extend(["", "专项报告可能来自先前构建。各项下方列出测试名称，原始报告和模型输入输出保留在本地。可通过[校验摘要](verification-index.json)查找对应的本地文件名、指纹与检查数。", "",
                 "## 待验收和受限项", ""])
     for row in rows:
         if row["status"] != "通过":
@@ -406,7 +495,8 @@ def markdown(doc, index):
         links = []
         for path in row["evidence_path"]:
             x = index["evidence"][path]
-            links.append(f'[{PLATFORMS[x["platform"]]} · {x["label"]}](../{path})')
+            label=f'{PLATFORMS[x["platform"]]} · {x["label"]}'
+            links.append(label if path.startswith("evals/") else f'[{label}](../{path})')
         out += ["　".join(links), ""]
     return "\n".join(out)
 
