@@ -1,0 +1,35 @@
+name: Windows runner compatibility
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: windows-2025
+    timeout-minutes: 12
+    env:
+      PYTHONUTF8: "1"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: target/optimized/release
+          key: native-v1-windows-x64-${{ hashFiles('Cargo.lock','rust-toolchain.toml','upstream.lock.json','.cargo/config.toml') }}
+          fail-on-cache-miss: true
+      - name: Check a verified reference build in the service environment
+        run: |
+          $bin='target/optimized/release/codeagent.exe'
+          if ((Get-FileHash -LiteralPath $bin).Hash -ne '94c43051a4580416fe0b054b1c2633267e069f57f9fc42557f08e362fa1e21fd') { throw 'Unexpected diagnostic binary' }
+          python -I -B scripts/fixtures/appcontainer/console.py $bin
+      - name: Check a private software OpenGL copy
+        run: |
+          $bin='target/optimized/release/codeagent.exe'
+          if ((Get-FileHash -LiteralPath $bin).Hash -ne '94c43051a4580416fe0b054b1c2633267e069f57f9fc42557f08e362fa1e21fd') { throw 'Unexpected diagnostic binary' }
+          $desktop=./scripts/runner-graphics.ps1 -Binary $bin -Directory runner-only
+          $test=(New-Item -ItemType Directory -Path runner-demo).FullName
+          & $desktop --home "$test/state" -C "$test" desktop --view setup --screenshot "$test/screen.png"
+          if ($LASTEXITCODE -or !(Test-Path -LiteralPath "$test/screen.png")) { throw 'No desktop' }
