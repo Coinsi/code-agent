@@ -1,0 +1,5 @@
+version = 1
+require_approval = true
+allow_network = false
+deny_paths = ["private/**"]
+deny_tools = ["run_command"]

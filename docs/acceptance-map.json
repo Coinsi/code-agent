@@ -1,0 +1,1761 @@
+{
+  "F001": {
+    "status": "通过",
+    "source": [
+      "crates/codeagent-engine/src/lib.rs",
+      "crates/codeagent-engine/src/verification.rs"
+    ],
+    "evidence": [
+      "verification",
+      "loop-tool-loop",
+      "@local",
+      "@first"
+    ],
+    "progress": "实际修改文件，收到失败测试的输出后继续修复。无变化、超时、审批拒绝和预算用尽分别处理。",
+    "scope": "通过针对循环和工具反馈。模型在整套任务中仍会出错。"
+  },
+  "F002": {
+    "status": "通过",
+    "source": [
+      "crates/codeagent-engine/src/live.rs",
+      "crates/codeagent-engine/src/ledger.rs"
+    ],
+    "evidence": [
+      "workbench",
+      "sdk",
+      "providers",
+      "follow-up"
+    ],
+    "progress": "支持逐条增量、工具事件、交互请求 ID、游标与终态回放。实测终态前能看到首段文本。",
+    "scope": "重连须处理缓冲区缺口，原始事件可查本机记录。"
+  },
+  "F003": {
+    "status": "通过",
+    "source": [
+      "crates/codeagent-engine/src/control.rs",
+      "crates/codeagent-engine/src/live/queue.rs"
+    ],
+    "evidence": [
+      "follow-up",
+      "agents",
+      "terminal",
+      "sdk"
+    ],
+    "progress": "区分本轮补充和后续排队。按轮次校验请求，取消传播至任务和命令，终态后拒绝迟到输入。",
+    "scope": "服务重启不会自动重跑待确认的队列。"
+  },
+  "F004": {
+    "status": "通过",
+    "source": [
+      "crates/codeagent-engine/src/ledger/meter.rs",
+      "crates/codeagent-engine/src/agents.rs"
+    ],
+    "evidence": [
+      "meter",
+      "agents",
+      "goals",
+      "@teams"
+    ],
+    "progress": "按响应计量并为并行任务预留和返还预算。缺失单价、缺失用量与零用量分开处理。",
+    "scope": "已发出的模型请求可在收到下一次用量时才触发停止，无法预先保证最终账单。"
+  },
+  "F005": {
+    "status": "部分通过",
+    "source": [
+      "crates/codeagent-engine/src/provider.rs",
+      "crates/codeagent-engine/src/provider/streaming.rs",
+      "scripts/test-typed-providers.py"
+    ],
+    "evidence": [
+      "providers",
+      "loop-tool-loop",
+      "@responses",
+      "@typed"
+    ],
+    "progress": "Responses 文本、函数调用、续接、流式事件、错误和用量已测。本地兼容端点完成真实推理。严格模拟端点按 SDK 类型检验参数，拒绝未知顶层字段。",
+    "scope": "未调用 OpenAI 官方服务。兼容端点不能替代官方鉴权、服务端状态与计费验证。"
+  },
+  "F006": {
+    "status": "部分通过",
+    "source": [
+      "crates/codeagent-engine/src/provider.rs",
+      "crates/codeagent-engine/src/provider/streaming.rs",
+      "scripts/test-typed-providers.py"
+    ],
+    "evidence": [
+      "providers",
+      "@messages",
+      "@typed"
+    ],
+    "progress": "Messages 的工具块、流式交错、异常顺序和结果续接已测。本地推理经 Messages 运行。SDK 类型校验下与两种 OpenAI 格式完成同一修复。",
+    "scope": "未调用 Anthropic 官方服务。实际服务的扩展字段、限流与计费待验收。"
+  },
+  "F007": {
+    "status": "通过",
+    "source": [
+      "crates/codeagent-engine/src/provider.rs",
+      "crates/codeagent-engine/src/local_model.rs"
+    ],
+    "evidence": [
+      "providers",
+      "@local",
+      "@offline",
+      "@first"
+    ],
+    "progress": "Chat Completions 接入本机 llama-server，用真实 GGUF 完成编辑、检查和跨进程续接。",
+    "scope": "仅声明文档中的协议子集。多模态与推理预算取决于模型模板。"
+  },
+  "F008": {
+    "status": "通过",
+    "source": [
+      "crates/codeagent-engine/src/sessions.rs",
+      "crates/codeagent-engine/src/provider.rs",
+      "crates/codeagent-engine/src/workspace.rs"
+    ],
+    "evidence": [
+      "basic",
+      "portable",
+      "providers",
+      "@vision"
+    ],
+    "progress": "校验图片来源、大小、媒体类型和模型能力。多轮恢复及压缩后仍检查，实测本机视觉模型读取三张随机编号图片。",
+    "scope": "视觉投影文件须与模型匹配。"
+  },
+  "F009": {
+    "status": "通过",
+    "source": [
+      "crates/codeagent-engine/src/schema.rs",
+      "crates/codeagent-engine/src/lib.rs"
+    ],
+    "evidence": [
+      "context",
+      "providers",
+      "tools"
+    ],
+    "progress": "校验受支持的 JSON Schema 子集，拒绝非法规则、越界参数和不符合结构的输出。",
+    "scope": "不支持的关键字会报错。未实现任意 JSON Schema 方言。"
+  },
+  "F010": {
+    "status": "通过",
+    "source": [
+      "crates/codeagent-engine/src/provider.rs",
+      "crates/codeagent-engine/src/provider/streaming.rs"
+    ],
+    "evidence": [
+      "providers",
+      "faults",
+      "verification"
+    ],
+    "progress": "按认证、限流、服务错误、断流区分失败。在允许范围有限重试，已开始的写操作与结果不明的命令不会盲目重放。",
+    "scope": "不能控制第三方服务内部重试。"
+  },
+  "F011": {
+    "status": "通过",
+    "source": [
+      "crates/codeagent-engine/src/control.rs",
+      "crates/codeagent-engine/src/sessions.rs"
+    ],
+    "evidence": [
+      "providers",
+      "browsing",
+      "basic"
+    ],
+    "progress": "恢复、派生和压缩校验模型与端点身份。身份缺失、变化或图片不兼容时停止续接。",
+    "scope": "跨协议仅支持显式导入经过检查的文本及附件，不迁移供应商私有会话。"
+  },
+  "F012": {
+    "status": "通过",
+    "source": [
+      "crates/codeagent-engine/src/control.rs",
+      "crates/codeagent-engine/src/provider.rs",
+      "crates/codeagent-engine/src/ledger/meter.rs"
+    ],
+    "evidence": [
+      "providers",
+      "meter",
+      "agents",
+      "compat"
+    ],
+    "progress": "角色模型与显式备用模型的选择、路由记录及费用归属均通过本地验证。",
+    "scope": "仅允许已配置的路由，不自动切换到其他账号。"
+  },
+  "F013": {
+    "status": "通过",
+    "source": [
+      "crates/codeagent-engine/src/workspace/walk.rs",
+      "crates/codeagent-engine/src/workspace.rs"
+    ],
+    "evidence": [
+      "workspace",
+      "paths"
+    ],
+    "progress": "按嵌套 ignore 规则、用户优先级、隐藏文件和目录范围列举并翻页，大目录遍历设有上限。",
+    "scope": "超出目录或规则预算会提示限制。"
+  },
+  "F014": {
+    "status": "通过",
+    "source": [
+      "crates/codeagent-engine/src/workspace.rs",
+      "crates/codeagent-engine/src/workspace/checked.rs"
+    ],
+    "evidence": [
+      "workspace",
+      "context"
+    ],
+    "progress": "按范围显示行号，处理 UTF-8、UTF-16、BOM、长行与多字节边界。已测超长文件和无效编码。",
+    "scope": "二进制和超上限正文不作为可编辑文本。"
+  },
+  "F015": {
+    "status": "通过",
+    "source": [
+      "crates/codeagent-engine/src/workspace.rs",
+      "crates/codeagent-engine/src/search.rs"
+    ],
+    "evidence": [
+      "workspace",
+      "compat"
+    ],
+    "progress": "支持正则、字面量和多行搜索，提供位置与匹配上下文，处理无效表达式。",
+    "scope": "遵守项目和用户的可见范围。"
+  },
+  "F016": {
+    "status": "通过",
+    "source": [
+      "crates/codeagent-engine/src/changes.rs",
+      "crates/codeagent-engine/src/changes/patch.rs",
+      "crates/codeagent-engine/src/changes/install.rs"
+    ],
+    "evidence": [
+      "patch",
+      "workbench",
+      "context",
+      "paths"
+    ],
+    "progress": "将补丁和批量编辑绑定内容版本、审批和检查点。拒绝有歧义的匹配，区分预检与实际写入。",
+    "scope": "多文件无全局文件系统事务，部分失败依赖逐文件记录及受保护回退。"
+  },
+  "F017": {
+    "status": "通过",
+    "source": [
+      "crates/codeagent-engine/src/changes.rs",
+      "crates/codeagent-engine/src/changes/install.rs"
+    ],
+    "evidence": [
+      "patch",
+      "paths",
+      "workspace",
+      "basic"
+    ],
+    "progress": "验证新建、删除、移动、替换与版本回退。处理并发修改、路径别名和受保护文件。",
+    "scope": "不跨文件系统强制覆盖。"
+  },
+  "F018": {
+    "status": "通过",
+    "source": [
+      "crates/codeagent-engine/src/executions.rs",
+      "crates/codeagent-engine/src/native.rs"
+    ],
+    "evidence": [
+      "process",
+      "appcontainer",
+      "wsl",
+      "@native"
+    ],
+    "progress": "参数向量执行、工作目录、环境、标准输入、分离的输出和退出码经过实测。",
+    "scope": "直接执行主机程序需要可信权限，Shell 和 argv 入口语义不同。"
+  },
+  "F019": {
+    "status": "通过",
+    "source": [
+      "crates/codeagent-engine/src/terminals.rs",
+      "crates/codeagent-engine/src/terminals/unix.rs",
+      "crates/codeagent-engine/src/terminals/windows.rs"
+    ],
+    "evidence": [
+      "terminal",
+      "workbench"
+    ],
+    "progress": "Windows ConPTY 和 Linux PTY 上完成交互输入、窗口调整、超时、退出和终止。",
+    "scope": "会话关闭后不能重连已销毁的 PTY。"
+  },
+  "F020": {
+    "status": "通过",
+    "source": [
+      "crates/codeagent-engine/src/executions.rs",
+      "crates/codeagent-engine/src/executions/watch.rs",
+      "crates/codeagent-engine/src/terminals.rs"
+    ],
+    "evidence": [
+      "process",
+      "terminal",
+      "faults"
+    ],
+    "progress": "后台监督、等待、终止、自然退出和父进程异常结束均测过。已失联记录不按旧 PID 杀进程。",
+    "scope": "主机强制断电后只能核对历史，不能恢复进程内存。"
+  },
+  "F021": {
+    "status": "通过",
+    "source": [
+      "crates/codeagent-engine/src/artifacts.rs",
+      "crates/codeagent-engine/src/executions.rs",
+      "crates/codeagent-engine/src/terminals.rs"
+    ],
+    "evidence": [
+      "process",
+      "artifacts",
+      "terminal"
+    ],
+    "progress": "受限预览与原始输出文件分开。并发排空两路输出，按字节范围读回，完整性有校验。",
+    "scope": "磁盘与输出限额仍然适用。"
+  },
+  "F022": {
+    "status": "通过",
+    "source": [
+      "crates/codeagent-engine/src/git_ops.rs",
+      "crates/codeagent-engine/src/review.rs",
+      "crates/codeagent-engine/src/session_ops.rs"
+    ],
+    "evidence": [
+      "basic",
+      "compat",
+      "comparison",
+      "workbench"
+    ],
+    "progress": "读取工作树差异、提交、历史和行归属。比较暂存区、工作树和指定提交，保留用户已有修改。",
+    "scope": "仅支持 Git 本地可读取的历史。"
+  },
+  "F023": {
+    "status": "通过",
+    "source": [
+      "crates/codeagent-engine/src/git_ops.rs",
+      "crates/codeagent-engine/src/git_ops/sync.rs",
+      "crates/codeagent-engine/src/git_ops/pulls.rs",
+      "crates/codeagent-engine/src/git_ops/journal.rs"
+    ],
+    "evidence": [
+      "worktrees",
+      "sync",
+      "pulls",
+      "git-recovery",
+      "@gitea"
+    ],
+    "progress": "独立分支、提交、冲突处理和合并复测实测通过。断网环境中运行独立 Gitea 服务，核对私有仓库、显式批准创建草稿、只读权限拒绝、去重和结果复查。",
+    "scope": "GitHub.com 仅用回环接口验收。工具不会自动推送分支，组织权限和分支保护需在目标服务复核。"
+  },
+  "F024": {
+    "status": "通过",
+    "source": [
+      "crates/codeagent-engine/src/executions.rs",
+      "crates/codeagent-engine/src/verification.rs"
+    ],
+    "evidence": [
+      "process",
+      "verification",
+      "worktrees"
+    ],
+    "progress": "命名检查分开记录测试、构建与 lint 的调用、退出、失败证据及跳过状态，支持显式可重复检查。",
+    "scope": "只运行可信目录已授权的程序。"
+  },
+  "F025": {
+    "status": "通过",
+    "source": [
+      "crates/codeagent-engine/src/web.rs",
+      "crates/codeagent-engine/src/ledger.rs"
+    ],
+    "evidence": [
+      "web",
+      "policy"
+    ],
+    "progress": "搜索和读取有独立设置。同源跳转、总超时、正文限额、权限变化、取消和逐条来源在回环服务与浏览器实测。",
+    "scope": "没有向公网搜索引擎发送查询。"
+  },
+  "F026": {
+    "status": "通过",
+    "source": [
+      "crates/codeagent-engine/src/workspace.rs",
+      "crates/codeagent-engine/src/artifacts.rs",
+      "crates/codeagent-engine/src/workbench.rs"
+    ],
+    "evidence": [
+      "workbench",
+      "portable",
+      "basic",
+      "@vision"
+    ],
+    "progress": "展示受权限约束的图片和附件，校验签名、大小和类型，处理不兼容模型、错误格式及失效资源。",
+    "scope": "图像支持受解码器和模型能力限制。"
+  },
+  "F027": {
+    "status": "通过",
+    "source": [
+      "crates/codeagent-engine/src/language.rs"
+    ],
+    "evidence": [
+      "roadmap",
+      "@language"
+    ],
+    "progress": "TypeScript 与 Python 使用真实语言服务器。定义、引用、符号、诊断、修改后刷新和服务异常有独立检查。",
+    "scope": "需要用户授权的可执行文件及项目依赖，编辑入口不接收服务器主动改写。"
+  },
+  "F028": {
+    "status": "通过",
+    "source": [
+      "crates/codeagent-engine/src/lib.rs",
+      "crates/codeagent-engine/src/workflow.rs",
+      "crates/codeagent-engine/src/mcp_http.rs"
+    ],
+    "evidence": [
+      "workflow",
+      "mcp",
+      "agents",
+      "context",
+      "patch"
+    ],
+    "progress": "工具动态发现及参数校验、受限并行读取、写入串行、未知工具和失效目录均有检查。",
+    "scope": "仅声明支持的 schema 子集和明确允许并行的只读操作。"
+  },
+  "F029": {
+    "status": "通过",
+    "source": [
+      "crates/codeagent-engine/src/sessions.rs",
+      "crates/codeagent-engine/src/session_ops/pages.rs",
+      "crates/codeagent-engine/src/recovery.rs"
+    ],
+    "evidence": [
+      "recovery",
+      "browsing",
+      "workbench",
+      "@offline"
+    ],
+    "progress": "以会话历史为权威，按需重建列表和分页显示。真实重启后继续操作，损坏记录需确认修复。",
+    "scope": "临时前端状态和断开的终端不属于持久化历史。"
+  },
+  "F030": {
+    "status": "通过",
+    "source": [
+      "crates/codeagent-engine/src/session_ops.rs",
+      "crates/codeagent-engine/src/session_ops/pages.rs"
+    ],
+    "evidence": [
+      "browsing",
+      "editor",
+      "basic",
+      "tui"
+    ],
+    "progress": "超过 200 个会话的分页查找、重命名、归档和恢复可用。桌面、手机与终端验证历史定位。",
+    "scope": "早期大段记录按需加载。"
+  },
+  "F031": {
+    "status": "通过",
+    "source": [
+      "crates/codeagent-engine/src/sessions.rs",
+      "crates/codeagent-engine/src/control.rs"
+    ],
+    "evidence": [
+      "basic",
+      "recovery",
+      "follow-up",
+      "sdk",
+      "@offline",
+      "@first"
+    ],
+    "progress": "实测中断后恢复同一线程、约束和工具结果。模型身份和待核对的外部动作都会在恢复前检查。",
+    "scope": "不自动重放未确认写入和未完成的服务进程。"
+  },
+  "F032": {
+    "status": "通过",
+    "source": [
+      "crates/codeagent-engine/src/sessions.rs",
+      "crates/codeagent-engine/src/session_ops/pages.rs"
+    ],
+    "evidence": [
+      "browsing",
+      "recovery",
+      "brief",
+      "memory-lifecycle"
+    ],
+    "progress": "从指定已完成轮次派生，保留父子关系与目标快照，跨页恢复不包含分叉以后的消息。",
+    "scope": "只能在有效的历史边界分叉。"
+  },
+  "F033": {
+    "status": "通过",
+    "source": [
+      "crates/codeagent-engine/src/provider/projection.rs",
+      "crates/codeagent-engine/src/brief.rs",
+      "crates/codeagent-engine/src/window.rs"
+    ],
+    "evidence": [
+      "brief",
+      "context",
+      "memory-lifecycle",
+      "@compact"
+    ],
+    "progress": "自动与手动压缩、目标和原文固定、最近证据、原历史回看均有检查。真实模型完成四种连续压缩场景。",
+    "scope": "自由文本摘要仍可能遗漏细节，需要逐字保留的信息可固定。压缩不会抹除历史。"
+  },
+  "F034": {
+    "status": "通过",
+    "source": [
+      "crates/codeagent-engine/src/changes.rs",
+      "crates/codeagent-engine/src/changes/install.rs"
+    ],
+    "evidence": [
+      "patch",
+      "workbench",
+      "workspace"
+    ],
+    "progress": "逐项展示差异和撤回确认。反向写入前核对目标版本，冲突时停止。",
+    "scope": "仅限有检查点的版本化操作，不能撤回已执行的任意命令。"
+  },
+  "F035": {
+    "status": "通过",
+    "source": [
+      "crates/codeagent-engine/src/ledger.rs",
+      "crates/codeagent-engine/src/recovery.rs"
+    ],
+    "evidence": [
+      "faults",
+      "recovery",
+      "@disk"
+    ],
+    "progress": "在钩子调用和实际落盘后强制停止，重启标为待确认。核对回执、重复调用与磁盘写满经过验证。",
+    "scope": "无法凭空确定外部系统的最终状态。"
+  },
+  "F036": {
+    "status": "通过",
+    "source": [
+      "crates/codeagent-engine/src/live.rs",
+      "crates/codeagent-engine/src/ledger.rs"
+    ],
+    "evidence": [
+      "sdk",
+      "meter",
+      "faults",
+      "follow-up",
+      "@soak"
+    ],
+    "progress": "按事件 ID 去重，使用有序游标回放和终态记录。包含重复与乱序事件、长时间运行测试。",
+    "scope": "发现缺口时需要重新取快照，无法从已丢失的外部服务补齐事件。"
+  },
+  "F037": {
+    "status": "通过",
+    "source": [
+      "crates/codeagent-engine/src/recovery.rs",
+      "crates/codeagent-engine/src/recovery/portable.rs"
+    ],
+    "evidence": [
+      "portable",
+      "recovery"
+    ],
+    "progress": "支持带校验的版本化会话包、附件显式导出、脱敏预览和独立诊断包。拒绝损坏和未知字段。",
+    "scope": "导入默认是非执行文本，不恢复原工具权限。"
+  },
+  "F038": {
+    "status": "通过",
+    "source": [
+      "crates/codeagent-engine/src/recovery.rs",
+      "crates/codeagent-engine/src/memory.rs",
+      "crates/codeagent-engine/src/memory/backups.rs"
+    ],
+    "evidence": [
+      "recovery",
+      "memory",
+      "@upstream",
+      "@disk",
+      "migration",
+      "@migrationDisk"
+    ],
+    "progress": "项目记忆可先预览和备份，再执行升级。实测中断、磁盘满、备份损坏、内容已变化、恢复和逐字节回退，会话另有快照与跨版本读取验证。",
+    "scope": "恢复仅支持明确的数据类型和状态。不会自动覆盖已有新记忆，项目源码仍由版本控制或另行备份保护。"
+  },
+  "F039": {
+    "status": "通过",
+    "source": [
+      "crates/codeagent-engine/src/artifacts.rs"
+    ],
+    "evidence": [
+      "artifacts",
+      "process",
+      "terminal"
+    ],
+    "progress": "哈希去重、类型与长度校验、范围读取、固定、保留期和受引用文件的清理保护均有测试。",
+    "scope": "原始输出属于私有数据，下载前仍需核对敏感信息。"
+  },
+  "F040": {
+    "status": "通过",
+    "source": [
+      "crates/codeagent-engine/src/local_state/checkout.rs",
+      "crates/codeagent-engine/src/live.rs"
+    ],
+    "evidence": [
+      "leases",
+      "workbench",
+      "agents",
+      "shared"
+    ],
+    "progress": "同一检出目录与子路径跨数据目录互斥，读任务和不同项目可并行。审批和取消按会话隔离。",
+    "scope": "仅协调参与该机制的本机进程，不能阻止外部编辑器写入。"
+  },
+  "F041": {
+    "status": "通过",
+    "source": [
+      "crates/codeagent-config/src/lib.rs",
+      "crates/codeagent-config/src/policy.rs"
+    ],
+    "evidence": [
+      "cli",
+      "policy",
+      "audit",
+      "@machine"
+    ],
+    "progress": "用户、系统、项目和配置档共同决定权限。项目不能提权，配置与界面可查看实际生效的来源和调整。",
+    "scope": "机器策略须由部署方维护，管理员保护不在应用控制范围内。"
+  },
+  "F042": {
+    "status": "通过",
+    "source": [
+      "crates/codeagent-config/src/policy.rs",
+      "crates/codeagent-engine/src/permissions.rs",
+      "crates/codeagent-engine/src/edit_scope.rs"
+    ],
+    "evidence": [
+      "policy",
+      "agents",
+      "goals",
+      "web",
+      "workbench",
+      "verification"
+    ],
+    "progress": "文件、工具和来源在入口与调用前校验。可为一轮指定允许修改的文件，越界改动、批量混写与跨界改名整次拒绝，支持审批和单独选择验收程序。",
+    "scope": "允许主机执行的可信程序本身具有用户权限，不属于文件工具隔离范围。"
+  },
+  "F043": {
+    "status": "通过",
+    "source": [
+      "crates/codeagent-engine/src/permissions.rs",
+      "crates/codeagent-engine/src/live.rs"
+    ],
+    "evidence": [
+      "workbench",
+      "patch",
+      "workflow",
+      "follow-up",
+      "goals"
+    ],
+    "progress": "审批关联操作、参数、目录、工具、目标版本及一次性请求，配置改变、过期、重复答复均拒绝。",
+    "scope": "修改提案后须重新核对。"
+  },
+  "F044": {
+    "status": "通过",
+    "source": [
+      "crates/codeagent-engine/src/lib.rs",
+      "crates/codeagent-engine/src/control.rs"
+    ],
+    "evidence": [
+      "basic",
+      "patch",
+      "brief",
+      "agents"
+    ],
+    "progress": "只读计划和审阅模式下尝试写入会失败，任务计划可独立记录进度。",
+    "scope": "计划标记完成不能证明文件通过检查。"
+  },
+  "F045": {
+    "status": "通过",
+    "source": [
+      "crates/codeagent-engine/src/native.rs",
+      "crates/codeagent-engine/src/container.rs",
+      "crates/codeagent-engine/src/isolation.rs"
+    ],
+    "evidence": [
+      "appcontainer",
+      "wsl",
+      "safety",
+      "tools",
+      "@native"
+    ],
+    "progress": "命令行和网页分别展示配置与现场探测结果。实测 Linux bubblewrap、Windows AppContainer、WSL2 和 Docker 的命令访问范围，要求隔离时后端不可用会报错。",
+    "scope": "探测只覆盖列出的后端和观测项。AppContainer 使用只读副本，Docker 探测不启动任意镜像。macOS 尚未实测。"
+  },
+  "F046": {
+    "status": "通过",
+    "source": [
+      "crates/codeagent-engine/src/native.rs",
+      "crates/codeagent-engine/src/native/windows.rs",
+      "crates/codeagent-engine/src/executions.rs"
+    ],
+    "evidence": [
+      "appcontainer",
+      "wsl",
+      "process",
+      "terminal"
+    ],
+    "progress": "实测中文路径、转义、后代回收、权限不足拒绝与命令启动后的取消。WSL2 使用指定发行版，应用容器在离线副本上工作。",
+    "scope": "Windows 仅声明已测的 AppContainer 和 WSL2 配置，不默认启用主机命令。"
+  },
+  "F047": {
+    "status": "通过",
+    "source": [
+      "crates/codeagent-engine/src/native.rs",
+      "crates/codeagent-engine/src/executions/watch.rs"
+    ],
+    "evidence": [
+      "@native"
+    ],
+    "progress": "实际 Linux 二进制在 WSL2 Ubuntu 使用 bubblewrap，通过工作区写入、禁止越界、网络限制与失败路径检查。",
+    "scope": "环境为 WSL2 的 Linux 内核及容器，不覆盖所有原生发行版、内核配置或硬件。"
+  },
+  "F048": {
+    "status": "受限",
+    "source": [
+      "crates/codeagent-engine/src/native.rs"
+    ],
+    "evidence": [
+      "@ci"
+    ],
+    "progress": "已提供 macOS 后端、平台测试和 CI 任务定义。",
+    "scope": "缺少可用的 macOS 实机或已执行的 runner，无法验证构建、沙箱、交互和安装。"
+  },
+  "F049": {
+    "status": "通过",
+    "source": [
+      "crates/codeagent-engine/src/workspace/checked.rs",
+      "crates/codeagent-engine/src/changes/install.rs"
+    ],
+    "evidence": [
+      "paths",
+      "patch",
+      "workspace"
+    ],
+    "progress": "在 Windows 和 Linux 对静态链接、硬链接、路径别名、并发重定向和撤回执行测试，覆盖 UNC、ADS 和 junction。",
+    "scope": "竞态压力测试不能证明所有外部进程调度都安全，不支持任意文件系统的原子比较替换。"
+  },
+  "F050": {
+    "status": "通过",
+    "source": [
+      "crates/codeagent-engine/src/permissions.rs",
+      "crates/codeagent-engine/src/executions.rs",
+      "crates/codeagent-engine/src/mcp_auth.rs",
+      "crates/codeagent-config/src/lib.rs"
+    ],
+    "evidence": [
+      "safety",
+      "mcp",
+      "process",
+      "audit",
+      "portable",
+      "scopes"
+    ],
+    "progress": "用合成凭据检查模型连接、诊断、导出、构建脚本、孙进程、工具前后钩子和两类 MCP 进程。拒绝借用 PATH 等运行变量名。",
+    "scope": "验证了进程环境和授权范围。同一系统用户的文件、内存以及模型主动复述内容需另作防护。"
+  },
+  "F051": {
+    "status": "通过",
+    "source": [
+      "crates/codeagent-engine/src/lib.rs",
+      "crates/codeagent-engine/src/permissions.rs"
+    ],
+    "evidence": [
+      "safety",
+      "loop-strict-approval",
+      "goals",
+      "process",
+      "server"
+    ],
+    "progress": "非交互严格模式在写入或启动程序前返回审批状态，不能等候不存在的用户。",
+    "scope": "无人值守写入还需独立授权。"
+  },
+  "F052": {
+    "status": "通过",
+    "source": [
+      "crates/codeagent-engine/src/web.rs",
+      "crates/codeagent-engine/src/terminals/plain.rs",
+      "crates/codeagent-engine/src/context.rs"
+    ],
+    "evidence": [
+      "web",
+      "terminal",
+      "apps",
+      "context"
+    ],
+    "progress": "正文作为工具数据进入上下文，跳转重新授权。过滤跨块终端控制字符，嵌入资源与父窗口隔离。",
+    "scope": "不保证模型永远忽略恶意文档内容，最终动作仍经过权限检查。"
+  },
+  "F053": {
+    "status": "通过",
+    "source": [
+      "crates/codeagent-engine/src/context.rs"
+    ],
+    "evidence": [
+      "context",
+      "patch"
+    ],
+    "progress": "目录覆盖、父级合并、通配范围、读取与写入目的地检查，以及新指令触发后的重新决策均有测试。",
+    "scope": "同批模型提出的其他操作不能代替重新确认。"
+  },
+  "F054": {
+    "status": "通过",
+    "source": [
+      "crates/codeagent-engine/src/context.rs",
+      "crates/codeagent-config/src/lib.rs"
+    ],
+    "evidence": [
+      "context"
+    ],
+    "progress": "兼容 CLAUDE.md、Cursor 和 Copilot 项目规则，分别受开关、目录与优先级控制。",
+    "scope": "仅支持已列出的项目规则语法。"
+  },
+  "F055": {
+    "status": "通过",
+    "source": [
+      "crates/codeagent-engine/src/context.rs",
+      "crates/codeagent-engine/src/review/compare.rs"
+    ],
+    "evidence": [
+      "context",
+      "comparison",
+      "sdk",
+      "workbench",
+      "@editor"
+    ],
+    "progress": "按版本绑定文件、选区、行号、Git 差异和编辑器诊断。变更后会拒绝过期提交。",
+    "scope": "诊断质量来自实际语言服务器。"
+  },
+  "F056": {
+    "status": "通过",
+    "source": [
+      "crates/codeagent-engine/src/context.rs",
+      "crates/codeagent-engine/src/provider/projection.rs",
+      "crates/codeagent-engine/src/window.rs"
+    ],
+    "evidence": [
+      "context",
+      "brief",
+      "@compact"
+    ],
+    "progress": "按预算加载规则、选中内容与工具资源，分片避免多字节丢失，压缩后重新附加固定约束。",
+    "scope": "超长历史和超大文件按限制分段。"
+  },
+  "F057": {
+    "status": "通过",
+    "source": [
+      "crates/codeagent-engine/src/context.rs",
+      "crates/codeagent-engine/src/skill_match.rs",
+      "crates/codeagent-engine/src/ledger.rs"
+    ],
+    "evidence": [
+      "context",
+      "skills",
+      "catalog",
+      "@mcp"
+    ],
+    "progress": "记录规则与技能加载的来源、内容指纹、选择顺序和事件时间，扩展绑定能定位到版本。",
+    "scope": "审计记录默认不输出全部私密正文。"
+  },
+  "F058": {
+    "status": "通过",
+    "source": [
+      "crates/codeagent-engine/src/context.rs",
+      "crates/codeagent-engine/src/skill_match.rs"
+    ],
+    "evidence": [
+      "skills",
+      "context",
+      "plugins"
+    ],
+    "progress": "读取技能说明、基础 frontmatter 和相对资源。实测调用策略、缺参、非法引用与真实技能目录。",
+    "scope": "不执行技能自带的任意脚本。"
+  },
+  "F059": {
+    "status": "通过",
+    "source": [
+      "crates/codeagent-engine/src/skill_match.rs"
+    ],
+    "evidence": [
+      "skills",
+      "context"
+    ],
+    "progress": "显式指定、近似匹配、否定句、歧义和缺参分别处理。支持中文和英文的离线激活预览。",
+    "scope": "自动选择默认关闭，有限样本不能保证所有自然语言触发准确。"
+  },
+  "F060": {
+    "status": "通过",
+    "source": [
+      "crates/codeagent-engine/src/context.rs"
+    ],
+    "evidence": [
+      "context",
+      "skills",
+      "plugins"
+    ],
+    "progress": "先索引后按需读取技能与引用资料，限制目录、大小与版本，验证超长正文完整性。",
+    "scope": "仅访问已批准技能范围内的文件。"
+  },
+  "F061": {
+    "status": "通过",
+    "source": [
+      "crates/codeagent-engine/src/skill_match.rs",
+      "crates/codeagent-engine/src/packs.rs"
+    ],
+    "evidence": [
+      "skills",
+      "plugins",
+      "tui"
+    ],
+    "progress": "支持命名空间斜杠调用、参数替换和终端命令，重复展开、越权调用和非法参数会被拦截。",
+    "scope": "仅执行已声明模板语义，不展开 Shell。"
+  },
+  "F062": {
+    "status": "通过",
+    "source": [
+      "crates/codeagent-engine/src/memory.rs",
+      "crates/codeagent-engine/src/memory/history.rs"
+    ],
+    "evidence": [
+      "memory",
+      "memory-lifecycle",
+      "workbench",
+      "@semantic"
+    ],
+    "progress": "可查询、修改、固定、忘记和停用项目记忆。检查来源变化、跨会话隔离、派生和压缩后的失效。",
+    "scope": "删除阻止后续注入，不会改写过去的对话或模型已复述的内容。"
+  },
+  "F063": {
+    "status": "通过",
+    "source": [
+      "crates/codeagent-engine/src/search.rs",
+      "crates/codeagent-engine/src/workspace/walk.rs",
+      "crates/codeagent-engine/src/inference.rs"
+    ],
+    "evidence": [
+      "workspace",
+      "memory",
+      "@models",
+      "@retrieval"
+    ],
+    "progress": "支持精确搜索、中文片段与标识符匹配。按文件摘要重查，删除或修改后不会继续提供旧引用。",
+    "scope": "语义搜索需显式选择本机模型。检索结果不是完整代码理解的证明。"
+  },
+  "F064": {
+    "status": "通过",
+    "source": [
+      "crates/codeagent-engine/src/skill_match.rs",
+      "crates/codeagent-engine/src/packs.rs"
+    ],
+    "evidence": [
+      "skills",
+      "plugins",
+      "@mcp"
+    ],
+    "progress": "完整技能包独立加载，覆盖误触发、负例与资源读取。真实文件系统 MCP 的业务回执由本机模型取回。",
+    "scope": "样本限于已记录包和场景。"
+  },
+  "F065": {
+    "status": "通过",
+    "source": [
+      "crates/codeagent-engine/src/mcp_http.rs",
+      "crates/codeagent-engine/src/executions.rs"
+    ],
+    "evidence": [
+      "mcp",
+      "plugins",
+      "@mcp"
+    ],
+    "progress": "独立管理 stdio 进程、协议流与错误流，验证初始化、取消、超时、重新连接和真实服务器读写边界。",
+    "scope": "外部服务器必须单独授权。"
+  },
+  "F066": {
+    "status": "通过",
+    "source": [
+      "crates/codeagent-engine/src/mcp_http.rs"
+    ],
+    "evidence": [
+      "compat",
+      "mcp",
+      "@mcp"
+    ],
+    "progress": "Streamable HTTP 分开验证 2025 会话头与 2026 元数据协商。真实文件服务器另测两版 stdio。",
+    "scope": "HTTP 使用本地协议服务，不能推断任意托管服务兼容。"
+  },
+  "F067": {
+    "status": "通过",
+    "source": [
+      "crates/codeagent-engine/src/mcp_http.rs",
+      "crates/codeagent-engine/src/packs.rs"
+    ],
+    "evidence": [
+      "mcp",
+      "plugins",
+      "catalog",
+      "@mcp"
+    ],
+    "progress": "分页、能力变化通知、重连刷新、工具允许列表和插件命名空间均有实测。",
+    "scope": "调用前仍会重新校验绑定。"
+  },
+  "F068": {
+    "status": "通过",
+    "source": [
+      "crates/codeagent-engine/src/mcp_http.rs"
+    ],
+    "evidence": [
+      "compat",
+      "mcp",
+      "apps"
+    ],
+    "progress": "列出资源和模板、读取、展开提示参数并检查能力。未授权资源不可显示。",
+    "scope": "不把资源内容自动视为高优先级指令。"
+  },
+  "F069": {
+    "status": "通过",
+    "source": [
+      "crates/codeagent-engine/src/mcp_auth.rs",
+      "crates/codeagent-engine/src/mcp_http.rs"
+    ],
+    "evidence": [
+      "mcp",
+      "@mcp"
+    ],
+    "progress": "本地授权服务实测 PKCE、资源绑定、取消、过期刷新、重新连接、注销以及错误 state。",
+    "scope": "未使用第三方真实用户令牌。"
+  },
+  "F070": {
+    "status": "通过",
+    "source": [
+      "crates/codeagent-engine/src/mcp_http.rs",
+      "crates/codeagent-engine/src/mcp_http/interaction.rs"
+    ],
+    "evidence": [
+      "mcp",
+      "server",
+      "compat"
+    ],
+    "progress": "进度关联调用令牌，支持工具中断、超时通知和迟到结果隔离。",
+    "scope": "外部服务是否及时终止其内部操作需由该服务确认。"
+  },
+  "F071": {
+    "status": "通过",
+    "source": [
+      "crates/codeagent-engine/src/mcp_http/interaction.rs",
+      "crates/codeagent-engine/src/mcp_http.rs"
+    ],
+    "evidence": [
+      "mcp",
+      "compat"
+    ],
+    "progress": "按版本和能力开关协商表单、文本采样与任务，采样请求和结果分别确认，拒绝敏感字段。",
+    "scope": "只实现明确列出的扩展子集。"
+  },
+  "F072": {
+    "status": "通过",
+    "source": [
+      "crates/codeagent-engine/src/mcp_http.rs"
+    ],
+    "evidence": [
+      "compat",
+      "roadmap"
+    ],
+    "progress": "显式旧式 HTTP 加 SSE 传输经过单独夹具，验证同源认证、工具列表和跨来源拒绝。",
+    "scope": "不默认回退到旧协议，外部旧服务仍需单独联调。"
+  },
+  "F073": {
+    "status": "通过",
+    "source": [
+      "crates/codeagent-engine/src/lib.rs",
+      "crates/codeagent-engine/src/permissions.rs",
+      "crates/codeagent-engine/src/packs.rs"
+    ],
+    "evidence": [
+      "catalog",
+      "plugins",
+      "policy"
+    ],
+    "progress": "对会话开始和结束、轮次开始和结束、工具前后六种事件检查结构、次数、错误和阻断。",
+    "scope": "仅支持文档中的本地事件集。"
+  },
+  "F074": {
+    "status": "通过",
+    "source": [
+      "crates/codeagent-engine/src/permissions.rs",
+      "crates/codeagent-engine/src/lib.rs"
+    ],
+    "evidence": [
+      "policy",
+      "catalog",
+      "faults"
+    ],
+    "progress": "钩子修改参数后再次校验权限和审批。限制输入输出、超时、递归与重复副作用。",
+    "scope": "受信钩子是主机程序。"
+  },
+  "F075": {
+    "status": "通过",
+    "source": [
+      "crates/codeagent-engine/src/packs.rs",
+      "crates/codeagent-engine/src/packs/sources.rs"
+    ],
+    "evidence": [
+      "plugins",
+      "catalog",
+      "skills",
+      "@mcp"
+    ],
+    "progress": "同包提供命名空间技能、角色与命令，钩子和 MCP 通过本地固定摘要绑定。来源、版本、工具范围均可查。",
+    "scope": "不会根据第三方清单自动执行安装命令。"
+  },
+  "F076": {
+    "status": "通过",
+    "source": [
+      "crates/codeagent-engine/src/packs.rs",
+      "crates/codeagent-engine/src/packs/sources.rs",
+      "crates/codeagent-engine/src/packs/purge.rs"
+    ],
+    "evidence": [
+      "plugins",
+      "catalog"
+    ],
+    "progress": "支持目录、固定 Git 提交、登记归档、锁定、升级、回滚、启停、保留数据卸载与单独清理确认。",
+    "scope": "可变来源必须重新预览，独立保留用户数据。"
+  },
+  "F077": {
+    "status": "通过",
+    "source": [
+      "crates/codeagent-engine/src/packs.rs",
+      "docs/plugin-compatibility.md",
+      "crates/codeagent-cli/ui/ui.js"
+    ],
+    "evidence": [
+      "plugins",
+      "catalog",
+      "skills"
+    ],
+    "progress": "命令行和界面逐项报告清单字段、事件状态和本机映射。核对两份真实包的布局与摘要，另测绑定后的钩子与 MCP。",
+    "scope": "支持标准目录和本地绑定。自定义安装脚本、外部钩子命令和应用声明不会自动执行。"
+  },
+  "F078": {
+    "status": "通过",
+    "source": [
+      "crates/codeagent-engine/src/packs.rs",
+      "crates/codeagent-engine/src/integrations.rs",
+      "crates/codeagent-engine/src/mcp_http.rs"
+    ],
+    "evidence": [
+      "plugins",
+      "skills",
+      "mcp",
+      "@mcp"
+    ],
+    "progress": "本机连接诊断检查工具、依赖、schema、授权状态与配置。验证损坏包和真实本机扩展。",
+    "scope": "联网探测须显式开启。"
+  },
+  "F079": {
+    "status": "通过",
+    "source": [
+      "crates/codeagent-engine/src/agents.rs",
+      "crates/codeagent-engine/src/live.rs"
+    ],
+    "evidence": [
+      "agents",
+      "workbench",
+      "@teams"
+    ],
+    "progress": "异步启动、状态、发信、等待、取消与父子关联经脚本响应和真实本地调度验证。",
+    "scope": "停止父任务会取消所属工作单元。"
+  },
+  "F080": {
+    "status": "通过",
+    "source": [
+      "crates/codeagent-engine/src/agents.rs",
+      "crates/codeagent-engine/src/control.rs"
+    ],
+    "evidence": [
+      "agents",
+      "context",
+      "@teams"
+    ],
+    "progress": "不同任务使用独立线程、明确的输入和模型角色，验证父任务私有内容隔离。",
+    "scope": "继承已启用的项目规则和可见项目文件。"
+  },
+  "F081": {
+    "status": "通过",
+    "source": [
+      "crates/codeagent-engine/src/agents.rs",
+      "crates/codeagent-engine/src/permissions.rs"
+    ],
+    "evidence": [
+      "agents",
+      "worktrees",
+      "policy"
+    ],
+    "progress": "只读调查和独立编辑工具分别受父级权限约束，不能隐式继承主机程序、钩子或扩展。",
+    "scope": "写入委派需要独立工作树与显式开启。"
+  },
+  "F082": {
+    "status": "通过",
+    "source": [
+      "crates/codeagent-engine/src/agents.rs",
+      "crates/codeagent-engine/src/live.rs",
+      "crates/codeagent-engine/src/ledger/meter.rs"
+    ],
+    "evidence": [
+      "agents",
+      "scheduler",
+      "meter",
+      "fairness"
+    ],
+    "progress": "超过 8 个并发名额时排队，多会话交错执行且取消等待任务不会消耗模型调用，18 个子任务完成后按父会话核对用量及终态。",
+    "scope": "限于单进程调度和实际覆盖的负载。受限预算不足会拒绝启动，未承诺分布式公平性。"
+  },
+  "F083": {
+    "status": "通过",
+    "source": [
+      "crates/codeagent-engine/src/agents.rs",
+      "crates/codeagent-engine/src/git_ops.rs"
+    ],
+    "evidence": [
+      "worktrees",
+      "workbench"
+    ],
+    "progress": "两个写入任务在独立工作树并行修改同一路径，审批可分别接受或拒绝，原目录保持不变。",
+    "scope": "合并需另行授权与检查。"
+  },
+  "F084": {
+    "status": "通过",
+    "source": [
+      "crates/codeagent-engine/src/git_ops.rs",
+      "crates/codeagent-engine/src/git_ops/sync.rs",
+      "crates/codeagent-engine/src/git_ops/journal.rs"
+    ],
+    "evidence": [
+      "worktrees",
+      "sync",
+      "git-recovery",
+      "@gitWin",
+      "@gitLinux"
+    ],
+    "progress": "展示汇总差异，检查分支变化，支持冲突预览、手动解决、暂存、提交、合并与合并后验证。写入超时、中断或收到异常返回时保留待核对记录，禁止自动重试。",
+    "scope": "遇到冲突或目录不干净不会强制覆盖。"
+  },
+  "F085": {
+    "status": "通过",
+    "source": [
+      "crates/codeagent-engine/src/agents.rs",
+      "crates/codeagent-engine/src/git_ops.rs"
+    ],
+    "evidence": [
+      "agents",
+      "worktrees",
+      "scheduler",
+      "faults"
+    ],
+    "progress": "父任务取消、失败回收、挂起结果确认与显式重试均有验证。保留含用户修改的工作树。",
+    "scope": "异常退出后不自动再次执行可能已完成的外部操作。"
+  },
+  "F086": {
+    "status": "通过",
+    "source": [
+      "crates/codeagent-engine/src/brief.rs",
+      "crates/codeagent-engine/src/window.rs"
+    ],
+    "evidence": [
+      "brief",
+      "goals",
+      "@compact"
+    ],
+    "progress": "持久化目标、约束、步骤和验收条件。检查并发更新、派生、压缩及独立的文件验证状态。",
+    "scope": "进度和客观检查结果分别展示。"
+  },
+  "F087": {
+    "status": "通过",
+    "source": [
+      "crates/codeagent-engine/src/tasks.rs",
+      "crates/codeagent-engine/src/tasks/repair.rs",
+      "crates/codeagent-engine/src/verification.rs"
+    ],
+    "evidence": [
+      "goals",
+      "scheduler",
+      "verification"
+    ],
+    "progress": "限次修复支持按文件和规则验收、超时、预算、暂停和重新授权。拒绝越权写入及无限重试。",
+    "scope": "持续写入仅限明确批准的终结步骤。"
+  },
+  "F088": {
+    "status": "通过",
+    "source": [
+      "crates/codeagent-engine/src/agents.rs",
+      "crates/codeagent-engine/src/tasks.rs"
+    ],
+    "evidence": [
+      "scheduler",
+      "agents",
+      "goals",
+      "compat",
+      "@teams"
+    ],
+    "progress": "任务依赖图、并发握手、循环检测、消息、单一调度所有者、重复领取与共享预算经过测试。",
+    "scope": "实验性本机协作，只支持有限并发与明确依赖，不提供跨机器调度。"
+  },
+  "F089": {
+    "status": "通过",
+    "source": [
+      "crates/codeagent-cli/src/main.rs",
+      "crates/codeagent-config/src/lib.rs"
+    ],
+    "evidence": [
+      "cli",
+      "schema",
+      "safety"
+    ],
+    "progress": "离线帮助、退出码、配置档、全量校验及绑定编辑器 schema 已测。配置损坏时可读取示例。",
+    "scope": "配置校验不测试模型连接。"
+  },
+  "F090": {
+    "status": "通过",
+    "source": [
+      "crates/codeagent-cli/src/main.rs",
+      "crates/codeagent-cli/src/operations.rs"
+    ],
+    "evidence": [
+      "cli",
+      "safety",
+      "sdk",
+      "basic"
+    ],
+    "progress": "文本、JSON 与逐行 JSON 输出有契约，参数错误、权限拒绝和运行错误分别检查。",
+    "scope": "非正常断电时尾行可能需要恢复。"
+  },
+  "F091": {
+    "status": "通过",
+    "source": [
+      "crates/codeagent-cli/src/tui.rs",
+      "crates/codeagent-cli/src/client.rs"
+    ],
+    "evidence": [
+      "tui",
+      "terminal",
+      "@offline"
+    ],
+    "progress": "全屏界面实测首个流式片段、工具状态、大输出与历史分页、正常退出和终态。",
+    "scope": "终端字体和配色由用户环境控制。"
+  },
+  "F092": {
+    "status": "通过",
+    "source": [
+      "crates/codeagent-cli/src/tui.rs"
+    ],
+    "evidence": [
+      "tui",
+      "roadmap",
+      "@offline",
+      "@ime"
+    ],
+    "progress": "Windows ConPTY、Unix PTY 测中文、多行、粘贴、历史和缩放。Linux 虚拟屏幕的真实拼音输入法完成候选、选词、取消、窄屏粘贴及精确单次提交。",
+    "scope": "真实组合输入使用 Linux IBus 和 GTK VTE。Windows 验证已提交的多字节文本，未操作 Windows 系统输入法候选窗。"
+  },
+  "F093": {
+    "status": "通过",
+    "source": [
+      "crates/codeagent-cli/src/tui.rs",
+      "crates/codeagent-cli/src/native_ui.rs",
+      "crates/codeagent-engine/src/workbench.rs"
+    ],
+    "evidence": [
+      "tui",
+      "workbench",
+      "basic",
+      "@vision"
+    ],
+    "progress": "文件选择、路径与范围、图片附件、快捷命令和图片能力拒绝经多个入口验证。",
+    "scope": "终端不内嵌所有图像格式，可用桌面或网页查看。"
+  },
+  "F094": {
+    "status": "通过",
+    "source": [
+      "crates/codeagent-engine/src/live.rs",
+      "crates/codeagent-cli/src/native_ui/proposal.rs"
+    ],
+    "evidence": [
+      "workbench",
+      "shared",
+      "tui",
+      "patch",
+      "server",
+      "mcp"
+    ],
+    "progress": "展示文件操作、真实差异和参数，拒绝过期、重复或串线答复。桌面和网页对同一请求只能生效一次。",
+    "scope": "部分扩展表单在网页工作台处理。"
+  },
+  "F095": {
+    "status": "通过",
+    "source": [
+      "crates/codeagent-engine/src/ledger/meter.rs",
+      "crates/codeagent-engine/src/workbench.rs",
+      "crates/codeagent-cli/src/tui.rs"
+    ],
+    "evidence": [
+      "meter",
+      "workbench",
+      "agents",
+      "tui"
+    ],
+    "progress": "核对轮次用量、缓存和价格、预算及工具耗时，区分未报告与零。",
+    "scope": "费用取决于用户登记的价格表，非供应商正式账单。"
+  },
+  "F096": {
+    "status": "通过",
+    "source": [
+      "crates/codeagent-cli/src/client.rs",
+      "crates/codeagent-engine/src/live/queue.rs"
+    ],
+    "evidence": [
+      "browsing",
+      "tui",
+      "follow-up",
+      "scheduler"
+    ],
+    "progress": "查找并切换会话，恢复后台任务、等待输入和待处理队列，手机与桌面有历史分页。",
+    "scope": "服务重启不继续运行旧终端。"
+  },
+  "F097": {
+    "status": "通过",
+    "source": [
+      "crates/codeagent-engine/src/review/compare.rs",
+      "crates/codeagent-engine/src/review.rs"
+    ],
+    "evidence": [
+      "comparison",
+      "basic",
+      "@local"
+    ],
+    "progress": "选择指定差异，验证中英文路径行号并标记无法核对的引用，审阅不修改文件。",
+    "scope": "引用匹配不证明问题判断正确，仍需人工复核。"
+  },
+  "F098": {
+    "status": "通过",
+    "source": [
+      "crates/codeagent-engine/src/rpc.rs",
+      "crates/codeagent-engine/src/live.rs"
+    ],
+    "evidence": [
+      "sdk",
+      "compat",
+      "server"
+    ],
+    "progress": "版本握手、错误返回、流式游标、审批和重连经客户端测试。",
+    "scope": "支持产品自有 v1 协议，不保证兼容其他厂商的客户端。"
+  },
+  "F099": {
+    "status": "通过",
+    "source": [
+      "crates/codeagent-engine/src/rpc.rs",
+      "crates/codeagent-cli/src/main.rs",
+      "editors/vscode/extension.js"
+    ],
+    "evidence": [
+      "editor",
+      "sdk",
+      "@editor"
+    ],
+    "progress": "真实 VS Code 在隔离配置安装扩展，测试选区、诊断、审阅、恢复、归档和卸载。本机模型实际完成审批编辑。",
+    "scope": "未发布到扩展商店。"
+  },
+  "F100": {
+    "status": "通过",
+    "source": [
+      "crates/codeagent-cli/src/native_ui.rs",
+      "crates/codeagent-cli/src/native_ui/setup.rs",
+      "crates/codeagent-cli/src/client.rs"
+    ],
+    "evidence": [
+      "shared",
+      "workbench",
+      "@offline",
+      "@desktop"
+    ],
+    "progress": "原生桌面使用共享 Rust 服务，具备模型选择、会话、文件、差异、审批、终端和设置。实测与网页同步。",
+    "scope": "高级管理功能通过同一工作台的网页视图提供。"
+  },
+  "F101": {
+    "status": "通过",
+    "source": [
+      "Cargo.lock",
+      "NOTICE",
+      "scripts/inventory.py",
+      "crates/codeagent-protocol/build.rs",
+      "scripts/build_identity.py",
+      "scripts/package-release.py"
+    ],
+    "evidence": [
+      "@inventory",
+      "@upstream",
+      "@macDependencies",
+      "cli",
+      "@package"
+    ],
+    "progress": "二进制、命令行与设置页可追溯上游提交、Rust 工具链、最低版本、平台及输入摘要。依赖图、SPDX 与通知文件逐件校验并关联安装包。",
+    "scope": "此项只判定可追溯性。部分依赖没有声明最低 Rust 版本，debugserver-types 与 macOS 目标中的 dispatch 缺少上游原始许可文本，公开分发前需人工复核。"
+  },
+  "F102": {
+    "status": "通过",
+    "source": [
+      "crates/codeagent-engine/src/integrations.rs",
+      "crates/codeagent-engine/src/native.rs"
+    ],
+    "evidence": [
+      "safety",
+      "cli",
+      "plugins",
+      "wsl",
+      "@mcp"
+    ],
+    "progress": "诊断分别区分目录、Git、命令、模型配置、后端和服务状态，写入探测与连接探测单独启用。",
+    "scope": "未开启探测时不把配置存在报告为已连通。"
+  },
+  "F103": {
+    "status": "通过",
+    "source": [
+      "crates/codeagent-engine/src/ledger.rs",
+      "crates/codeagent-engine/src/ledger/meter.rs"
+    ],
+    "evidence": [
+      "meter",
+      "sdk",
+      "workbench",
+      "audit"
+    ],
+    "progress": "线程、轮次、工具和模型请求关联，验证重复事件、价格、用量、未知值与统计回放。",
+    "scope": "缺失的供应商计量保持未知。"
+  },
+  "F104": {
+    "status": "通过",
+    "source": [
+      "crates/codeagent-engine/src/ledger.rs",
+      "crates/codeagent-engine/src/recovery.rs",
+      "crates/codeagent-engine/src/provider/streaming.rs"
+    ],
+    "evidence": [
+      "providers",
+      "faults",
+      "workbench",
+      "sdk",
+      "@disk"
+    ],
+    "progress": "回环服务与真实进程故障注入覆盖断流、审批变更、退出、磁盘满、重复事件和取消。",
+    "scope": "模拟协议场景用于机制复测。"
+  },
+  "F105": {
+    "status": "通过",
+    "source": [
+      "scripts/eval-local.py",
+      "scripts/eval-reference.py",
+      "scripts/report-reference.py",
+      "scripts/report-models.py"
+    ],
+    "evidence": [
+      "@local",
+      "@reference",
+      "@reasoning",
+      "@planLocal"
+    ],
+    "progress": "固定本地基准 50 项各三次，另对三款客户端执行 40 项各三次的共同任务，有独立检查、失败原因和不确定区间。",
+    "scope": "客户端协议、提示和预算观测不同，不能据此宣称功能或模型等价。"
+  },
+  "F106": {
+    "status": "通过",
+    "source": [
+      "scripts/test-soak.py",
+      "scripts/test-latency.py"
+    ],
+    "evidence": [
+      "@soak",
+      "@latency",
+      "@linuxLatency"
+    ],
+    "progress": "记录长会话、回放、冷启动、资源占用和事件一致性，另测大历史的首次显示与分页。",
+    "scope": "负载采用本地可控响应，只代表已测环境与时长。"
+  },
+  "F107": {
+    "status": "部分通过",
+    "source": [
+      ".github/workflows/ci.yml",
+      "scripts/package-release.py"
+    ],
+    "evidence": [
+      "@package",
+      "@editor",
+      "@ci"
+    ],
+    "progress": "提供平台矩阵、二进制与离线打包脚本，实测本机安装、升级与移除。",
+    "scope": "没有远程 CI 结果、全新三平台机器及 macOS 安装证据，未公开发布。"
+  },
+  "F108": {
+    "status": "通过",
+    "source": [
+      "scripts/package-release.py",
+      "scripts/update_feed.py"
+    ],
+    "evidence": [
+      "@channel",
+      "@package",
+      "@upstream"
+    ],
+    "progress": "本地更新仓验证签名、摘要、版本回退防护、密钥轮换、安装失败与显式回滚。读回旧会话验证兼容性。",
+    "scope": "仅在本地更新源测试，未配置公开信任根或上线更新服务。"
+  },
+  "F109": {
+    "status": "通过",
+    "source": [
+      "docs/quickstart.md",
+      "docs/operator-guide.md"
+    ],
+    "evidence": [
+      "guide",
+      "@first",
+      "@offline"
+    ],
+    "progress": "入门和操作手册配套可执行示例。测试样本、权限、技能、日程、命名检查与本机首次编辑和恢复。",
+    "scope": "Windows 为主要上手环境，需另备模型文件和推理程序。"
+  },
+  "F110": {
+    "status": "通过",
+    "source": [
+      "scripts/check-upstream.py",
+      "scripts/test-history-upgrade.py"
+    ],
+    "evidence": [
+      "@upstream"
+    ],
+    "progress": "在临时副本上验证候选版本构建、协议、权限、跨版本状态和一次真实本地修复。",
+    "scope": "候选仅达到复核条件，未更换锁定版本。"
+  },
+  "F111": {
+    "status": "通过",
+    "source": [
+      "crates/codeagent-engine/src/companion.rs"
+    ],
+    "evidence": [
+      "companion",
+      "shared"
+    ],
+    "progress": "会话绑定的设备邀请、一次兑换、到期与撤销、只读和控制角色、断开及重连经过两个独立浏览器测试。",
+    "scope": "只监听本机。异地使用需自备受信隧道，没有托管中转。"
+  },
+  "F112": {
+    "status": "通过",
+    "source": [
+      "crates/codeagent-engine/src/transfer.rs",
+      "crates/codeagent-engine/src/transfer/ssh.rs",
+      "crates/codeagent-engine/src/container.rs"
+    ],
+    "evidence": [
+      "tools",
+      "@transfer"
+    ],
+    "progress": "真实 OpenSSH 与容器执行，固定身份、项目副本、端口、取消、输出与状态可核验。",
+    "scope": "测试使用隔离网络内的一次性主机，未连接用户生产服务器。"
+  },
+  "F113": {
+    "status": "通过",
+    "source": [
+      "crates/codeagent-engine/src/tasks.rs"
+    ],
+    "evidence": [
+      "scheduler",
+      "goals"
+    ],
+    "progress": "日历、时区、错过合并、重叠保护、暂停、重启、预算、授权和本地通知确认经验证。",
+    "scope": "需要本机调度进程运行，不保证关机期间按时执行。"
+  },
+  "F114": {
+    "status": "通过",
+    "source": [
+      "crates/codeagent-engine/src/browser.rs"
+    ],
+    "evidence": [
+      "browser",
+      "roadmap"
+    ],
+    "progress": "受控 Chromium 访问批准的静态资源与本机站点，可操作、读取日志和截图。测试独立登录态和失败证据。",
+    "scope": "无通用桌面接管，不复用个人浏览器登录态。"
+  },
+  "F115": {
+    "status": "通过",
+    "source": [
+      "crates/codeagent-engine/src/transfer.rs",
+      "crates/codeagent-engine/src/transfer/media.rs"
+    ],
+    "evidence": [
+      "@transfer"
+    ],
+    "progress": "可信程序实际完成媒体生成和文档转换，回环网关检查异步进度、费用上限、下载、取消和未知结果。",
+    "scope": "未调用收费媒体服务。"
+  },
+  "F116": {
+    "status": "通过",
+    "source": [
+      "crates/codeagent-engine/src/rpc/server.rs",
+      "crates/codeagent-engine/src/rpc.rs"
+    ],
+    "evidence": [
+      "server",
+      "sdk",
+      "compat"
+    ],
+    "progress": "提供受控只读工具、可选逐次审批编辑、进度、并行 ping、取消与 EOF 清理，以及可用的客户端接口。",
+    "scope": "对外服务仅公开白名单功能。"
+  },
+  "F117": {
+    "status": "通过",
+    "source": [
+      "crates/codeagent-engine/src/mcp_http.rs",
+      "crates/codeagent-engine/src/workbench.rs"
+    ],
+    "evidence": [
+      "apps",
+      "mcp"
+    ],
+    "progress": "嵌入资源需要允许列表、摘要与协商。浏览器隔离来源、父页面存储和未授权消息经检查。",
+    "scope": "仅支持明确声明的消息子集，非任意网页宿主。"
+  },
+  "F118": {
+    "status": "通过",
+    "source": [
+      "crates/codeagent-config/src/policy.rs",
+      "crates/codeagent-engine/src/audit.rs"
+    ],
+    "evidence": [
+      "audit",
+      "policy",
+      "@machine"
+    ],
+    "progress": "用户与系统策略合并，仓库无法放宽。验证范围受限的签名导出、密钥固定、篡改及不完整记录拒绝。",
+    "scope": "部署方自行管理系统策略和公钥分发，没有托管企业控制台。"
+  },
+  "F119": {
+    "status": "通过",
+    "source": [
+      "crates/codeagent-engine/src/inference.rs",
+      "crates/codeagent-engine/src/inference/pool.rs",
+      "crates/codeagent-engine/src/companion.rs"
+    ],
+    "evidence": [
+      "@retrieval",
+      "@models",
+      "@semantic",
+      "companion"
+    ],
+    "progress": "实际本机向量检索、语音草稿和移动浏览器分别测试。记录效果、缓存、进程占用、释放以及断线恢复。",
+    "scope": "检索为小型中英文测试集。语音仅测合成英语样本。移动为窄屏浏览器，未在实体手机安装应用。"
+  },
+  "F120": {
+    "status": "通过",
+    "source": [
+      "crates/codeagent-engine/src/workflow.rs"
+    ],
+    "evidence": [
+      "workflow",
+      "context"
+    ],
+    "progress": "受限 Starlark 支持条件、循环和并行只读操作。限时、取消、预算和拒绝越权有验证。写入需独立预览与批准。",
+    "scope": "实验功能，只支持受限语法与明确授权的工具。"
+  }
+}

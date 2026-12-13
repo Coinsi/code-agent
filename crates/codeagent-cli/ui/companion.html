@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>任务进度 · CodeAgent</title>
+<link rel="stylesheet" href="/ui.css">
+<script defer src="/companion.js"></script>
+</head>
+<body class="companion">
+<div class="device">
+<header class="row"><svg width="26" height="26" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2.8 35.2 11.5V19L20 10.3 10.9 15.5V25.2L20 30.4 35.2 21.7V29.1L20 37.8 4.6 29V11.6Z" fill="currentColor"/><path d="M15.6 17.7 20 15.1 28.5 20 20 24.9 15.6 22.4 19.6 20Z" fill="currentColor"/></svg>CodeAgent<button id="leave" class="end" hidden>断开</button></header>
+<div class="deviceState">
+ <p id="deviceName" class="muted">会话进度</p>
+ <h1 id="runTitle" aria-live="polite">正在连接</h1>
+ <p id="deviceNote" class="muted">正在验证设备授权…</p>
+ <button id="retry" class="btn" hidden>立即重连</button>
+</div>
+<section id="stream" hidden>
+ <div class="row"><h2>最近动态</h2><span id="fresh" class="muted end"></span></div>
+ <ol id="feed"></ol>
+ <p id="earlier" class="muted" hidden>更早的记录可在电脑上查看</p>
+</section>
+<footer id="actions" hidden>
+ <p id="outcome" role="status"></p>
+ <textarea id="guidance" placeholder="补充这一轮的要求" aria-label="补充指令" rows="2" maxlength="1024" hidden></textarea>
+ <div class="formFoot"><button id="cancel" class="btn" hidden>停止任务</button><button id="steer" class="primary" hidden>追加指令</button></div>
+</footer>
+</div>
+</body>
+</html>

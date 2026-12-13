@@ -1,0 +1,5 @@
+# Optional channel updates only. Local, hash-pinned installation uses the stdlib.
+tuf==7.0.1
+securesystemslib==1.6.0
+cryptography>=46.0.5,<50
+urllib3==2.8.0

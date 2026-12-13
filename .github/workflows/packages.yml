@@ -1,0 +1,164 @@
+name: Native downloads
+run-name: Packages · ${{ inputs.platform }} · ${{ github.ref_name }}
+on:
+  workflow_dispatch:
+    inputs:
+      platform:
+        description: Build on the native runner
+        required: true
+        default: macos-arm64
+        type: choice
+        options: [macos-arm64, macos-x64, windows-x64, linux-x64]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: packages-${{ github.ref }}-${{ inputs.platform }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ${{ fromJSON('{"macos-arm64":"macos-15","macos-x64":"macos-15-intel","windows-x64":"windows-2025","linux-x64":"ubuntu-22.04"}')[inputs.platform] }}
+    timeout-minutes: 260
+    env:
+      PRODUCT_ARCH: ${{ inputs.platform }}
+      GIT_CONFIG_COUNT: "1"
+      GIT_CONFIG_KEY_0: core.autocrlf
+      GIT_CONFIG_VALUE_0: "false"
+      CARGO_BUILD_JOBS: "2"
+      CARGO_INCREMENTAL: "0"
+      CARGO_PROFILE_RELEASE_DEBUG: "0"
+      CARGO_PROFILE_RELEASE_OPT_LEVEL: "1"
+      CARGO_PROFILE_RELEASE_CODEGEN_UNITS: "64"
+      CARGO_NET_RETRY: "4"
+      MACOSX_DEPLOYMENT_TARGET: "13.0"
+      PYTHONUTF8: "1"
+      PYTHONDONTWRITEBYTECODE: "1"
+      HOMEBREW_NO_AUTO_UPDATE: "1"
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "24"
+          package-manager-cache: false
+      - name: Provision Linux build dependencies and confinement backend
+        if: runner.os == 'Linux'
+        shell: bash
+        run: |
+          sudo apt-get update
+          sudo apt-get install --no-install-recommends -y bubblewrap cmake ninja-build libdbus-1-dev libssl-dev pkg-config \
+            protobuf-compiler libxcb-shape0-dev libxcb-xfixes0-dev libxkbcommon-dev libxkbcommon-x11-0 xvfb xauth fonts-noto-cjk
+      - name: Install test dependencies
+        run: |
+          python -m pip install --disable-pip-version-check --only-binary=:all: psutil==7.2.2 fastjsonschema==2.21.2
+      - name: macOS prerequisites
+        if: runner.os == 'macOS'
+        shell: bash
+        run: |
+          uname -m
+          sw_vers
+          command -v cmake || brew install cmake
+          command -v protoc || brew install protobuf
+          command -v pkg-config || brew install pkgconf
+          command -v rustup
+          xcode-select -p
+          df -h .
+      - name: Verify locked engine and tools
+        run: |
+          ./scripts/fetch-upstream.ps1
+          rustup toolchain install 1.99.1 --profile minimal --component rustfmt --component clippy --component rust-src
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          rustc -vV
+          $target=(rustc -vV | Select-String '^host: ').Line.Substring(6)
+          $targets=@{'windows-x64'='x86_64-pc-windows-msvc';'linux-x64'='x86_64-unknown-linux-gnu';'macos-arm64'='aarch64-apple-darwin';'macos-x64'='x86_64-apple-darwin'}
+          if ($target -ne $targets[$env:PRODUCT_ARCH]) { throw "Wrong host $target" }
+          "SOURCE_DATE_EPOCH=$(git show -s --format=%ct HEAD)" | Out-File -FilePath $env:GITHUB_ENV -Append
+          cargo fetch --locked --target $target
+      - name: Restore compiled dependencies
+        id: cache
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: target/optimized/release
+          key: native-v1-${{ inputs.platform }}-${{ hashFiles('Cargo.lock','rust-toolchain.toml','upstream.lock.json','.cargo/config.toml') }}
+      - name: Compile the release
+        env:
+          CARGO_NET_OFFLINE: "true"
+        run: |
+          ./scripts/build.ps1 -Action release
+          if ($IsWindows) { ./scripts/build.ps1 -Action launcher }
+      - name: Cache the compiled dependencies for subsequent builds
+        if: success() && steps.cache.outputs.cache-hit != 'true' && github.ref == 'refs/heads/main'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: target/optimized/release
+          key: ${{ steps.cache.outputs.cache-primary-key }}
+      - name: Package and validate a clean install
+        run: |
+          $bin=if ($IsWindows) {'target/optimized/release/codeagent.exe'} else {'target/optimized/release/codeagent'}
+          $launcher=@()
+          if ($IsWindows) { $launcher=@('--launcher','target/optimized/release/CodeAgent Desktop.exe') }
+          & $bin build-info
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          python scripts/inventory.py --binary $bin --out inventory
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          python scripts/test-package.py --binary $bin --inventory inventory --evidence installation @launcher
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          New-Item -ItemType Directory -Path assets | Out-Null
+          $name="assets/CodeAgent-$env:PRODUCT_ARCH.zip"
+          Copy-Item -LiteralPath installation/codeagent.zip -Destination $name
+          if ($IsMacOS) {
+            python scripts/macos/bundle.py $name "assets/CodeAgent-$env:PRODUCT_ARCH-app.zip"
+            if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          }
+          Get-ChildItem assets -File | Get-FileHash -Algorithm SHA256 | Format-List
+      - name: Exercise the product on this architecture
+        run: |
+          $bin=if ($IsWindows) {'target/optimized/release/codeagent.exe'} else {'target/optimized/release/codeagent'}
+          python scripts/accept.py --binary $bin --out contracts --jobs 1 --only schema guide verification memory providers basic policy cli
+      - name: Exercise command isolation
+        run: |
+          $bin=if ($IsWindows) {'target/optimized/release/codeagent.exe'} else {'target/optimized/release/codeagent'}
+          python scripts/test-native.py --binary $bin --report native-results.json
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          if ($IsWindows) { python scripts/test-appcontainer.py --binary $bin --evidence isolated }
+      - name: Launch desktop and check the setup screen
+        timeout-minutes: 4
+        run: |
+          $bin=if ($IsWindows) {'target/optimized/release/codeagent.exe'} else {'target/optimized/release/codeagent'}
+          $here=(New-Item -ItemType Directory -Path desktop-test).FullName
+          $pr=(New-Item -ItemType Directory -Path desktop-test/Project).FullName
+          $params=@('--home',"$here/state",'-C',$pr,'desktop','--view','setup','--screenshot',"$here/setup.png")
+          if ($IsLinux) { xvfb-run -a $bin @params } else { & $bin @params }
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          if (!(Test-Path -LiteralPath "$here/setup.png")) { throw 'Missing desktop evidence' }
+      - name: Save reports from this build
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: evidence-${{ inputs.platform }}-${{ github.run_attempt }}
+          retention-days: 5
+          if-no-files-found: warn
+          path: |
+            contracts/acceptance-public.json
+            inventory/inventory.json
+            installation/package.json
+            native-results.json
+            isolated/appcontainer.json
+            desktop-test/setup.png
+      - name: Save native deliverables
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: packages-${{ inputs.platform }}-${{ github.run_attempt }}
+          retention-days: 3
+          compression-level: 0
+          if-no-files-found: error
+          path: assets/*.zip

@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "repository": "https://github.com/openai/codex.git",
+  "commit": "a3d93e1e692f1144cf8685175a5d1f6bf7294f57",
+  "tree": "60905b6bb4702a07a89fada491c366d91ceb82cf",
+  "commit_timestamp": "2026-10-22T17:49:53Z",
+  "verified_on": "2026-10-23",
+  "destination": "vendor/codex",
+  "rust_toolchain": "1.99.1",
+  "edition": "2024",
+  "license": "Apache-2.0",
+  "source_modifications": [],
+  "sha256": {
+    "codex-rs/Cargo.lock": "5a50e393cb59f8d7e7765601c7f1ef206bb085f19313cc3f00a1163644f9a89c",
+    "codex-rs/Cargo.toml": "f68b00f9afaefe023edee94111659f0f583113ca7855115a1a892e054ded8f95",
+    "codex-rs/rust-toolchain.toml": "913d7e9d7adcd7abfeb0c4554c39a5a57c3cf84a694bc6a6aeae038a1f6ae33b",
+    "LICENSE": "d17f227e4df5da1600391338865ce0f3055211760a36688f816941d58232d8dc",
+    "NOTICE": "9d71575ecfd9a843fc1677b0efb08053c6ba9fd686a0de1a6f5382fd3c220915"
+  }
+}

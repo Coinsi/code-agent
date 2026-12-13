@@ -1,0 +1,5 @@
+[env]
+CFLAGS_x86_64_pc_windows_msvc = "-DCURL_ENABLE_NTLM"
+
+[target.'cfg(all(windows, target_env = "msvc"))']
+rustflags = ["-C", "link-arg=/STACK:8388608", "-C", "target-feature=+crt-static"]

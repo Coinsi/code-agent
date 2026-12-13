@@ -1,0 +1,54 @@
+[package]
+name = "codeagent-engine"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+anyhow.workspace = true
+serde_json = { workspace = true, features = ["raw_value"] }
+tokio.workspace = true
+toml.workspace = true
+codeagent-config.workspace = true
+codeagent-protocol.workspace = true
+codex-core-api.workspace = true
+codex-apply-patch = { path = "../../vendor/codex/codex-rs/apply-patch" }
+codex-tools = { path = "../../vendor/codex/codex-rs/tools" }
+codex-extension-api = { path = "../../vendor/codex/codex-rs/ext/extension-api" }
+codex-protocol = { path = "../../vendor/codex/codex-rs/protocol" }
+codex-models-manager = { path = "../../vendor/codex/codex-rs/models-manager" }
+codex-rollout = { path = "../../vendor/codex/codex-rs/rollout" }
+codex-history = { path = "../../vendor/codex/codex-rs/history" }
+uuid.workspace = true
+serde.workspace = true
+ignore = "0.4"
+regex = "1"
+serde_yaml = "0.9"
+dunce = "1"
+similar = "2"
+codex-utils-image = { path = "../../vendor/codex/codex-rs/utils/image" }
+axum = { version = "0.8", default-features = false, features = ["http1", "json", "tokio"] }
+reqwest = { version = "0.12", features = ["json"] }
+tokio-util = "0.7"
+globset = "0.4"
+sha2 = "0.10"
+ring = "0.17.14"
+starlark_syntax = "=0.14.2"
+tempfile = "3"
+chrono.workspace = true
+jiff = "0.2"
+base64 = "0.22"
+codex-utils-pty = { path = "../../vendor/codex/codex-rs/utils/pty" }
+url = "2"
+toml_edit = "0.23"
+futures-util = "0.3"
+tokio-stream = "0.1"
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "gif", "webp"] }
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.61", features = ["Win32_Storage_FileSystem","Win32_Foundation","Win32_Security_Cryptography","Win32_System_Threading","Win32_System_JobObjects","Win32_System_Console","Win32_System_SystemInformation","Win32_System_Com","Win32_Security_Authorization","Win32_System_Pipes","Win32_Globalization"] }
+
+[target.'cfg(unix)'.dependencies]
+libc = "0.2"
+rustix = { version="1.1.4", features=["fs"] }

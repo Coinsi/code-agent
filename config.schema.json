@@ -1,0 +1,397 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "CodeAgent config.toml",
+  "description": "Shape of the editable configuration. codeagent config check also resolves project restrictions, platform support and effective policy.",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "provider": {"$ref": "#/definitions/provider"},
+    "sandbox": {"$ref": "#/definitions/sandbox"},
+    "tools": {"$ref": "#/definitions/tools"},
+    "features": {"$ref": "#/definitions/features"},
+    "web": {"$ref": "#/definitions/web"},
+    "hooks": {"$ref": "#/definitions/hooks"},
+    "mcp_servers": {"$ref": "#/definitions/mcp_servers"},
+    "profiles": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "pattern": "^[a-zA-Z0-9_-]+$"
+      },
+      "additionalProperties": {"$ref": "#/definitions/layer"}
+    }
+  },
+  "additionalProperties": false,
+  "definitions": {
+    "layer": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": 1
+        },
+        "provider": {"$ref": "#/definitions/provider"},
+        "sandbox": {"$ref": "#/definitions/sandbox"},
+        "tools": {"$ref": "#/definitions/tools"},
+        "features": {"$ref": "#/definitions/features"},
+        "web": {"$ref": "#/definitions/web"},
+        "hooks": {"$ref": "#/definitions/hooks"},
+        "mcp_servers": {"$ref": "#/definitions/mcp_servers"}
+      },
+      "additionalProperties": false
+    },
+    "provider": {
+      "type": "object",
+      "properties": {
+        "protocol": {
+          "enum": [
+            "responses",
+            "chat_completions",
+            "anthropic_messages"
+          ]
+        },
+        "model": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "base_url": {
+          "type": "string",
+          "pattern": "^https?://[^/?#@\\s\\\\][^?#@\\s\\\\]*$"
+        },
+        "api_key_env": {
+          "type": "string",
+          "pattern": "^[a-zA-Z_][a-zA-Z0-9_]*$",
+          "description": "A dedicated environment variable name. Runtime variables such as PATH, HOME and LANG are reserved. Never paste a secret."
+        },
+        "context_window": {
+          "type": "integer",
+          "minimum": 2048,
+          "maximum": 16777216
+        },
+        "auto_compact_token_limit": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "concise_instructions": {"type": "boolean"},
+        "single_system_message": {"type": "boolean"},
+        "llama_plan_direct": {"type": "boolean"},
+        "images": {"type": "boolean"},
+        "stream": {"type": "boolean"},
+        "max_retries": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4
+        }
+      },
+      "additionalProperties": false
+    },
+    "sandbox": {
+      "type": "object",
+      "properties": {
+        "required": {"type": "boolean"},
+        "network": {"type": "boolean"},
+        "native": {"type": "boolean"},
+        "appcontainer": {"type":"boolean","description":"Offline Windows AppContainer with cmd.exe in a read-only copy. Requires native isolation and no WSL or Docker."},
+        "docker_image": {
+          "type": "string",
+          "pattern": "^(?!-)[a-zA-Z0-9./_:@-]+$"
+        },
+        "wsl_distribution": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,99}$"
+        }
+      },
+      "additionalProperties": false
+    },
+    "tools": {
+      "type": "object",
+      "properties": {
+        "execution": {
+          "enum": [
+            "disabled",
+            "read_only",
+            "workspace_write"
+          ]
+        },
+        "approval": {
+          "enum": [
+            "strict",
+            "never"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "features": {
+      "type": "object",
+      "properties": {
+        "engine": {"type": "boolean"},
+        "read": {"type": "boolean"},
+        "search": {"type": "boolean"},
+        "patch": {"type": "boolean"},
+        "exec": {"type": "boolean"},
+        "skills": {"type": "boolean"},
+        "mcp": {"type": "boolean"},
+        "subagents": {"type": "boolean"},
+        "worktree_workers": {"type": "boolean"},
+        "code_mode": {"type": "boolean"},
+        "memory": {"type": "boolean"},
+        "auto_memory": {"type": "boolean"},
+        "auto_skills": {"type": "boolean"},
+        "claude_rules": {"type": "boolean"},
+        "cursor_rules": {"type": "boolean"},
+        "copilot_rules": {"type": "boolean"},
+        "hooks": {"type": "boolean"},
+        "plugins": {"type": "boolean"},
+        "web": {"type": "boolean"}
+      },
+      "additionalProperties": false
+    },
+    "web": {
+      "type": "object",
+      "properties": {
+        "search_url": {
+          "type": "string",
+          "maxLength": 4096,
+          "pattern": "^https?://[^/?#@\\s\\\\][^?#@\\s\\\\]*$"
+        },
+        "timeout_ms": {"type":"integer","minimum":100,"maximum":60000},
+        "max_bytes": {"type":"integer","minimum":1024,"maximum":524288},
+        "allowed_origins": {
+          "type": "array",
+          "maxItems": 128,
+          "items": {
+            "type": "string",
+            "pattern": "^https?://[^/?#@\\s\\\\]+/?$",
+            "maxLength": 4096
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "hook": {
+      "type": "array",
+      "maxItems": 8,
+      "items": {
+        "type": "object",
+        "properties": {
+          "command": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Absolute path of a trusted host executable."
+          },
+          "args": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "timeout_ms": {
+            "type": "integer",
+            "minimum": 100,
+            "maximum": 30000
+          },
+          "tools": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            },
+            "maxItems": 0
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "command"
+        ]
+      }
+    },
+    "tool_hook": {
+      "type": "array",
+      "maxItems": 8,
+      "items": {
+        "type": "object",
+        "properties": {
+          "command": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Absolute path of a trusted host executable."
+          },
+          "args": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "timeout_ms": {
+            "type": "integer",
+            "minimum": 100,
+            "maximum": 30000
+          },
+          "tools": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            },
+            "maxItems": 128
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "command"
+        ]
+      }
+    },
+    "hooks": {
+      "type": "object",
+      "properties": {
+        "session_start": {"$ref": "#/definitions/hook"},
+        "session_end": {"$ref": "#/definitions/hook"},
+        "before_turn": {"$ref": "#/definitions/hook"},
+        "after_turn": {"$ref": "#/definitions/hook"},
+        "before_tool": {"$ref": "#/definitions/tool_hook"},
+        "after_tool": {"$ref": "#/definitions/tool_hook"}
+      },
+      "additionalProperties": false
+    },
+    "mcp_servers": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "pattern": "^(?!.*__)[a-zA-Z0-9_-]{1,64}$"
+      },
+      "additionalProperties": {"$ref": "#/definitions/server"}
+    },
+    "server": {
+      "type": "object",
+      "properties": {
+        "command": {
+          "type": "string",
+          "minLength": 1
+        },
+        "args": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "url": {
+          "type": "string",
+          "pattern": "^https?://[^/?#@\\s\\\\][^?#@\\s\\\\]*$"
+        },
+        "bearer_token_env": {
+          "type": "string",
+          "description": "A dedicated environment variable name. Runtime variables such as PATH, HOME and LANG are reserved.",
+          "pattern": "^[A-Za-z_][A-Za-z0-9_]*$"
+        },
+        "protocol_version": {
+          "enum": [
+            "2025-11-25",
+            "2026-07-28"
+          ]
+        },
+        "tasks": {"type": "boolean"},
+        "elicitation": {"type": "boolean"},
+        "sampling": {"type": "boolean"},
+        "apps": {"type": "boolean"},
+        "enabled_tools": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^(?!.*__)[a-zA-Z0-9_-]{1,64}$"
+          },
+          "uniqueItems": true,
+          "minItems": 1,
+          "maxItems": 128
+        },
+        "oauth": {
+          "type": "object",
+          "properties": {
+            "issuer": {
+              "type": "string",
+              "pattern": "^https?://[^/?#@\\s\\\\][^?#@\\s\\\\]*$"
+            },
+            "client_id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512
+            },
+            "scopes": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128
+              },
+              "maxItems": 64
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "issuer",
+            "client_id"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "enabled_tools"
+      ],
+      "oneOf": [
+        {
+          "required": [
+            "command"
+          ],
+          "not": {
+            "anyOf": [
+              {
+                "required": [
+                  "url"
+                ]
+              },
+              {
+                "required": [
+                  "oauth"
+                ]
+              },
+              {
+                "required": [
+                  "bearer_token_env"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "required": [
+            "url"
+          ],
+          "not": {
+            "anyOf": [
+              {
+                "required": [
+                  "command"
+                ]
+              },
+              {
+                "required": [
+                  "oauth",
+                  "bearer_token_env"
+                ]
+              }
+            ]
+          },
+          "properties": {
+            "args": {
+              "maxItems": 0
+            }
+          }
+        }
+      ]
+    }
+  }
+}

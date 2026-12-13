@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>CodeAgent</title>
+<link rel="stylesheet" href="/ui.css">
+<script defer src="/drafts.js"></script>
+<script defer src="/ui.js"></script>
+</head>
+<body>
+<svg width="0" height="0" id="sprites" aria-hidden="true"><defs>
+<symbol id="brand" viewBox="0 0 40 40"><path d="M20 2.8 35.2 11.5V19L20 10.3 10.9 15.5V25.2L20 30.4 35.2 21.7V29.1L20 37.8 4.6 29V11.6Z" fill="currentColor"/><path d="M15.6 17.7 20 15.1 28.5 20 20 24.9 15.6 22.4 19.6 20Z" fill="currentColor"/></symbol>
+</defs></svg>
+<div id="startup" role="status" aria-live="polite"><span>正在打开工作区…</span></div>
+<div id="app" inert aria-busy="true">
+<aside id="rail" aria-label="导航">
+  <div class="brand"><svg><use href="#brand"/></svg>CodeAgent<button data-icon="panel" data-act="rail" title="收起侧栏" class="icon end"></button></div>
+  <nav id="primary">
+    <button data-act="new" data-icon="pen" class="nav active">新建对话<kbd class="end">Ctrl Alt N</kbd></button>
+    <button data-act="search" data-icon="search" class="nav">搜索会话<kbd class="end">Ctrl K</kbd></button>
+    <button data-act="jobs" data-icon="timer" class="nav">自动化任务<span class="end" id="jobCount"></span></button>
+    <button data-act="library" data-icon="boxes" class="nav">技能与扩展</button>
+  </nav>
+  <div class="historyHead"><span>会话</span><button data-act="archive" data-icon="archive" class="icon end" title="查看已归档会话"></button></div>
+  <div class="projectRow"><button class="nav" data-act="collapse" data-icon="folder"><span id="project"></span><span id="expander" class="end"></span></button></div>
+  <div id="history"></div>
+  <div class="railFoot">
+    <button class="nav" data-act="memory" data-icon="brain">项目记忆</button>
+    <button class="nav" data-act="settings" data-icon="gear">设置<span class="end" id="version"></span></button>
+  </div>
+</aside>
+<div id="shade" hidden></div>
+<div id="stage">
+  <header>
+    <button class="icon" id="expand" data-act="rail" data-icon="panel" title="显示侧栏"></button>
+    <div class="crumb"><span id="repo"></span><span id="slash">/</span><strong id="heading">新建对话</strong></div>
+    <button data-act="session" data-icon="dots" class="icon" id="sessionMenu" title="会话操作" hidden></button>
+    <div class="end actions">
+      <button data-act="terminal" class="icon" data-icon="term" title="终端"></button>
+      <button data-act="files" class="icon" data-icon="files" title="项目文件"></button>
+      <button data-act="diff" id="diffBtn" data-icon="diff" title="查看变更"><span>变更</span></button>
+    </div>
+  </header>
+  <div id="split">
+    <main id="conversation" class="fresh">
+      <div id="feed" tabindex="0" aria-label="会话记录"><section id="messages" class="measure"></section></div>
+      <div id="center" class="measure">
+        <div id="welcome">
+          <svg class="heroMark" aria-hidden="true"><use href="#brand"/></svg>
+          <h1>今天想做点什么？</h1>
+          <button class="repoPill" data-icon="folder" data-act="files" id="projectButton"><span></span></button>
+        </div>
+        <div id="pending" hidden></div>
+        <div id="nextTurns" aria-live="polite" hidden></div>
+        <div id="composer">
+          <button type="button" class="chip" id="editScope" hidden></button>
+          <div id="chips" hidden></div>
+          <textarea id="prompt" disabled placeholder="描述任务，输入 @ 引用文件，/ 查看命令" aria-label="任务内容" rows="2" maxlength="260000" spellcheck="false"></textarea>
+          <div id="controls">
+            <button data-act="attach" class="icon" data-icon="plus" title="添加文件、图片或技能"></button>
+            <button data-act="mode" id="mode" title="工作模式"></button>
+            <button data-act="settings" id="model" title="模型与设置"></button>
+            <button data-act="limits" class="icon end" id="limits" data-icon="gauge" title="预算与用量"></button>
+            <button data-act="enqueue" data-icon="timer" id="enqueue" title="本轮成功后另开一轮，沿用当前任务模式和单轮预算" aria-label="排到下一轮" hidden>排队</button>
+            <button data-act="stop" class="send icon" data-icon="square" id="stop" title="停止任务" hidden></button>
+            <button data-act="send" class="send icon" data-icon="up" id="send" title="发送"></button>
+          </div>
+        </div>
+        <div id="underbar">
+          <button data-act="settings" data-icon="shield" id="scope"></button>
+          <button data-act="git" data-icon="branch" id="branch" hidden></button>
+          <button type="button" id="draftState" hidden></button>
+          <button data-act="limits" class="end" id="usage"></button>
+        </div>
+        <div id="notice" hidden></div>
+        <div id="ideas">
+          <button data-act="overview" data-icon="layers">了解项目</button>
+          <button data-act="suggest-review" data-icon="scan">审查变更</button>
+          <button data-act="tests" data-icon="flask">补充测试</button>
+        </div>
+      </div>
+    </main>
+    <aside id="inspector" hidden>
+      <div id="paneHead"><strong id="paneTitle"></strong><div id="paneActions" class="actions end"></div><button class="icon" data-icon="x" data-act="close-pane" title="关闭侧栏"></button></div>
+      <section id="pane"></section>
+    </aside>
+  </div>
+  <section id="terminal" hidden>
+    <div class="bar"><strong>终端</strong><span id="terminalLabel"></span><div class="actions end"><button class="icon" data-act="terminal-new" data-icon="plus" title="新终端"></button><button class="icon" data-act="terminal-stop" data-icon="square" title="终止进程"></button><button class="icon" data-act="terminal" data-icon="x" title="隐藏终端"></button></div></div>
+    <pre id="terminalText" tabindex="0"></pre>
+    <form id="terminalLine"><span>❯</span><input aria-label="终端输入" autocomplete="off" spellcheck="false" placeholder="输入命令，按 Enter 执行"><button type="submit" data-icon="enter" title="发送到终端" class="icon"></button></form>
+  </section>
+</div>
+</div>
+<dialog id="dialog" aria-labelledby="dialogTitle">
+  <div class="dialogHead"><h2 id="dialogTitle"></h2><button class="icon end" data-act="dialog-close" data-icon="x" title="关闭"></button></div>
+  <div id="dialogBody"></div>
+</dialog>
+<div id="popup" role="menu" hidden></div>
+<div id="toast" role="status" hidden></div>
+<noscript>请启用 JavaScript 使用本机工作台。</noscript>
+</body>
+</html>

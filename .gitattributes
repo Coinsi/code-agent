@@ -1,0 +1,9 @@
+* text=auto eol=lf
+# Byte-exact inputs and historical checksums.
+upstream.lock.json -text
+docs/history/*.json -text
+*.png binary
+*.zip binary
+*.vsix binary
+*.ico binary
+*.jpg binary

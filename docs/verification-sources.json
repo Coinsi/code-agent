@@ -1,0 +1,267 @@
+{
+  "schema": 1,
+  "as_of": "2026-12-14",
+  "windows": "quality-win-08",
+  "linux": "quality-linux-04/contract",
+  "supplementary": {
+    "local": [
+      "windows",
+      "local-suite-08/summary.json",
+      "50 项三轮本地任务",
+      "local-model",
+      150
+    ],
+    "responses": [
+      "windows",
+      "local-suite-wire5/summary.json",
+      "Responses 兼容服务",
+      "local-model",
+      24
+    ],
+    "messages": [
+      "windows",
+      "local-suite-wire8/summary.json",
+      "Messages 兼容服务",
+      "local-model",
+      24
+    ],
+    "vision": [
+      "windows",
+      "vision-01/vision.json",
+      "图像读取",
+      "local-model",
+      3
+    ],
+    "teams": [
+      "windows",
+      "teams-local-01/summary.json",
+      "本机模型委派",
+      "local-model",
+      3
+    ],
+    "compact": [
+      "windows",
+      "compact-local-06/summary.json",
+      "连续真实压缩",
+      "local-model",
+      4
+    ],
+    "first": [
+      "windows",
+      "first-run-01/first-run.json",
+      "首次运行与恢复",
+      "local-model",
+      7
+    ],
+    "offline": [
+      "windows",
+      "offline-02/offline.json",
+      "本地模型各入口",
+      "local-model",
+      5
+    ],
+    "mcp": [
+      "windows",
+      "mcp-reference-01/report.json",
+      "文件系统 MCP 与真实回执",
+      "local-model",
+      7
+    ],
+    "models": [
+      "windows",
+      "inference-02/models.json",
+      "本机推理进程与语音",
+      "local-model",
+      7
+    ],
+    "retrieval": [
+      "windows",
+      "retrieval-02/retrieval.json",
+      "跨语言检索和语音",
+      "local-model",
+      66
+    ],
+    "semantic": [
+      "windows",
+      "semantic-01/semantic.json",
+      "记忆语义搜索",
+      "local-model",
+      5
+    ],
+    "editor": [
+      "windows",
+      "editor-03/editor.json",
+      "VS Code 本机模型",
+      "local-model",
+      5
+    ],
+    "reference": [
+      "linux",
+      "reference-report-02/summary.json",
+      "同一模型三客户端共同任务",
+      "comparison",
+      360
+    ],
+    "native": [
+      "linux",
+      "linux-export-05/native.json",
+      "Linux 产品的 bubblewrap 实测",
+      "platform",
+      12
+    ],
+    "machine": [
+      "linux",
+      "machine-policy-linux-01.txt",
+      "机器策略加载和上限",
+      "platform",
+      4
+    ],
+    "disk": [
+      "linux",
+      "faults-linux-01.txt",
+      "受限 tmpfs 磁盘满故障",
+      "platform",
+      2
+    ],
+    "desktop": [
+      "linux",
+      "shared-linux-03/shared.json",
+      "原生桌面与网页同步",
+      "platform",
+      5
+    ],
+    "language": [
+      "windows",
+      "language-02/language.json",
+      "TypeScript 与 Python 语言服务",
+      "platform",
+      5
+    ],
+    "transfer": [
+      "windows",
+      "transfer-08/results.json",
+      "OpenSSH 和媒体任务",
+      "platform",
+      12
+    ],
+    "latency": [
+      "windows",
+      "latency-05/latency.json",
+      "长历史及本机响应",
+      "performance",
+      12
+    ],
+    "linuxLatency": [
+      "linux",
+      "linux-export-03/release-latency.json",
+      "Linux 优化版响应",
+      "performance",
+      12
+    ],
+    "soak": [
+      "windows",
+      "soak-02/soak.json",
+      "长时间稳定性",
+      "performance",
+      720
+    ],
+    "inventory": [
+      "windows",
+      "inventory-10/host/inventory.json",
+      "Windows 构建、依赖和许可核对",
+      "inventory",
+      900
+    ],
+    "upstream": [
+      "windows",
+      "upstream-40db507e-01.json",
+      "候选上游回归",
+      "upgrade",
+      9
+    ],
+    "channel": [
+      "windows",
+      "upgrade-04/channel.json",
+      "更新渠道与回退",
+      "upgrade",
+      9
+    ],
+    "package": [
+      "windows",
+      "package-03/package.json",
+      "便携安装包与双入口桌面启动",
+      "package",
+      11
+    ],
+    "ci": [
+      "macos",
+      ".github/workflows/ci.yml",
+      "仅有 CI 定义，未运行",
+      "definition",
+      0
+    ],
+    "ime": [
+      "linux",
+      "ime-04/result/ime.json",
+      "真实拼音输入法与终端",
+      "platform",
+      5
+    ],
+    "migrationDisk": [
+      "linux",
+      "migration-linux-01.txt",
+      "项目记忆升级磁盘写满与回退",
+      "platform",
+      7
+    ],
+    "reasoning": [
+      "windows",
+      "local-suite-09/summary.json",
+      "本地 50 项三轮，768 token 推理预算",
+      "local-model",
+      150
+    ],
+    "gitea": [
+      "linux",
+      "gitea-03/gitea.json",
+      "独立 Gitea 服务与真实私有仓库 PR",
+      "platform",
+      7
+    ],
+    "gitWin": [
+      "windows",
+      "git-recovery-02/git-recovery.json",
+      "Git 强制退出、错误与超时恢复",
+      "platform",
+      9
+    ],
+    "macDependencies": [
+      "windows",
+      "inventory-10/aarch64-apple-darwin/inventory.json",
+      "交叉核对 macOS 依赖声明",
+      "target-graph",
+      900
+    ],
+    "planLocal": [
+      "windows",
+      "local-suite-10/summary.json",
+      "本地 50 项三轮，规划工具后直接作答",
+      "local-model",
+      150
+    ],
+    "gitLinux": [
+      "linux",
+      "git-recovery-linux-02.txt",
+      "Git 强制退出、错误与超时恢复",
+      "platform",
+      9
+    ],
+    "typed": [
+      "windows",
+      "typed-providers-04/typed-providers.json",
+      "官方 SDK 类型与严格本地协议端点",
+      "integration",
+      3
+    ]
+  }
+}

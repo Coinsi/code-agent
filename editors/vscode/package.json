@@ -1,0 +1,244 @@
+{
+  "name": "codeagent-local",
+  "displayName": "CodeAgent",
+  "description": "%codeagent.desc%",
+  "version": "0.5.0",
+  "publisher": "codeagent-local",
+  "license": "Apache-2.0",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "extensionKind": [
+    "workspace"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": false
+    }
+  },
+  "main": "./extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "codeagent.ask",
+        "title": "%codeagent.ask.title%",
+        "category": "CodeAgent"
+      },
+      {
+        "command": "codeagent.plan",
+        "title": "%codeagent.plan.title%",
+        "category": "CodeAgent"
+      },
+      {
+        "command": "codeagent.review",
+        "title": "%codeagent.review.title%",
+        "category": "CodeAgent"
+      },
+      {
+        "command": "codeagent.resume",
+        "title": "%codeagent.resume.title%",
+        "category": "CodeAgent"
+      },
+      {
+        "command": "codeagent.sessions",
+        "title": "%codeagent.sessions.title%",
+        "category": "CodeAgent"
+      },
+      {
+        "command": "codeagent.diagnose",
+        "title": "%codeagent.diagnose.title%",
+        "category": "CodeAgent"
+      },
+      {
+        "command": "codeagent.steer",
+        "title": "%codeagent.steer.title%",
+        "category": "CodeAgent"
+      },
+      {
+        "command": "codeagent.cancel",
+        "title": "%codeagent.cancel.title%",
+        "category": "CodeAgent"
+      },
+      {
+        "command": "codeagent.compact",
+        "title": "%codeagent.compact.title%",
+        "category": "CodeAgent"
+      },
+      {
+        "command": "codeagent.refresh",
+        "category": "CodeAgent",
+        "icon": "$(refresh)",
+        "title": "%codeagent.refresh.title%"
+      },
+      {
+        "command": "codeagent.openHistory",
+        "category": "CodeAgent",
+        "icon": "$(history)",
+        "title": "%codeagent.openHistory.title%"
+      },
+      {
+        "command": "codeagent.continueThread",
+        "category": "CodeAgent",
+        "icon": "$(comment-discussion)",
+        "title": "%codeagent.continueThread.title%"
+      },
+      {
+        "command": "codeagent.showOutput",
+        "category": "CodeAgent",
+        "icon": "$(output)",
+        "title": "%codeagent.showOutput.title%"
+      },
+      {
+        "command": "codeagent.toggleArchived",
+        "category": "CodeAgent",
+        "icon": "$(archive)",
+        "title": "%codeagent.toggleArchived.title%"
+      },
+      {
+        "command": "codeagent.openEarlier",
+        "category": "CodeAgent",
+        "icon": "$(arrow-up)",
+        "title": "%codeagent.openEarlier.title%"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "command": "codeagent.ask",
+          "when": "editorHasSelection && resourceScheme == file",
+          "group": "codeagent@1"
+        },
+        {
+          "command": "codeagent.diagnose",
+          "when": "resourceScheme == file",
+          "group": "codeagent@2"
+        }
+      ],
+      "view/title": [
+        {
+          "command": "codeagent.refresh",
+          "when": "view == codeagent.history",
+          "group": "navigation@1"
+        },
+        {
+          "command": "codeagent.toggleArchived",
+          "when": "view == codeagent.history",
+          "group": "navigation@2"
+        },
+        {
+          "command": "codeagent.showOutput",
+          "when": "view == codeagent.history",
+          "group": "navigation@3"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "codeagent.continueThread",
+          "when": "view == codeagent.history && viewItem == codeagent.thread && !codeagent.showArchived",
+          "group": "inline"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "codeagent.openHistory",
+          "when": "false"
+        },
+        {
+          "command": "codeagent.continueThread",
+          "when": "false"
+        },
+        {
+          "command": "codeagent.openEarlier",
+          "when": "false"
+        }
+      ],
+      "editor/title": [
+        {
+          "command": "codeagent.openEarlier",
+          "when": "resourceScheme == codeagent-history && codeagent.hasEarlier",
+          "group": "navigation@1"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "CodeAgent",
+      "properties": {
+        "codeagent.executable": {
+          "type": "string",
+          "scope": "machine",
+          "default": "codeagent",
+          "description": "%codeagent.executable%"
+        },
+        "codeagent.local.mode": {
+          "type": "string",
+          "scope": "machine",
+          "default": "configured",
+          "description": "%codeagent.local.mode%",
+          "enum": [
+            "configured",
+            "gguf"
+          ]
+        },
+        "codeagent.local.server": {
+          "type": "string",
+          "scope": "machine",
+          "default": "",
+          "description": "%codeagent.local.server%"
+        },
+        "codeagent.local.model": {
+          "type": "string",
+          "scope": "machine",
+          "default": "",
+          "description": "%codeagent.local.model%"
+        },
+        "codeagent.local.projector": {
+          "type": "string",
+          "scope": "machine",
+          "default": "",
+          "description": "%codeagent.local.projector%"
+        },
+        "codeagent.local.device": {
+          "type": "string",
+          "scope": "machine",
+          "default": "auto",
+          "description": "%codeagent.local.device%"
+        },
+        "codeagent.local.context": {
+          "type": "integer",
+          "scope": "machine",
+          "default": 16384,
+          "description": "%codeagent.local.context%",
+          "minimum": 4096,
+          "maximum": 131072
+        },
+        "codeagent.local.reasoningBudget": {
+          "type": "integer",
+          "scope": "machine",
+          "default": 0,
+          "minimum": 0,
+          "maximum": 2048,
+          "description": "%codeagent.local.reasoningBudget%"
+        },
+        "codeagent.local.edit": {
+          "type": "boolean",
+          "scope": "machine",
+          "default": false,
+          "description": "%codeagent.local.edit%"
+        }
+      }
+    },
+    "views": {
+      "explorer": [
+        {
+          "id": "codeagent.history",
+          "name": "%codeagent.view%",
+          "visibility": "collapsed",
+          "when": "isWorkspaceTrusted && workspaceFolderCount > 0"
+        }
+      ]
+    }
+  }
+}

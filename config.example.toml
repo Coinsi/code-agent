@@ -1,0 +1,71 @@
+#:schema ./config.schema.json
+# Copy to CODEAGENT_HOME/config.toml. Configuration never imports .codex/.claude.
+# Windows default: %LOCALAPPDATA%\CodeAgent\config.toml.
+# Merely loading configuration does not create directories or require API keys.
+schema_version = 1
+
+[provider]
+protocol = "responses" # responses | chat_completions | anthropic_messages
+# Supply a model available to your endpoint; no model name is built in.
+# model = "your-model"
+# base_url = "https://api.openai.com/v1"
+# Optional. With no override, the engine uses the model's context metadata.
+# auto_compact_token_limit = 64000
+# context_window = 16384
+# concise_instructions = true
+# Loopback IP + Chat Completions only. Stop thinking after tools in a planning turn.
+# llama_plan_direct = true
+# For local Responses servers requiring a single system message, e.g. Qwen GGUF.
+# single_system_message = true
+# images = false
+# stream = true
+# max_retries = 1
+api_key_env = "CODEAGENT_API_KEY" # Reference only; never paste the key here.
+
+[sandbox]
+required = true # An unavailable backend must fail instead of silently degrading.
+network = false
+# Use an image already present on your local Linux Docker engine.
+# docker_image = "alpine:latest"
+
+[tools]
+execution = "disabled" # disabled | read_only | workspace_write
+approval = "strict" # "never" requires explicit trusted-global opt-in.
+
+[features]
+engine = true
+read = true
+search = true
+patch = false
+exec = false
+# Optional integrations are enabled only by trusted global configuration.
+mcp = false
+hooks = false
+plugins = false
+worktree_workers = false
+code_mode = false
+subagents = false
+skills = false
+auto_skills = false
+claude_rules = true
+cursor_rules = true
+copilot_rules = true
+memory = false
+# With memory enabled, include a preview of project notes in each turn and
+# allow work sessions with workspace_write permission to maintain notes.
+auto_memory = false
+web = false
+
+# Web tools also require sandbox.network = true and at least read_only access.
+# Search and fetch are independent. Redirects may only stay on the same origin.
+# [web]
+# search_url = "https://search.example.org/search"
+# allowed_origins = ["https://docs.example.org"]
+# timeout_ms = 12000  # wall clock including redirects, 100..60000
+# max_bytes = 524288  # response body limit, 1024..524288
+
+# Select with --profile inspect. Project .codeagent/config.toml is applied last;
+# project files can tighten safety but cannot opt into new capabilities, change
+# the trusted provider endpoint, or select another credential environment name.
+[profiles.inspect.tools]
+execution = "read_only"
