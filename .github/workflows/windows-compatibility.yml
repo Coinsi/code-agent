@@ -26,6 +26,7 @@ jobs:
           if ((Get-FileHash -LiteralPath $bin).Hash -ne '94c43051a4580416fe0b054b1c2633267e069f57f9fc42557f08e362fa1e21fd') { throw 'Unexpected diagnostic binary' }
           python -I -B scripts/fixtures/appcontainer/console.py $bin
       - name: Check a private software OpenGL copy
+        if: ${{ !cancelled() }}
         run: |
           $bin='target/optimized/release/codeagent.exe'
           if ((Get-FileHash -LiteralPath $bin).Hash -ne '94c43051a4580416fe0b054b1c2633267e069f57f9fc42557f08e362fa1e21fd') { throw 'Unexpected diagnostic binary' }
