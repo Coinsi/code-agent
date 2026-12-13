@@ -23,6 +23,10 @@ fn main()->std::io::Result<()>{
             println!("connected={}",result.is_ok());
             return Ok(())
         }
+        Some("utf8")=>{
+            println!("子进程👌");
+            return Ok(())
+        }
         Some("flood")=>{
             for _ in 0..3000{
                 eprintln!("abcdefghijklmnopqrstuvwxyz0123456789");

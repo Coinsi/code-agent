@@ -292,17 +292,30 @@ impl Process {
         let sys = root.join("System32");
         let cmd = sys.join("cmd.exe");
         let executable = wide(&cmd)?;
-        let mut command = wide(format!("\"{}\" /D /A /S /C \"{script}\"", cmd.display()))?;
+        // cmd.exe caches the output code page at process startup. Change it
+        // inside this private, windowless console before starting the shell
+        // that runs the approved command. /U would mix UTF-16 built-ins with
+        // UTF-8 output from external programs on the same anonymous pipe.
+        let inner = format!(r#""{}" /D /A /V:OFF /S /C"#, cmd.display());
         ensure!(
-            command.len() < 8192,
+            inner.encode_utf16().count() + script.encode_utf16().count() + 3 < 8192,
             "invalid_input: AppContainer command exceeds cmd.exe limit"
         );
+        // The bootstrap is fixed. Expand the script only after the outer
+        // shell parsed quotes and operators, so the inner cmd interprets it
+        // exactly once. Neither shell can run before the token check below.
+        let mut command = wide(format!(
+            r#""{}" /D /A /V:ON /S /C ""{}" 65001 >nul && {inner} "!CODEAGENT_SHELL_INPUT!"""#,
+            cmd.display(),
+            sys.join("chcp.com").display(),
+        ))?;
         let target = cwd.to_path_buf();
         let cwd = wide(cwd)?;
         let mut env = Vec::new();
         for (k, v) in [
             ("APPDATA", private),
             ("CODEAGENT_SANDBOX", &target),
+            ("CODEAGENT_SHELL_INPUT", Path::new(script)),
             ("ComSpec", &cmd),
             ("LOCALAPPDATA", private),
             ("PATH", &sys),

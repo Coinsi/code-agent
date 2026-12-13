@@ -73,10 +73,14 @@ def run(binary,out,browser):
         (pr/".env").write_text("fake environment")
         (pr/"skip.txt").write_text("ignored")
         (pr/".gitignore").write_text("skip.txt\n")
-        (pr/"你好 x.txt").write_text("ok",encoding="utf8")
+        (pr/"你好 x.txt").write_text("项目✅ ok",encoding="utf8")
         before_acl=subprocess.check_output(["icacls",pr])
-        r=sandbox('echo 正在验证 & type "你好 x.txt"')
-        assert r["exit"]==0 and r["stdout"].strip().endswith("ok") and "正在验证" in r["stdout"],r
+        r=sandbox('echo 正在验证🚀 & type "你好 x.txt"')
+        assert r["exit"]==0 and r["stdout"].strip().endswith("项目✅ ok") and "正在验证🚀" in r["stdout"],r
+        r=sandbox('echo "文 & 件" !literal! ^& & echo 失败信息🚧 1>&2 & exit /b 7')
+        assert r["exit"]==7 and r["stdout"].strip()=='"文 & 件" !literal! &' and r["stderr"].strip()=="失败信息🚧",r
+        r=sandbox('echo 这是内置命令 & .\\agent-check.exe utf8 & echo 结束')
+        assert r["exit"]==0 and [v.strip() for v in r["stdout"].splitlines()]==["这是内置命令","子进程👌","结束"],r
         r=sandbox(f'.\\agent-check.exe inspect "{outside}" "{pr/"calc.py"}"')
         data=dict(l.split("=",1) for l in r["stdout"].splitlines())
         assert r["exit"]==0 and data=={"home_access":"false","live_access":"false","live_write":"false","visible":"true","modify":"false","hidden":"false","ignored":"false","credential":"false","scratch":"true","unicode":"true"},r
