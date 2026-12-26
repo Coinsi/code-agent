@@ -29,6 +29,16 @@
     "sha256": "d09216dc1ea5f273997667935a8d6514d80f00b89fb6954ecc3a43e0a6e360de",
     "source": "https://raw.githubusercontent.com/rust-bakery/cookie-factory/d36b805dbd7dd65f2df947235c5bcc573afe2c76/LICENSES/MIT.txt"
   },
+  "debugserver-types@0.5.0": {
+    "file": "debugserver-types.txt",
+    "sha256": "929282b7defe543857cb9724e207e6012820b1fc6200dfd3ff06636bdb9e46b5",
+    "source": "https://github.com/Marwes/debugserver-types/blob/d444f163123af5b4fbce7375d1afead7e9b8a224/Cargo.toml"
+  },
+  "dispatch@0.2.0": {
+    "file": "dispatch.txt",
+    "sha256": "7dbe175c2f18dd30910db4f06bc81a62a16736ca6ea9a20598ab675609cbc71f",
+    "source": "https://github.com/SSheldon/rust-dispatch/blob/82d6c7a5b75dc0c71c3f46f87bb6c16a476f7748/Cargo.toml"
+  },
   "include_dir@0.7.4": {
     "file": "include_dir.txt",
     "sha256": "9369f62987b3a116111f2edfdc4cc72633e44ddc94d5d0c68659cf537b76a31f",

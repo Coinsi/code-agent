@@ -8,7 +8,9 @@
 
 ## 下载与启动
 
-请先登录有仓库访问权的 GitHub 账号。点击下表中的文件即可下载 [0.1.0-dev.1 预览版](https://github.com/Coinsi/code-agent/releases/tag/v0.1.0-dev.1)，也可在[所有版本](https://github.com/Coinsi/code-agent/releases)展开 **Assets**。GitHub 自动生成的 Source code 需要自行编译。
+点击下表中的文件即可下载 [0.1.0-dev.1 预览版](https://github.com/Coinsi/code-agent/releases/tag/v0.1.0-dev.1)，也可在[所有版本](https://github.com/Coinsi/code-agent/releases)展开 **Assets**。GitHub 自动生成的 Source code 需要自行编译。
+
+旧版安装包里的登录提示适用于当时的私有预览。现在可以直接从网页下载。请同时保留发布说明中的[第三方许可补充](docs/releases/v0.1.0-dev.1.md#第三方许可补充)。
 
 | 系统 | 选择文件 | 解压后运行 |
 | --- | --- | --- |
@@ -27,15 +29,15 @@
 - **桌面无法启动时**，若系统提示显卡或 OpenGL 版本过低，可在解压目录运行 `.\codeagent.exe -C "D:\Projects\demo" ui`（Windows）或 `./codeagent -C "$HOME/Projects/demo" ui`（macOS 和 Linux）。请替换项目路径。该方式在本机浏览器打开工作台，请勿分享含访问凭据的地址。
 
 <details>
-<summary>用 GitHub CLI 下载私有仓库中的指定文件</summary>
+<summary>用 GitHub CLI 下载指定文件</summary>
 
-已登录且有仓库权限时可执行下列命令。示例下载 Windows x64 和校验表。其他平台请替换表中的文件名。
+登录 GitHub CLI 后，执行以下命令下载 Windows x64 包和校验表。其他平台请替换表中的文件名。
 
 ```sh
 gh release download v0.1.0-dev.1 --repo Coinsi/code-agent --pattern CodeAgent-windows-x64.zip --pattern SHA256SUMS.txt
 ```
 
-网页显示 404 时，请先核对浏览器当前登录账号能否打开[仓库首页](https://github.com/Coinsi/code-agent)。此预览版在 Releases 中标记为 Pre-release。
+此版本在 Releases 中标记为 Pre-release，请使用命令中的完整标签。
 
 </details>
 
@@ -126,4 +128,6 @@ Set-Location code-agent
 - [插件兼容性](docs/plugin-compatibility.md) · [协议边界](docs/provider-adapter-boundary.md) · [上游版本](upstream.lock.json)
 - [下载与安装](docs/quickstart.md) · [权限、隔离与恢复](docs/operator-guide.md)
 
-CodeAgent 是独立项目，使用固定提交的 [OpenAI Codex Rust 源码](https://github.com/openai/codex/tree/a3d93e1e692f1144cf8685175a5d1f6bf7294f57)。项目代码采用 [Apache-2.0](LICENSE)，保留[上游声明](NOTICE)。内置中文字体改自 [Noto Sans SC](https://github.com/google/fonts/tree/97b86ff6f36da243cc5de16185f9e82eebec2970/ofl/notosanssc)，适用 [SIL OFL 1.1](crates/codeagent-cli/assets/OFL.txt)。便携包包含第三方许可文本、依赖清单与待人工核对项，详见 `THIRD-PARTY-NOTICES.txt` 和 `inventory.json`。
+CodeAgent 是独立项目，使用固定提交的 [OpenAI Codex Rust 源码](https://github.com/openai/codex/tree/a3d93e1e692f1144cf8685175a5d1f6bf7294f57)。项目代码采用 [Apache-2.0](LICENSE)，保留[上游声明](NOTICE)。内置中文字体改自 [Noto Sans SC](https://github.com/google/fonts/tree/97b86ff6f36da243cc5de16185f9e82eebec2970/ofl/notosanssc)，适用 [SIL OFL 1.1](crates/codeagent-cli/assets/OFL.txt)。
+
+预览包中的 `THIRD-PARTY-NOTICES.txt` 与 `inventory.json` 保留构建时的记录。两项 MIT 依赖的署名和条款见 [debugserver-types](licenses/debugserver-types.txt) 和 [dispatch](licenses/dispatch.txt)。

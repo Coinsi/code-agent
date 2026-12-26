@@ -4,7 +4,7 @@ CodeAgent 使用本机 Rust 引擎。桌面、网页、终端和 VS Code 共享�
 
 ## 选择安装包
 
-访问 [GitHub Releases](https://github.com/Coinsi/code-agent/releases)，使用有仓库权限的账号登录。选择对应系统的 Assets。GitHub 自动生成的 Source code 需要编译。下载对应文件和 `SHA256SUMS.txt`，校验一致后解压到新目录。
+在 [GitHub Releases](https://github.com/Coinsi/code-agent/releases) 展开 **Assets**，下载对应系统的文件和 `SHA256SUMS.txt`，校验一致后解压到新目录。GitHub 自动生成的 Source code 需要编译。预览包的[第三方许可补充](releases/v0.1.0-dev.1.md#第三方许可补充)随发布说明提供。
 
 | 平台 | 文件 | 启动方式 |
 | --- | --- | --- |
